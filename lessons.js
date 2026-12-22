@@ -23,10 +23,6 @@ const notes=[
  'The arrow plant needs a straight line. Keep the diamonds together on another plant.',
  'Try the straight plant first. Then check which seed can join both diamonds without crossing the fence.'
 ]
-function needsPractice(id){
- const i=tutorialFor(id)
- return !d.noLessons&&!d.trained.includes(i)&&!d.drafts[id]&&!d.wins.some(v=>tutorialFor(v)===i)
-}
 function startPractice(i,id){
  const returnId=id||(lesson?lesson.id:board.id)
  play(returnId,true,i)

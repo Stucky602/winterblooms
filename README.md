@@ -1,14 +1,14 @@
 # Steve & Shari’s Winter of Blooms
 
-Private build, v1.1.0. This is a private holiday game for two people who liked Bloom.
+Private build, v1.3.0. This is a private holiday game for two people who liked Bloom.
 
 ## iPhone and iPad
 
-For the Home Screen version, host the contents of dist together on HTTPS. The web ZIP is a copy of those contents. Keep index.html, _headers, app.webmanifest and the version folder together at the site root. The full repository and the portable HTML are separate from this upload.
+For the Home Screen version, host the contents of dist together on HTTPS. The 1.3.0 ZIPs contain changes only. Merge the matching patch into the existing 1.1.0 folder. Keep v1.1.0 in place. See UPDATING.md before publishing. This cumulative update includes the offline support and update notices introduced in 1.2.0. No intermediate patch is needed.
 
 Send the website link and the 28-second video in qa. Open the link in Safari. The title offers Add to Home Screen on iPhone and iPad. The button opens a four-step demonstration. Use Safari’s Share menu to do the actual installation. Choose Add to Home Screen, enable Open as Web App if offered, then tap Add. Look for the red greenhouse door. The suggested name is Winter Blooms.
 
-Play from the Home Screen from the beginning if possible. If Safari already has a garden, use Settings → Save a copy in Safari, launch from the icon and choose Settings → Load a copy. Moving a backup replaces the destination garden after confirmation. Open the guide again from Settings. Motion off shows still illustrations. The hosted game needs a connection to load. The separate portable file is intended for offline desktop play.
+Play from the Home Screen from the beginning if possible. If Safari already has a garden, use Settings → Save a copy in Safari, launch from the icon and choose Settings → Load a copy. Moving a backup replaces the destination garden after confirmation. Open the guide again from Settings. Motion off shows still illustrations. When first opening the installed icon, stay online until the title says “Ready offline”. The entire game can then launch without a connection while the device retains its data. Use Settings → Game updates for status and recent changes. The separate portable file is intended for offline desktop play.
 
 ## Play
 
@@ -18,11 +18,11 @@ Select a numbered seed, then grow into squares next to any part of that plant. I
 
 Tap a sprout to remove it. Undo can take back a restart. Use Hint twice for a more specific move. Arrow keys move the focus. Enter or Space presses the focused button. Escape closes a panel or clears a selection. Audio starts off. Music has a second tune after the gramophone is complete. Motion can be turned off.
 
-Every launch starts outside the greenhouse. Continue resumes a tray or offers the next one. Garden opens the growing rooms, projects and journal. The garden is shared on that device. Two people can take turns without a timer.
+Every launch starts outside the greenhouse. Step inside shows four live rooms and Classic Bloom. From any ordinary tray or demo, Garden takes you straight back there. The music note switches the soundtrack on or off independently of effects. Continue resumes a tray or offers the next one. Garden opens the growing rooms, projects and journal. The garden is shared on that device. Two people can take turns without a timer.
 
 ## Practice and two-player play
 
-The first visit to each set of rules offers a practice tray. Play it, skip it or turn off Auto demos under Settings. Practice lets you replay all eight lessons. The numbered seed counts as one. An outlined square gives you a next move if you want it. Practice resets on reload and leaves the real tray alone.
+Choose Try a demo under the map or next to a project. The lesson is optional. Practice lets you replay all eight lessons. The numbered seed counts as one. An outlined square gives you a next move if you want it. Practice resets on reload and leaves the real tray alone.
 
 When you finish a tray, the game records your win and then plays the reveal. Skip animation and Motion off both take you to the same result. Choose when to leave. Use Pass tray to give the other player a fresh copy. On a second device, open Journal → Same seed packet and type the code shown on the first device. Only the board travels. After winning, Pass tray also lets you leave a favorite for Steve or Shari in the Journal. Each gardener has one local slot. Solving the copy has no effect on either campaign.
 
@@ -34,7 +34,7 @@ For an old garden, use Settings → Save a copy in the earlier file first. If th
 
 The rest of this file describes the progression and ending.
 
-The opening bench uses the five original boards from the Bloom handoff. The first solve opens the other projects. Finishing the bench unlocks four rooms. Five solves in each of the two related rooms open their combined room. Five solves in each combined room open the conservatory. All unlocked trays can be played in any order except the final one.
+The opening bench uses the five original boards from the Bloom handoff. Any bench solve opens the other projects. The bench and four growing rooms are available immediately. Five solves in each of the two related rooms open their combined room. Five solves in each combined room open the conservatory. All unlocked trays can be played in any order except the final one.
 
 | Content | Trays | Rule |
 |---|---:|---|
@@ -77,7 +77,7 @@ In Journal → Our winter, move the slider and use Before to see the exact chang
 
 The full source includes all 27 original PNGs under masters, ready-to-use WebP files under assets, and a complete static site in dist. For the gift, send the separate self-contained HTML or the file produced by npm run build. Keep the review pictures and notes away from the recipients if you want the ending to be a surprise.
 
-For a website, run npm run site and node tools/check-site.js, then use only the contents of dist as the site root. Keep the folder structure. If the host ignores _headers, configure revalidation for / and /index.html and cache the versioned files as immutable. Keep the same origin for existing saves. Anyone with access to the host may be able to open the gift. The game has no sign-in. No public deployment is required.
+For a website, run npm test, then use the contents of dist as the site root. Keep the folder structure. If the host ignores _headers, configure revalidation for / and /index.html and cache the versioned files as immutable. Also revalidate sw.js, disable rewriting game files, and keep the same origin and path for existing saves. Anyone with access to the host may be able to open the gift. The game has no sign-in. No public deployment is required.
 
 npm run review generates the review pages in the root. The qa folder contains supporting results, selected screenshots and two full art grids with ending spoilers. With pngjs available, run node ../tools/pixel-check.js and node ../tools/scale.js from qa. The site check uses Node only. The optional node tools/art.js command re-encodes the PNGs with sharp, overwriting the runtime WebP files. It is unnecessary for a normal build.
 

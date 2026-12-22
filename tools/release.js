@@ -1,14 +1,44 @@
-// Build a static site with versioned request paths and a revalidated entry point.
-const fs=require('node:fs'),path=require('node:path')
-const dir=path.resolve(__dirname,'..'),out=path.join(dir,'dist'),version=require('../package.json').version
-if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('Invalid version')
-const prefix='v'+version
-const page=fs.readFileSync(path.join(dir,'index.html'),'utf8')
-const dest=path.join(out,prefix)
-fs.mkdirSync(dest,{recursive:true})
-for(const [,file] of page.matchAll(/(?:href|src)="([a-z.]+)"/g))fs.copyFileSync(path.join(dir,file),path.join(dest,file))
-fs.cpSync(path.join(dir,'assets'),path.join(dest,'assets'),{recursive:true})
-fs.writeFileSync(path.join(out,'index.html'),page.replace('./app.webmanifest','../app.webmanifest').replace('<head>','<head><base href="'+prefix+'/">'))
-fs.writeFileSync(path.join(out,'app.webmanifest'),fs.readFileSync(path.join(dir,'app.webmanifest'),'utf8').replaceAll('assets/',prefix+'/assets/'))
-fs.writeFileSync(path.join(out,'_headers'),'/app.webmanifest\n  Content-Type: application/manifest+json\n  Cache-Control: no-cache\n/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/'+prefix+'/*\n  Cache-Control: public, max-age=31536000, immutable\n')
-console.log('Static site ready in dist, version '+prefix)
+// Publish either the repository root or dist. Both have their own precomputed worker.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const root=path.resolve(__dirname,'..'),out=path.join(root,'dist')
+const version=require('../package.json').version,notes=require('../changes.js')
+const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex')
+const read=f=>fs.readFileSync(path.join(root,f))
+const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)}
+const order=(a,b)=>a.localeCompare(b,'en',{numeric:true})
+if(notes[0].version!==version||notes.some(({version:v,items},i)=>!/^\d+\.\d+\.\d+$/.test(v)||!items.length||i&&order(notes[i-1].version,v)<=0))throw Error('Add high-level notes, newest version first.')
+const index=read('index.html').toString()
+if(!index.includes('name="version" content="'+version+'"'))throw Error('Version mismatch')
+const template=read('tools/worker.js').toString()
+const frozen=JSON.parse(read('tools/published.json'))
+const assets=fs.readdirSync(path.join(root,'assets')).filter(f=>/\.(ttf|png|webp)$/.test(f)).sort().map(f=>'assets/'+f)
+const deps=Array.from(index.matchAll(/(?:src|href)="([a-z.]+)"/g),m=>m[1])
+const headers='/\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n/sw.js\n  Cache-Control: no-store\n/app.webmanifest\n  Content-Type: application/manifest+json\n  Cache-Control: no-cache\n'
+function publish(folder,list){
+ const files=Object.fromEntries(list.sort().map(f=>[f,hash(fs.readFileSync(path.join(folder,f)))]))
+ const fp=hash(JSON.stringify(files)+template+JSON.stringify(notes)).slice(0,16)
+ write(path.join(folder,'sw.js'),'const edition='+JSON.stringify(version)+',historyNotes='+JSON.stringify(notes)+',fingerprint="'+fp+'",files='+JSON.stringify(files,null,1)+';\n'+template)
+ console.log(path.basename(folder)+' · '+version+' · '+list.length+' verified offline files · '+fp)
+}
+const routes={}
+function emit(file,content){
+ const prior=frozen[file]
+ // Inline CSS variables resolve against the document in some engines. Keep CSS beside index.
+ const dest=file==='style.css'?'v'+version+'-style.css':prior&&prior.digest===hash(content)?prior.path:'v'+version+'/'+file
+ routes[file]=dest
+ write(path.join(out,dest),content)
+}
+for(const file of assets)emit(file,read(file))
+for(const file of deps){
+ let bytes=read(file)
+ if(file==='style.css')bytes=Buffer.from(bytes.toString().replace(/url\((assets\/[\w.-]+)\)/g,(_,f)=>'url('+routes[f]+')'))
+ emit(file,bytes)
+}
+const html=index.replace(/(href|src)="([^"]+)"/g,(all,key,f)=>routes[f]?key+'="'+routes[f]+'"':all)
+const manifest=read('app.webmanifest').toString().replace(/assets\/icon-\d+.png/g,f=>routes[f])
+write(path.join(out,'index.html'),html)
+write(path.join(out,'app.webmanifest'),manifest)
+write(path.join(out,'_headers'),headers+[...new Set(Object.values(routes).filter(f=>f.includes('/')).map(f=>f.split('/')[0]))].sort().map(dir=>'/'+dir+'/*\n  Cache-Control: public, max-age=31536000, immutable\n').join(''))
+write(path.join(root,'_headers'),headers+'/*\n  Cache-Control: no-cache\n')
+publish(root,['index.html','app.webmanifest',...assets,...deps])
+publish(out,['index.html','app.webmanifest',...Object.values(routes)])

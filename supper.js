@@ -47,7 +47,7 @@ function plate(j){
  course=j
  if(d.pending&&d.course!==j){d.course=j;save()}
  let [, ,title,line]=Courses[j]
- page('<section class="supper"><div class="kitchen"><header class="row"><span>Steve &amp; Shari’s kitchen</span>'+btn('Skip to dinner','table()','flat')+'</header><div class="course show">'+kitchenStill(j)+'<div class="dishCopy" aria-live="polite"><h1>'+title+'</h1><p>'+line+'</p></div></div><div class="steps">'+Courses.map((a,b)=>'<i class="'+(b<=j?'here':'')+'"></i>').join('')+'</div><div class="actions">'+btn('Back','plate('+(j-1)+')','',j?'':'disabled')+btn(paused?'Play':'Pause','pauseKitchen()','','id="motionKey"')+btn(j===7?'Set the table':'Next','plate('+(j+1)+')','primary')+'</div></div></section>')
+ page('<section class="supper"><div class="kitchen"><header class="row"><span>Steve &amp; Shari’s kitchen</span>'+musicKey()+btn('Skip to dinner','table()','flat')+'</header><div class="course show">'+kitchenStill(j)+'<div class="dishCopy" aria-live="polite"><h1>'+title+'</h1><p>'+line+'</p></div></div><div class="steps">'+Courses.map((a,b)=>'<i class="'+(b<=j?'here':'')+'"></i>').join('')+'</div><div class="actions">'+btn('Back','plate('+(j-1)+')','',j?'':'disabled')+btn(paused?'Play':'Pause','pauseKitchen()','','id="motionKey"')+btn(j===7?'Set the table':'Next','plate('+(j+1)+')','primary')+'</div></div></section>')
  kitchenSound(j)
  scheduleKitchen()
 }
@@ -55,7 +55,7 @@ function table(){
  if(total()!==250)return
  if(d.pending){d.pending=false;d.course=0;d.dinnerPaused=false;save()}
  kitchenSound(8)
- page('<section class="theater feast"><div class="tableArt show" role="img" aria-label="A candlelit dinner with place cards for Steve and Shari. Their greenhouse glows through the window."><div class="outsideSnow">'+snow()+'</div>'+vapour(51,49)+'<i class="flame"></i><i class="flame rightwick"></i></div><div class="actions">'+btn('Garden','hub(2)')+btn('Menu','meal()')+btn('Letter','letter()','primary')+btn('Replay','dinner(true)')+'</div></section>')
+ page('<section class="theater feast"><div class="tableArt show" role="img" aria-label="A candlelit dinner with place cards for Steve and Shari. Their greenhouse glows through the window."><div class="outsideSnow">'+snow()+'</div>'+vapour(51,49)+'<i class="flame"></i><i class="flame rightwick"></i></div><div class="actions">'+btn('Garden','hub(2)')+musicKey()+btn('Menu','meal()')+btn('Letter','letter()','primary')+btn('Replay','dinner(true)')+'</div></section>')
 }
 // The same harvest can be used twice. These amounts are illustrated portions.
 const menuPages=[

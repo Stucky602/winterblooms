@@ -1,5 +1,6 @@
 'use strict'
 const Garden=(()=>{
+if(typeof BOARDS==="undefined")return null
 const names=['The climbing wall','The sunroom','The root beds','The strawberry house','The west wing','The kitchen garden','The winter conservatory']
 const rules=['Trellises','Sunlight','Straight rows','Runners','Trellises & sunlight','Rows & runners','All four rules']
 const crops=[
@@ -11,7 +12,7 @@ const crops=[
  ['Rosemary','Parsley','Sage','Thyme','Garlic'],
  ['Lemons','Oranges','Figs','Ruby chard','Blood oranges']]
 const projects=[
- ['Potting bench','Legs|Lower shelf|Countertop|Seed tray|First seedling','A green shoot has pushed through the soil. The growing rooms are ready.'],
+ ['Potting bench','Legs|Lower shelf|Countertop|Seed tray|First seedling','A green shoot has pushed through the soil. There’s just enough room on the bench for another pot.'],
  ['Robin’s nesting shelf','Floor|Walls|Roof|Perch|Radish robin','A robin tries the ledge under the eaves. Picture this spot when spring comes.'],
  ['Cat’s basket','Base|Braided sides|Rim|Cushion|Sleeping kitten','A yawn, two paws over the edge, then she curls up again.'],
  ['Orange suncatcher','Copper rim|Citrus slices|Fine wire|Green leaf|Hanging loop','The orange catches the last light of the day. Look above the red door.'],
@@ -41,7 +42,7 @@ function open(d,t){
  let i=+t.slice(1)
  if(t[0]==='p')return count(d,'p0')>0
  if(t[0]==='s')return i<4?full(d,secrets[i][1]):total(d)===250&&[0,1,2,3].every(j=>full(d,'s'+j))
- if(i<4)return full(d,'p0')
+ if(i<4)return true
  if(i<6)return [2*(i-4),2*(i-4)+1].every(j=>count(d,'w'+j)>=5)
  return count(d,'w4')>=5&&count(d,'w5')>=5
 }

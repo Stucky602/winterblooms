@@ -11,7 +11,7 @@ const ink='fffaed'
   const {data,info:{width:w,height:h}}=await sharp(path.resolve(__dirname,'..','assets',name+'.webp')).removeAlpha().raw().toBuffer({resolveWithObject:true})
   let fg=L(color.match(/../g).map(x=>parseInt(x,16))),values=[]
   for(let y=Math.floor(h*y0);y<h*y1;y+=2)for(let x=Math.floor(w*x0);x<w*x1;x+=2){
-   const c=3*(y*w+x),bg=L(Array.from(data.subarray(c,c+3)).map((v,k)=>name==='biscuit'?v*(115/255)+[255,207,129][k]*(140/255):Math.min(255,v*({jam:.83,stake:1.08,envelope:.90}[name]||1))))
+   const c=3*(y*w+x),bg=L(Array.from(data.subarray(c,c+3)).map((v,k)=>name==='biscuit'?v*(115/255)+[255,207,129][k]*(140/255):name==='jam'?v*.83*(136/255)+[50,5,0][k]*(119/255):Math.min(255,v*({stake:1.12,envelope:.90}[name]||1))))
    values.push((Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05))
   }
   values.sort((a,b)=>a-b)

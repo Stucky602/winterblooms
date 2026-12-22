@@ -3,7 +3,7 @@ function robinShelf(n){
  // The base and back meet at the rear seam of the shelf.
  const back='88,221 89,133 180,110 271,133 270,221'
  const base='42,261 70,259 87,222 275,222 292,259 321,261 323,288 38,288'
- const empty='<span class="pic robinTile" style="'+(n===0?'filter:grayscale(1) brightness(.4)':n===1?'clip-path:'+contour(base):n===2?'clip-path:'+contour(back):n===3?'clip-path:'+contour('35,140 84,140 181,110 274,140 320,140 322,294 34,294'):'')+'"></span>'
+ const empty='<span class="pic robinTile" style="'+(n===0?'filter:sepia(.87) brightness(.85)':n===1?'clip-path:'+contour(base):n===2?'clip-path:'+contour(back):n===3?'clip-path:'+contour('35,140 84,140 181,110 274,140 320,140 322,294 34,294'):'')+'"></span>'
  const floor=n===2?'<span class="pic robinTile" style="clip-path:'+contour(base)+'"></span>':''
  const guest='<span class="pic robinTile visitor" style="clip-path:'+contour('117,248 127,227 147,213 174,184 200,164 212,158 226,159 232,167 255,170 248,181 236,185 236,210 228,228 206,244 216,269 188,279 171,264 168,248 153,242 116,253')+'"></span>'
  return '<span class="craft" data-piece="1-'+n+'">'+empty+floor+(n===5?guest:'')+'</span>'
@@ -31,7 +31,7 @@ function pump(n){
  const draw=(src,pts,extra='')=>objectArt(10,src,'clip-path:'+contour(pts)+';'+extra)
  const cut=(p,s)=>draw('half',p,s)
  let html=''
- if(!n)html=objectArt(10,'projects','filter:grayscale(1) brightness(.4)')
+ if(!n)html=objectArt(10,'projects','filter:sepia(.87) brightness(.85)')
  else{
   if(n<10)html=n===1?draw('parts','50,272 91,272 91,262 171,262 171,274 225,274 225,343 50,343'):objectArt(10,'parts')
   if(n>=3&&n<10)html+=cut('83,88 174,88 174,118 163,159 163,179 82,179')

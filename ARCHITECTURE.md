@@ -34,13 +34,13 @@ The storage key is steve-shari-winter-1. Edition 1 holds chronological first win
 
 The title says “The climbing wall”. A single crop thumbnail and numbered rows do not give a player a map. Each of seven rooms needs a distinct scene with five reachable crop locations. A and D compare 0, 12 and 25 wins in the same room. B verifies a nonsequential harvest changes the correct bed. F checks every link against the existing puzzle bank and the final gate. C reviews crop and location labels on narrow screens. E checks the route from a bed to the tray and back. G follows each of the existing five hidden sets and checks their optional status after a save is moved forward. The evidence must come from the running game. A gallery of illustrations disconnected from the player's progress would fail.
 
-## Runtime in v1.1.0
+## Runtime in v1.3.0
 
 - boards.js holds edition 1. logic.js implements growth and exact cover. data.js determines access, counts, crop names, menu, projects and validated import. game.js owns screen changes, normal drafts, input, audio and persistence.
-- lessons.js provides eight small trays. Demos and passed copies take the practice branch of the controller with a return address. Winning one cannot issue a campaign reward. A trained family, disabled automatic demos and garden sounds are optional save fields. Existing saves keep edition 1.
+- lessons.js provides eight small trays. Demos and passed copies take the practice branch of the controller with a return address. Winning one cannot issue a campaign reward. Practice is always opt-in. The old noLessons field remains readable for save compatibility. Existing saves keep edition 1.
 - celebrate.js takes the ordered list of earned IDs and reconstructs the state on either side of the winning move. The controller records the win first. The timer only controls the presentation. It can be cancelled. Motion preferences skip the animation.
 - journal.js renders a prefix of earned IDs without changing the active save. A packet code indexes a known edition 1 ID. No solution, save or player data travels. Settings keeps a recovery copy when replacing a garden and checks for a conflicting local write.
-- style.css places the image sheets. tools/build.js embeds all 40 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
+- style.css places the image sheets. tools/build.js embeds all 41 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
 
 ## From a win to its picture
 
@@ -58,10 +58,29 @@ Our winter uses chronological first wins. Its Previous, Next and Before controls
 
 Menu pages point into the ordered crop list using five beds per room. sourceBed uses the saved counts for that room and the same harvest note as the original reward. During the first visit, course and dinnerPaused survive reload. The table clears pending. A later replay is optional.
 
-The portable build encodes the 40 WebP files directly. A static build keeps the entry URL stable and uses a versioned base URL for scripts, styles and inline references to image variables. This last case matters for the kitchen and journal. Bump the version in package.json, index.html and the in-game version text together before publishing changed assets. Each numbered folder is immutable. Root and index.html must revalidate.
+The portable build embeds 40 WebP files. The website uses the process described below.
 
 ## Interface and launch in 1.1
 
 The visual language lives in style.css. Navigation labels use sliced endcaps, a greenhouse destination has 25 leaf positions and a project has one position per tray. The selected marker and numbered biscuits have distinct outlines. The frame is a tiled border so long panels can scroll without moving a decoration over the writing. Text, native buttons and keyboard focus remain in the document.
 
-install.js renders four user-paced illustrations. The device check controls only the title shortcut. The guide always remains available from Settings. It reads no garden data and calls no installation API. Motion preferences turn off its CSS animations. The app manifest uses a relative start path and scope, independent of the numbered asset directory. The Apple touch PNG is 180 pixels square. The other sizes are 32, 192 and 512. The portable file embeds its icon and drops the website manifest. There is no service worker or remote save. Keep the site at the same origin and use manual backups between storage contexts.
+install.js renders four user-paced illustrations. The device check controls only the title shortcut. The guide always remains available from Settings. It reads no garden data and calls no installation API. Motion preferences turn off its CSS animations. The app manifest uses a relative start path and scope, independent of the numbered asset directory. The Apple touch PNG is 180 pixels square. The other sizes are 32, 192 and 512. The portable file embeds its icon and drops the website manifest. The 1.1 build had no service worker. Version 1.2 adds local offline support. Keep the site at the same origin and use manual backups between storage contexts.
+
+## Offline editions in 1.2
+
+The release builder generates sw.js in the source root and in dist. The two inventories reflect their different file paths. Production uses unchanged assets and scripts from v1.1.0 with new code in the numbered release folder. The numbered stylesheet must stay beside the entry document. Relative URLs in custom properties used by inline artwork have to work against either base.
+
+tools/worker.js precaches the game in batches of four. A new cache has a name derived from the scope, release, files, change history and worker template. Reusable responses are verified by SHA-256, just like fresh downloads. Missing, redirected, partial or modified responses fail installation. An update becomes active only after all game files have been cached. Activation claims existing clients and announces the new notes. It keeps one previous cache and removes only older caches owned by this game and scope. Saves live outside these caches.
+
+updates.js handles launch, resume, connection changes, visible-minute checks, history and the restart dialog. Changes in changes.js are cumulative. A newer controller’s message stops the game timers and blocks keyboard and pointer input to the old game. Restart opens the directory launch path. If the app already reopened on the new edition, an acknowledgement replaces the extra restart. Local file mode has no worker.
+
+checkpoint.js mirrors successful saves in IndexedDB. A newer validated checkpoint can repair a primary save lost on sudden exit. A failed primary save is not allowed to overwrite the recovery store. Checkpoint startup has a bounded wait, and a blocked optional database leaves the primary local save usable. There is no remote backup.
+
+
+## First visit, drawing and music in 1.3
+
+Step inside opens hub(0). Continue still resolves a saved tray or pending dinner. Room previews use the same renderer and win counts as the room itself. The first four worlds and the bench are available on a blank save. Pair and finale rules remain in data.js.
+
+The tray owns one soil photograph. The eight masks in style.css cut the photographed seeds and sprouts away from their former backgrounds. A stable art string prevents unchanged nodes from being rebuilt. Only the newly placed tile gets the growth animation. Stem segments meet behind the pieces. Recalculate after the tool row renders so scrollbars cannot change the numeral size on the first tap.
+
+music.js supplies two 96-beat arrangements. The separate gain bus fades before disconnection. The lookahead loop uses the audio clock, avoids a backlog after suspension and keeps its position through ordinary page changes. Sound remains opt-in and starts on interaction. The existing garden and effect preferences stay independent.

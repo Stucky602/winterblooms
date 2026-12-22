@@ -35,8 +35,8 @@ function construction(i,n){
  // The navy plan at zero is a preview. Construction starts with a single part.
  if(i===1)return robinShelf(n)
  if(i===10)return pump(n)
- if(!n&&i===0)return construction(i,5).replace('data-piece="0-5"','data-piece="0-0" style="filter:grayscale(1) brightness(.40)"')
- if(!n)f('','filter:grayscale(1) brightness(.40)')
+ if(!n&&i===0)return construction(i,5).replace('data-piece="0-5"','data-piece="0-0" style="filter:sepia(.87) brightness(.85)"')
+ if(!n)f('','filter:sepia(.87) brightness(.85)')
  else if(n===max&&i!==0){
   if(i===2)tags.push('<span class="kitten"></span>')
   else f()

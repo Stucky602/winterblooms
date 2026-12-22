@@ -2,7 +2,7 @@
 const fs=require('fs')
 const html=fs.readFileSync('index.html','utf8')
 function pageOf(name,code,style){
- fs.writeFileSync('_'+name+'.html',html.replace('</body>','<style>body{margin:0;background:#051127}body::-webkit-scrollbar{display:none}#app{padding:22px 26px}'+style+'</style><script>save=()=>{};d=G.empty();'+code+'</script></body>'))
+ fs.writeFileSync('_'+name+'.html',html.replace('</body>','<style>body:before{display:none!important}body{margin:0;background:#051127}body::-webkit-scrollbar{display:none}#app{padding:22px 26px}'+style+'</style><script>save=()=>{};d=G.empty();'+code+'</script></body>'))
 }
 function gallery(first,last){
  d=G.empty()

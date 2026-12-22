@@ -1,0 +1,32 @@
+js: LAYOUT 1440 {"pages":198,"targets":2472,"min":44} problems 0 []
+js: PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+js: PASS · 175 levels, 35 beds, smallest 47px, 25 secret wins, epilogue at width 1440
+js: PASS browser · complete route, target 84.5 · width 1440
+js: LAYOUT 320 {"pages":198,"targets":2472,"min":44} problems 0 []
+js: PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+js: PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 320
+js: PASS browser · complete route, target 44.03125 · width 320
+js: LAYOUT 390 {"pages":198,"targets":2472,"min":44} problems 0 []
+js: PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+js: PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 390
+js: PASS browser · complete route, target 51.0625 · width 390
+js: LAYOUT 844 {"pages":198,"targets":2472,"min":44} problems 0 []
+js: PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+js: PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 844
+js: PASS browser · complete route, target 44.765625 · width 844
+390 { pages: 1023, targets: 22485, min: 44 } []
+1440 { pages: 1023, targets: 22485, min: 44 } []
+320 { pages: 1023, targets: 22485, min: 44 } []
+844 { pages: 1023, targets: 22485, min: 44 } []
+PASS offline cold launch and restored selection after process termination.
+PASS earned first win while fully offline
+PASS first site upgrade from 1.1.0 to 1.2.0 after reopening. Existing garden retained, release notice once.
+PASS second client in the same scope
+PASS both active clients blocked on return from background.
+PASS online install, offline ready, two moves
+PASS offline reload, 68 files, 22604120 bytes. Only server attempts: [ 'sw.js' ]
+PASS new moves persisted through offline reload
+PASS interrupted upload rejected, older edition reopened offline
+PASS forced gate, Escape, backdrop, two intervening patches. Update requests: [
+PASS restart with server down, latest version, draft retained
+PASS offline dinner and menu From your greenhouse

@@ -44,8 +44,8 @@ assert.equal(tested,275)
 console.log(tested+'/275 levels solved uniquely, no guesses in the shape solver, no rotated or reflected repeats.')
 console.log(removed+'/'+removed+' individual rule removals gave multiple answers. '+steps+' growth moves added and removed.')
 const d=G.empty(),finish=b=>{assert(G.allowed(d,b),b.id);d.wins.push(b.id)}
-assert(!G.open(d,'p1'));assert(!G.open(d,'w0'))
-finish(boards.p0[0]);assert(G.open(d,'p1'));assert(!G.open(d,'w0'))
+assert(!G.open(d,'p1'));assert(G.open(d,'w0'))
+finish(boards.p0[0]);assert(G.open(d,'p1'));assert(G.open(d,'w0'))
 boards.p0.slice(1).forEach(finish);assert(G.open(d,'w3'));assert(!G.open(d,'w4'))
 for(let i=0;i<6;i++)boards['w'+i].slice(0,5).forEach(finish)
 assert(G.open(d,'w6'));assert(!G.allowed(d,boards.w6[24]))
@@ -65,11 +65,11 @@ function runtime(){
  const context={assert,console,clearInterval,localStorage,window:{scrollTo(){},addEventListener(){}},document:{getElementById:get,createElement:()=>get(Math.random()),body:{},addEventListener(){}}}
  Object.defineProperty(get('app'),'innerHTML',{get(){return this.html},set(s){this.html=s;delete dom.tray}})
  vm.createContext(context)
- for(const f of ['logic','boards','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','game'])vm.runInContext(source(f),context)
+ for(const f of ['logic','boards','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','changes','music','game'])vm.runInContext(source(f),context)
  return code=>vm.runInContext(code,context)
 }
 let run=runtime()
-run(`assert(app.innerHTML.includes('Begin'));enter();assert(lesson);leavePractice();tap(3);tap(0);assert.equal(total(),0);hint();assert($('status').innerHTML.includes('Take back'));undo(false);tap(6);tap(2);tap(5);tap(4);tap(5);assert(st.a[5]===2);assert($('status').innerHTML.includes('connects'))`)
+run(`assert(app.innerHTML.includes('Step inside'));enter();assert(!lesson&&app.innerHTML.includes('Choose a place'));play('p0-1');assert(!lesson);tap(3);tap(0);assert.equal(total(),0);hint();assert($('status').innerHTML.includes('Take back'));undo(false);tap(6);tap(2);tap(5);tap(4);tap(5);assert(st.a[5]===2);assert($('status').innerHTML.includes('connects'))`)
 run=runtime()
 run(`assert(app.innerHTML.includes('Continue'));enter();assert.equal(st.a[4],2);undo(false);assert.equal(st.a[4],-1);undo(true);assert.equal(st.a[4],2);restart();undo(false);assert.equal(st.a[4],2);tap(8);tap(1);tap(0);assert.equal(total(),1);undo(false);undo(true);assert.equal(total(),1);advance();assert.equal(board.id,'p0-2')`)
 run=runtime()
@@ -89,7 +89,7 @@ run=runtime()
 run(`assert(app.innerHTML.includes('Follow the footprints'));d.quiet=true;enter();assert(d.pending);assert(app.innerHTML.includes('Skip to dinner'));table();assert(!d.pending);assert(app.innerHTML.includes('Letter'));meal();assert($('panel').innerHTML.includes('Pumpkin'));letter();assert(d.letter);assert($('panel').innerHTML.replace(/<[^>]*>/g,'').includes('What up Big Dawg and Mrs Big Dawg!'));assert($('panel').innerHTML.includes('I heard you liked my games but specifically were enjoying bloom, so I decided to make you a whole game around it as a treat.'));assert($('panel').innerHTML.includes('Happy holidays to you both,<br><span class="signature">Kevin</span>'));hub(2);assert(app.innerHTML.includes('Return to the table'))`)
 console.log('250/250 main trays replayed through the controller with undo, redo and restart. Passed reload, intro, dinner and letter.')
 run=runtime()
-run(`d=G.empty();d.wins=BOARDS.p0.map(b=>b.id);d.last='p0-5';enter();assert(lesson);leavePractice();assert.equal(board.id,'w0-1')
+run(`d=G.empty();d.wins=BOARDS.p0.map(b=>b.id);d.last='p0-5';enter();assert(!lesson);assert.equal(board.id,'w0-1')
  const plants={peas:'w0-1',tomatoes:'w1-1',carrots:'w2-1',greens:'w2-16',berries:'w3-1',chard:'w6-16'}
  for(let mask=0;mask<64;mask++){
   d.wins=BOARDS.p0.map(b=>b.id)
@@ -111,7 +111,7 @@ run(`d=G.empty();d.wins=BOARDS.p0.map(b=>b.id);d.last='p0-5';enter();assert(less
 console.log('64/64 planting combinations matched in both title windows and the greenhouse. Bonus trays leave the main count intact.')
 run=runtime()
 run(`d=G.empty();enter()
- assert.equal(lesson.i,0)
+ assert(!lesson);startPractice(0,'p0-1');assert.equal(lesson.i,0)
  const bankShapes=new Set(G.list.map(Bloom.canonical))
  const before=JSON.stringify(d.drafts)
  for(let i=0;i<8;i++){
@@ -235,3 +235,27 @@ run(`d=G.empty(); d.noLessons=true
  }
  assert.equal(total(),250)
  console.log('Shuffled all 275 trays, verified restart, undo and redo on '+positions+' growth steps and imported the complete save.')`)
+
+run=runtime()
+run(`for(const t of ['w0','w1','w2','w3','p0']){
+ d=G.empty();intro();enter()
+ assert(app.innerHTML.includes('The greenhouse interior'));assert(!lesson)
+ groupView(t);assert(app.innerHTML.includes('Try a demo'))
+ play(t+'-1');assert(!lesson)
+ while(st.a.includes(-1)){
+  const j=g.ids.find(i=>st.a[i]<0&&!g.tryMove(st.a,board.answer[i],i))
+  tap(board.answer[j]);tap(j)
+ }
+ assert.equal(total(),1);assert.equal(G.checked(d).wins[0],t+'-1')
+ hub(0);enter();assert.equal(board.id,t+'-2')
+}
+for(const w of [false,true])for(const p of [0,30,140])for(let t=0;t<96;t++){
+ const a=WinterScore.beat(t,w,p)
+ assert.deepEqual(a,WinterScore.beat(t+96,w,p))
+ for(const [n,l,v,q] of a){
+  // The waltz includes a quiet third harmonic up to D6 + 19 semitones.
+  assert(n>=40&&n<=105&&l>0&&v>0&&v<=.04&&q>=0)
+  if(n>100)assert(w&&v===.002&&l===.32&&a.some(([p])=>p===n-19))
+ }
+}`)
+console.log('5/5 starting paths passed choice, first win and resume. Both 32-bar tunes checked at three growth stages.')

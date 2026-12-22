@@ -14,7 +14,18 @@ try{
  click('Next');click('Back');click('Next');click('Next');click('Next');check(guideAt===3,'step count');click('Done')
  check(freshGuide===JSON.stringify(d)&&$('overlay').hidden,'guide changed save')
  console.error('PASS iPhone and iPad guide, Back, Next, Done, hidden after install')
- d=G.empty();intro();click('Begin')
+ d=G.empty();intro()
+ const soundKey=()=>document.querySelector('button.musicKey')
+ soundKey().click();check(d.music&&soundKey().getAttribute('aria-pressed')==='true','title music')
+ click('Step inside')
+ check(!lesson&&document.querySelectorAll('.path').length===4&&!document.querySelector('#tray'),'arrival')
+ soundKey().click();check(!d.music&&!d.sound&&!d.ambient,'music independence')
+ for(let i=0;i<4;i++){
+  document.querySelectorAll('.path')[i].click()
+  click('Grow tray 1');check(!lesson&&board.id==='w'+i+'-1','choice '+i);click('Garden')
+  document.querySelectorAll('.path')[i].click();click('Try a demo');check(lesson.i===i+1,'opt-in');click('Garden')
+ }
+ d=G.empty();hub(0);document.querySelector('.classic').click();click('Try a demo')
  check(lesson.i===0,'first practice missing')
  for(let l=0;l<8;l++){
   if(l>0){click('Demos');click(tutorialName(l))}
@@ -23,7 +34,7 @@ try{
   check(g.valid(st.a,true)&&d.wins.length===0&&Object.keys(d.drafts).length===0,'practice '+l)
  }
  click('Go to my tray')
- click('Settings');click('Auto demos on');check(d.noLessons,'auto demo preference');click('Auto demos off');click('×')
+ click('Settings');click('Music off');check(d.music,'settings music');click('Music on');click('×')
  let cells=$('tray').children
  cells[3].focus();cells[3].dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));check(document.activeElement===cells[6],'focus')
  cells[3].click();cells[0].click()
@@ -46,7 +57,7 @@ try{
  check(board.id==='p0-2','resume')
  save=()=>{}
  d=G.empty();d.wins=G.main.flatMap(k=>BOARDS[k].map(b=>b.id)).slice(0,-1)
- play('w6-25');if(lesson)click('Skip')
+ play('w6-25');check(!lesson,'finale should not force a lesson')
  const width=$('tray').children[0].getBoundingClientRect().width
  check(width>=43.99,'target '+width)
  while(st.a.includes(-1)){

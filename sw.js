@@ -1,0 +1,181 @@
+const edition="1.3.0",historyNotes=[{"version":"1.3.0","items":["Step inside and choose any of four rooms or the classic potting bench.","Try a lesson whenever you like. Go straight back to the greenhouse from a tray.","Plant in a steadier bed of cocoa soil with softer dividers.","Switch music on from the main screens and hear longer arrangements."]},{"version":"1.2.0","items":["Play the whole garden offline, including the holiday dinner.","See what changed before restarting for an update.","Check offline readiness and read past updates in Settings."]},{"version":"1.1.0","items":["Find rooms on seed packets and spot finished trays by their sprouts.","Add the greenhouse to your Home Screen with a four-step guide.","Open Kevin’s letter at the dinner table."]},{"version":"1.0.0","items":["Grow seven rooms, restore twelve projects and uncover five secrets.","Revisit each harvest in the journal and follow it to dinner."]}],fingerprint="e0d50e4b68f6758c",files={
+ "app.webmanifest": "0076408ec394ac39b74836ad7976e0eb966b8e8f6304072e1acc38477f319355",
+ "assets/Caveat_700Bold.ttf": "b42cc772f3528d9150c29d6051e2ed3fd472ad4e584c73fe1500ee628d6b1ac0",
+ "assets/Nunito_400Regular.ttf": "b0885056b60511b29aa9f69198055fe3bad13e76ec8a9b9e37cd61da7b4ee1e5",
+ "assets/Nunito_700Bold.ttf": "ad443e47990c5fc4b263693b3018b7807868263b8c42ccb1115e030158931960",
+ "assets/appicon.webp": "d8cfffae557a39470340b5236156428dad6de8357e4b075e911bc7e0e355718e",
+ "assets/barea.webp": "896784a1ed9066dcb4e37433fcaca665a62b810a1c83f3e7ef3e19c452557c97",
+ "assets/bareb.webp": "5a687b6fd0da45a56c80df224230f389e1270fe4e850c33ca24e9b3e283f8131",
+ "assets/baskets.webp": "cc82b3bdfcf526a4dcd179644dc35f3475ca931ecaf6c3df86ece853b276a792",
+ "assets/bean.webp": "f719cd2ed46031edc2b2d64574843277c4d25dfddc88f180645d26fa906f6548",
+ "assets/biscuit.webp": "44d0eed3f48970218d284d9be98e892283950f5016f2de08df5a98bcf644175f",
+ "assets/border.webp": "428a46908df60581212add2b84172a87da647ba9e8ab6c65a8d75186596499fe",
+ "assets/cocoa.webp": "da8c3b45431ecbc00ae39f53e3ad5fe2729ca21769a86900701f2a8ec1ecaef2",
+ "assets/cold.webp": "70585525d3ff4b859889778e2e4194a779f8cbc80a3d954e69ca3f92bac4f073",
+ "assets/envelope.webp": "b850aca9670ee89a37907ea63a2b3ee7ef272b31c74cc03e04ffd61f1bb9ca46",
+ "assets/festoon.webp": "95cd478fb2176067c8c663082be42c1489b74f99aa6a13ace8254ac911303b0c",
+ "assets/first.webp": "41f40df508640e6178ca6d67756a5d69428ab87e91df982043a46710d9d35082",
+ "assets/garden.webp": "f10cc937406c1fa100eca3338661e4d5cd7ae0bd959d5e071f7fafa1e992576c",
+ "assets/half.webp": "cf5414cb58cd89b083a7390f3a961c64435cafa642d5b94d7564693e277afdd4",
+ "assets/herb.webp": "c53a23472b0380923aca223a54cf3063431a34cbae3d42f1ffaf2895d7ef87f0",
+ "assets/icon-180.png": "fac0dd2f6d006f799cdc87b9d1151c37907cc11495d331d0db09d79698e57b62",
+ "assets/icon-192.png": "888d0542318befae411d11be9c0a3e9bfeadc4269c4010a365c9cebb4cb61940",
+ "assets/icon-32.png": "bad68bf8da79cf087c1b4cbef71ce0adc84f81de5a7b13edbbe41502965f100a",
+ "assets/icon-512.png": "14227a478c72b813d79670c1859d96f592b2decb959d993e08824aa7d69228b6",
+ "assets/inside.webp": "94ef6be06cb93c5862991ca000522e0d4cefbaa274339d43ee942e1522dfbdac",
+ "assets/jam.webp": "8a61488981683c1652f09fa3adf371acdb04742d3cd517b0718f541b0cface34",
+ "assets/kitten.webp": "30d19abe8b1c1568141428e3414653bb3daf6f0d818d923ee001803a5bda62e5",
+ "assets/mida.webp": "7c9a7be7032c26c4c5db315b01b1d568af25fd85a80b2dc5eec8a66240f58de9",
+ "assets/midb.webp": "8d3962072b62de4986d3f75057d5e043ac980c5af506176a2954e242ba36762a",
+ "assets/oven.webp": "7c177e5f3183c684d970b9cacbce61269a18b0a72678d9e69ce08261a66e4b75",
+ "assets/parts.webp": "6e945cdd0e2982ccceea8935515a5b2b71c7d0c6cb0be083d3cc95ab1b4fbca0",
+ "assets/pine.webp": "e433dd920de12c0498fbf8f91000ca4abfb5f3fb79ae90ee43dcc0b307862f12",
+ "assets/projects.webp": "64a63bef381720ad1b840eb518d9af3017c9855961009bbb4ce8389333ce0a74",
+ "assets/ricotta.webp": "29c6fe6f0c9e802f3ad86ed0e4d7a89020006aa1735e5f3c8056ffff2fd55c63",
+ "assets/robin.webp": "8a1d4d9d423c1871a6c3f6e8b2254ccf92f48e41726ecb333e63a2605798346e",
+ "assets/rooms.webp": "cfa7e9c95f70c53ddff79a65eaf073c8510dc3af428ea983e34dc0572af7a5b9",
+ "assets/second.webp": "f38f438682d9705ea51514cca7651412d45a39944ef62e7894bdc186a21ee346",
+ "assets/sides.webp": "18feff9ec57b11877b96a5ecb5128f7d4f1ff1b0dba919481104572f213e9abd",
+ "assets/slate.webp": "8c637300f6e74e2c34633039bf2be8d93f2dd44ee37b5bbfce8b95db3b713a50",
+ "assets/slice.webp": "20514fcb62eff0ea6279b79c4849ede6007e431de5a114650269f987a8a3c1d8",
+ "assets/slicer.webp": "ce4045553da9c9f5263c1148b648e7dd0bf1bf3ea609bd60c6cbc2099579725e",
+ "assets/soil.webp": "225bd96e34ffcb2132793f7b3ea58fe1e06037fd5e0470d0d9c63225284e7744",
+ "assets/sprout.webp": "8e3eb1a253b9c6bc0203f589f5c80316c18ca4c2032b47aa469cb6c2ab69f2d3",
+ "assets/stake.webp": "fa32d7edc0a21276800feeddc006c7e705ed5d5d74b9fe5405c5979c21467608",
+ "assets/starts.webp": "7400d0eff5583e8ac8d5723b08306bf098e9da15259eafbe66eb01b6f4b643ac",
+ "assets/supper.webp": "0dbe8590534e1461064aa2a42fa7d4e7421fb4a82c796aeb6f71f5c7e576075a",
+ "assets/twigs.webp": "544fe13d77e5e8eedefbd61507f51292421d0b4bd5c7b4f15794ea0278aa69dd",
+ "assets/winter.webp": "88f9a5fc11d9cc08dda36a6113c643678d7d0f1b2929e606df500dc7b8320854",
+ "assets/younga.webp": "e59fecfd1da4254b81e22b3fb12aa938c5f9c7d8b18a61c430efe0aa850ade1c",
+ "assets/youngb.webp": "474f387231e80dd14ad54435f3bc0e9cd6b5ef3c809a95dde756bb4d3c45de23",
+ "boards.js": "55cc6ff0401ef8328819eda5d2336abe15ebb69c82c03ddcb8b499c7806c1245",
+ "celebrate.js": "d12addad6c3d3b6f2e1146bdbd0e74830e5ec655f9cfdcc23a08b94ac246c6d5",
+ "changes.js": "4b4ca3770c43949348ee04484bfb07916a2743385ba9a4fc5cb6625a5bc05d4f",
+ "checkpoint.js": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083",
+ "craft.js": "412c1821fd774798131d637c908748aebbc3b67c502088a6986a6c50ce9ecaa4",
+ "data.js": "6c5b6e01aaa9389c93eabb5b79c4dfd199f9ccad474b07c7cd26fa01928c262e",
+ "game.js": "875c5546bcdda040791d22f13f977bc9605fd88bf7f8ec5c988ebbfdb3b915c7",
+ "harvest.js": "39ecda345d605d68ba1c322d04bab413f21c8ca5b88ec482d04d04460d608c29",
+ "index.html": "c8003a34caac5c223c8dbe826114a76237b619fc9288fbbe82d24654d16417d6",
+ "install.js": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6",
+ "journal.js": "16e70bb65eb175f2c0a1f6b7780f8157dbf10e0a0c5387e128dea9c27f28e696",
+ "lessons.js": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a",
+ "logic.js": "66422b786971870dcc11d0c8212fa40823f30dc9fcb54f0fd18df0d9ee9f8065",
+ "maps.js": "830050f608cbb3ef3ceea74d8fe3b6ec3f33c005a6546b6cc124b24e5c2e1679",
+ "music.js": "7a3d0042a4f9ac07aa528d4cfb385f38e06fa710d78f0f022bc9e384fcaab3aa",
+ "outlines.js": "19724dbe3e52209bc1f045a6fcb88946996a764b34e40360429a9c344ba00720",
+ "scene.js": "14f8290e5f6afaa0151c327ab44714e6e3342a84bbc908396d67259781115808",
+ "style.css": "f013248155e9d449c25b1898f1dd3c69004731737d33bf4fabf8ef812a28b1b3",
+ "supper.js": "e2a7ceed16cd967fe8a5e70f8dfb958c35d5168e2198763c689ec8cfe4854f0a",
+ "updates.js": "ddbc50c3857a2e20c0a5dc62e25391b41f5d010c29cd6a208001ae847351114e",
+ "workshop.js": "1ebb065080ecb4edc15dd742648e46acfd180f0a8aa71ff057dcba8d2aa3a262"
+};
+// Generated builds prepend edition, historyNotes, files and fingerprint.
+// The active worker always serves a single verified edition, never a partially downloaded one.
+const scope=self.registration.scope
+const prefix='winter-blooms:'+scope+':'
+const name=prefix+edition+'-'+fingerprint
+const url=file=>new URL(file,scope).href
+const routes=new Map(Object.keys(files).map(file=>[url(file),file]))
+const key=href=>href===scope?'index.html':routes.get(href)
+const windows=()=>self.clients.matchAll({type:'window',includeUncontrolled:true})
+async function tell(data){
+ for(const w of await windows())if(w.url.startsWith(scope))w.postMessage({winter:true,edition,...data})
+}
+async function matches(res,digest){
+ if(!res||res.status!==200||res.redirected)return false
+ const bytes=await res.clone().arrayBuffer()
+ const buf=await crypto.subtle.digest('SHA-256',bytes)
+ return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('')===digest
+}
+async function load(file,prior){
+ const path=url(file)
+ if(prior){
+  const hit=await prior.match(path)
+  if(await matches(hit,files[file]))return hit
+ }
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000)
+ try{
+  const res=await fetch(path,{cache:'no-store',redirect:'error',signal:ctl.signal})
+  if(!await matches(res,files[file]))throw Error('Incomplete file '+file)
+  return res
+ }finally{clearTimeout(timer)}
+}
+async function complete(cache){
+ const keys=new Set((await cache.keys()).map(r=>r.url))
+ return Array.from(routes.keys()).every(path=>keys.has(path))
+}
+async function prepare(repair=false){
+ const cache=await caches.open(name)
+ const prev=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name).pop()
+ const prior=repair?cache:prev&&await caches.open(prev)
+ const todo=Array.from(routes.values()),total=todo.length
+ let done=0,failure
+ async function fill(){
+  while(todo.length&&!failure){
+   const file=todo.shift()
+   try{
+    const res=await load(file,prior)
+    await cache.put(url(file),res)
+    done++
+    if(done%5===0)await tell({kind:'progress',done,total})
+   }catch(error){failure=error}
+  }
+ }
+ await Promise.all(Array.from({length:4},fill))
+ if(failure||!await complete(cache)){
+  if(!repair)await caches.delete(name)
+  await tell({kind:'failed'})
+  throw failure||Error('Incomplete garden')
+ }
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ // Reject a stale CDN response instead of downgrading a working installation.
+ const older=(a,b)=>a.localeCompare(b,'en',{numeric:true})<0
+ for(const k of await caches.keys())if(k.startsWith(prefix)&&older(edition,k.slice(prefix.length).split('-')[0])&&await (await caches.open(k)).match(url('index.html'))){
+  const cached=await caches.open(k)
+  if(await cached.match(url('__complete__')))throw Error('Newer garden already installed')
+ }
+ await prepare()
+ await self.skipWaiting()
+})()))
+async function announce(){
+ await tell({kind:'ready',historyNotes})
+}
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(name)
+ await cache.put(url('__complete__'),new Response(edition)).catch(()=>{})
+ await self.clients.claim()
+ await announce()
+ // Retain the preceding release for other open windows until the following update.
+ const obsolete=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name)
+ for(const old of obsolete.slice(0,-1))await caches.delete(old)
+})()))
+let repairJob
+self.addEventListener('message',event=>{
+ if(event.data!=='winter:status')return
+ event.waitUntil((async()=>{
+  const cache=await caches.open(name)
+  if(!await complete(cache)){
+   if(!repairJob)repairJob=prepare(true).finally(()=>{repairJob=null})
+   await repairJob
+  }
+  if(event.source)event.source.postMessage({winter:true,edition,kind:'ready',historyNotes})
+ })())
+})
+self.addEventListener('fetch',event=>{
+ const r=event.request
+ if(r.method!=='GET')return
+ const u=new URL(r.url)
+ u.search='';u.hash=''
+ const file=key(u.href)
+ if(!file)return
+ event.respondWith((async()=>{
+  const cache=await caches.open(name)
+  const hit=await cache.match(url(file))
+  if(hit)return hit
+  const res=await load(file)
+  await cache.put(url(file),res.clone()).catch(()=>{})
+  return res
+ })())
+})
