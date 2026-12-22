@@ -38,6 +38,11 @@ const Rooms=(()=>{
   if(i===7)return '<span class="field"><span class="view" style="'+sheet(i,3)+'"></span></span>'
   let out='<span class="field" data-room="'+i+'" data-growth="'+q.join('')+'"><span class="view" style="'+sheet(i,0)+'"></span>'
   q.forEach((n,j)=>{
+   // Keep the canopy airy. The crowns stay in the soil through the final harvest.
+   if(i===2&&j===0&&n>=3){
+    out+='<span class="carrotLeaves '+(n===3?'young':'full')+'" data-sprite="'+(n===3?45:80)+'"><i></i></span>'
+    return
+   }
    if(n===1)out+=starts(i,j)
    if(n>1){
     const k=Math.min(3,n-1),id=i*5+j+35*(k-1)

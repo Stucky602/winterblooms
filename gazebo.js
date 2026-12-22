@@ -29,9 +29,8 @@ const Pavilion=(()=>{
   return '<div class="hanger">'+order.map((i,k)=>s.done.includes(i)?'<span style="left:'+(26+8*(reverse?6-k:k))+'%">'+Lights.art(i)+'</span>':'').join('')+'</div>'
  }
  function morning(s){
-  // Four bays, each from an actual upright to the next. Preserve the two sills.
-  const window='<span class="kitchenGlass">'+[0,1,2,3].map(i=>'<i style="background-position:'+((397+30.6*i)/(1536-30.6)*100)+'% '+(315/921*100)+'%"></i>').join('')+'</span>'
-  return '<div class="morning" role="img" aria-label="Breakfast in the gazebo. A path joins the green cottage door at left to the red greenhouse door at right.">'+window+hang(s,true)+garland()+'</div>'
+  // H2 is part of the finished plate. Four columns, three rows, no stretched panes.
+  return '<div class="morning" role="img" aria-label="Breakfast in the gazebo. A path joins the green cottage door at left to the red greenhouse door at right."><i class="doorKnob"></i>'+hang(s,true)+garland()+'</div>'
  }
  return {render,morning,items}
 })()

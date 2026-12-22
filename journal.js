@@ -170,7 +170,7 @@ function journalIndex(){
  const names=['Harvests','Projects','Discoveries','Glass ornaments','Dinner dishes']
  
  const icons=[produce(30),construction(0,5),'<span class="folioSprig"></span>',Lights.art(0),'<span class="folioPlate"></span>']
- return '<div class="bookIndex"><h2>Field journal</h2>'+names.map((v,i)=>btn('<span class="folioArt" aria-hidden="true">'+icons[i]+'</span><span><b>'+v+'</b><small>'+counts[i]+' of '+[35,12,5,8,5][i]+' found</small></span><strong>›</strong>','journalPage('+i+')','folioLine')).join('')+'</div>'
+ return '<div class="bookIndex"><h2>Field journal</h2>'+names.map((v,i)=>btn('<span class="folioArt" aria-hidden="true">'+icons[i]+'</span><span><b>'+v+'</b><small>'+counts[i]+' of '+[35,12,5,8,menuPages.length][i]+' found</small></span><strong>›</strong>','journalPage('+i+')','folioLine')).join('')+'</div>'
 }
 function journalPage(c,k=0){
  const found=(title,action,art='')=>btn(art+'<span>'+title+'</span>',action,'folioItem')
@@ -183,7 +183,7 @@ function journalPage(c,k=0){
  }else if(c===1)body='<p>Finish each project to add it here.</p>'+row(12,i=>full('p'+i)&&found(G.name('p'+i),"groupView('p"+i+"')",picture('p'+i)))
  else if(c===2)body='<p>Look closely at finished projects. Four of them hide something.</p>'+row(5,i=>d.seen.includes('s'+i)&&found(G.name('s'+i),"groupView('s"+i+"')",picture('s'+i)))+(available('s4')&&!d.seen.includes('s4')?btn('Look under the snow','discover(4)','primary'):'')+(full('s4')?btn('Visit the snowdrops','snowdrop()'):'')
  else if(c===3)body='<p>Gather a crop to find your first set of clues.</p>'+row(8,i=>d.lights.done.includes(i)&&(i!==7||Lights.morning(d.lights))&&found(i===7?'Christmas star':G.names[i],i===7?'Lights.dawn()':'Lights.order('+i+')',Lights.art(i)))+(G.names.some((_,i)=>Lights.open(d,i))?btn('Seven lights','Lights.home()','primary'):'')
- else body='<p>See how the harvest made its way to the table.</p>'+row(5,i=>total()===250&&!d.pending&&found(menuPages[i][1],'meal('+i+')',produce(menuPages[i][3][0])))
+ else body='<p>See how the harvest made its way to the table.</p>'+row(menuPages.length,i=>total()===250&&!d.pending&&found(menuPages[i][1],'meal('+i+')',produce(menuPages[i][3][0])))
  modal(title,'<div class="folioPage">'+body+'<div class="actions">'+btn('Journal','hide()','primary')+'</div></div>')
 }
 function journalCrop(i,j){

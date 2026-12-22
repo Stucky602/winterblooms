@@ -1,10 +1,10 @@
 # Steve & Shari’s Winter of Blooms
 
-Private build, v1.4.0. This is a private holiday game for two people who liked Bloom.
+Private build, v1.4.6. This is a private holiday game for two people who liked Bloom.
 
 ## iPhone and iPad
 
-For the Home Screen version, host the contents of dist together on HTTPS. The 1.4.0 ZIPs contain changes only. Merge one patch into a complete 1.3.0 installation. Keep both v1.1.0 and v1.3.0 asset directories. See UPDATING.md before publishing.
+For the Home Screen version, host the contents of dist together on HTTPS. The 1.4.6 ZIPs contain changes only. Merge one patch into a complete 1.4.0 installation. Keep v1.1.0, v1.3.0 and v1.4.0 asset directories. See UPDATING.md before publishing.
 
 Send the website link and the 28-second video in qa. Open the link in Safari. The title offers Add to Home Screen on iPhone and iPad. The button opens a four-step demonstration. Use Safari’s Share menu to do the actual installation. Choose Add to Home Screen, enable Open as Web App if offered, then tap Add. Look for the red greenhouse door. The suggested name is Winter Blooms.
 
@@ -51,7 +51,7 @@ The opening bench uses the five original boards from the Bloom handoff. Any benc
 
 Each project adds one named piece per first win. Each of the 75 construction wins adds a visible piece. In each bed, four wins grow the plant and the fifth places its produce on the shelf. Each of the 25 extra wins colors a detail in a discovery. The journal tracks 35 harvests, with six visible planting groups in the main scene. The peas and tomatoes are on the left. Carrot tops, greens, hanging berries and chard are on the right. Other crops appear in the room art, journal and menu. The plant choices are a winter fantasy. Distances and seasons are compressed.
 
-Tray 25 of the conservatory opens after 249 ordinary wins. That last solve starts the visit home. Eight scenes lead to the table. Pause, step back or skip ahead at any point. With Motion off, use Next to turn the pages. Return to the table from the journal and use Replay to see the kitchen again. Letter opens Kevin’s personal note. The five menu pages are in supper.js. Each ingredient opens its growing room and harvest memory.
+Tray 25 of the conservatory opens after 249 ordinary wins. That last solve starts the visit home. Seven scenes lead to the table. Choose Menu → The spiral tart → How we made it to see the two prep scenes. Pause, step back or skip ahead at any point. With Motion off, use Next to turn the pages. Return to the table from the journal and use Replay to see the kitchen again. Letter opens Kevin’s personal note. The six menu pages are in supper.js. Each ingredient opens its growing room and harvest memory.
 
 Inspect the completed nesting shelf, cabinet, clock and stove for four extra sets. Finish these and the 250 ordinary trays to uncover a final journal discovery. Bonus solves do not count toward dinner.
 
@@ -78,7 +78,7 @@ Use a current Node installation in this folder. The game, main test suite and bu
 - node tools/browser.js writes _test.html. Open it in a disposable browser profile to exercise keyboard focus, clicks, storage, hints, settings, a late tray and the ending. The page uses a dedicated test key. Read the console for its result.
 - npm run generate recreates boards.js. It is an authoring tool. Keep the released edition unchanged for existing players.
 
-See ARCHITECTURE.md for module boundaries, PLANTS.md for horticultural references and REVIEW-1.4.md for the latest checks.
+See ARCHITECTURE.md for module boundaries, PLANTS.md for horticultural references and REVIEW-1.4.6.md for the latest checks.
 
 ## Returning to a garden
 
@@ -86,7 +86,7 @@ In Journal → Our winter, move the slider and use Before to see the exact chang
 
 ## Packaging
 
-The full source includes 31 art masters under masters, ready-to-use WebP files under assets, and a complete static site in dist. For the gift, send the separate self-contained HTML or the file produced by npm run build. Keep the review pictures and notes away from the recipients if you want the ending to be a surprise.
+The full source includes 40 art masters under masters, ready-to-use WebP files under assets, and a complete static site in dist. For the gift, send the separate self-contained HTML or the file produced by npm run build. Keep the review pictures and notes away from the recipients if you want the ending to be a surprise.
 
 For a website, run npm test, then use the contents of dist as the site root. Keep the folder structure. If the host ignores _headers, configure revalidation for / and /index.html and cache the versioned files as immutable. Also revalidate sw.js, disable rewriting game files, and keep the same origin and path for existing saves. Anyone with access to the host may be able to open the gift. The game has no sign-in. No public deployment is required.
 

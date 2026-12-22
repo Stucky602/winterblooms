@@ -196,7 +196,7 @@ body.quiet *{animation:none!important}body.quiet .sky{display:none}
 @media(max-width:480px){.glean{gap:4px}.glean .produce{width:18%}}
 .barrelDark.primed{background:#93b5c6;box-shadow:inset 0 3px #45586b,inset 0 -2px #dae8f6}
 :root{--slicer:url(assets/slicer.webp);--ricotta:url(assets/ricotta.webp);--oven:url(assets/oven.webp);--starts:url(assets/starts.webp)}
-.dish1,.dish2,.dish3{background-size:100% 100%}
+.dish1,.dish2{background-size:100% 100%}
 .seedling{position:absolute;display:block;filter:drop-shadow(1px 2px 2px #160900);background:var(--starts) no-repeat;background-size:315.08% 328.27%}
 .seedling:before{display:block;content:"";padding-top:96%}
 .gift{margin:10px 0}.gift button{flex-shrink:0;font-size:14px}
@@ -1044,8 +1044,8 @@ button.folioLine{background:var(--slate) center/720px}
 .morning .citrusLine span{width:4%;padding-bottom:4%}
 .backStar{position:absolute;width:8%;left:46%;top:44%}
 .backStar:before{content:"";display:block;width:2px;background:#f9dc91;height:0;padding-bottom:22%;margin:auto}
-.kitchenGlass{position:absolute;left:25.84%;top:30.76%;width:9.98%;height:10.06%;display:flex}
-.kitchenGlass i{width:25%;background:var(--dawn) no-repeat;background-size:5019.6% 994.17%}
+
+
 .starry #tray{background:#091627 var(--slate) center/cover}
 #tray .tile.lamp .bauble{width:96%}
 #tray .tile.lamp.bulb{width:52%;height:52%;left:24%;top:24%}
@@ -1069,3 +1069,41 @@ button.folioLine{background:var(--slate) center/720px}
 .dawnZoom .morning{width:1200px;max-width:none;margin:0}
 #tray button .tile.bulb .bauble{filter:drop-shadow(0 0 2px #ebbe65)}
 .gazebo .hanger>span:before{background:#f4ce76}
+
+/* The same front elevation appears in every northward view. */
+:root{--north:url(assets/north.webp);--frost:url(assets/frost.webp);--basket:url(assets/basket.webp)}
+.dish0{background-size:100% 100%}
+.lettering{background-color:#102054}
+.titleYard{position:absolute;top:27.25%;left:-39%;width:178%;height:79.1111%;z-index:-1;pointer-events:none;overflow:hidden;
+ -webkit-mask-image:linear-gradient(transparent,#000 2.2%);mask-image:linear-gradient(transparent,#000 2.2%)}
+.yardBase,.yardLayer,.kitchenView,.kitchenView i,.moonHouse{display:block;position:absolute;left:0;right:0;top:0;bottom:0;background:var(--north) center/100% 100% no-repeat}
+.yardBase{background-image:var(--frost)}
+.warmPane{background-image:var(--frost);filter:sepia(.92) saturate(2.3) brightness(1.19)}
+.brassGrip{position:absolute;left:53.35%;top:48.63%;width:1.16%;height:1.74%;border-radius:50%;background:radial-gradient(circle at 35% 29%,#fff9c6 0%,#f8b632 32%,#9d5312 62%,#522009 83%);box-shadow:1px 2px 3px #2e0d00}
+.branchBird{position:absolute;z-index:-1;bottom:14%;left:2%;width:17%;height:11.33%;background:var(--robin) 0 100%/200% 200%;clip-path:polygon(3% 66%,31% 48%,43% 25%,59% 18%,74% 22%,81% 32%,89% 35%,80% 40%,73% 58%,59% 70%,63% 77%,73% 81%,60% 82%,54% 73%,51% 73%,52% 80%,61% 84%,47% 84%,45% 72%,35% 70%,25% 67%,2% 69%)}
+.kitchenView{background:none;pointer-events:none}
+.kitchenView i{background-size:92% 40.88889%;background-position:144% 14.5%}
+.miniHouse{background:var(--north) center 39%/cover no-repeat}
+.moonHouse{background-size:70% 46.67%;background-position:147.5% 48%;clip-path:polygon(65% 43%,67% 40%,78% 31%,79% 27%,81% 27%,81% 31%,86% 36%,86% 31%,90% 31%,90% 39%,93.5% 42%,93% 49%,87% 50%,81% 55.2%,76% 55.2%,69% 51%,64% 51%)}
+.moonFrost{filter:grayscale(1) brightness(.55)}
+.morning .hanger{top:1.5%}
+.morning .hanger>span{width:4.55%}
+.morning .hanger>span:nth-child(even):before{padding-top:76%}
+.gazebo .backStar{top:35.4%;left:46%;width:8%}
+.gazebo .backStar:before{padding-bottom:123%}
+:root{--salad:url(assets/salad.webp);--carrotleaf:url(assets/carrotleaf.webp)}
+.dish5{background-size:100% 100%}
+.carrotLeaves{position:absolute;width:24.1%;height:32.5%;left:13.55%;top:16.3%;background:var(--carrotleaf) center/100% 100% no-repeat;transform-origin:50% 89%;filter:brightness(.99) contrast(1.1) saturate(1.02) drop-shadow(0 2px 1.5px #180a03a8)}
+.carrotLeaves.young{transform:scale(.75,.63)}
+.moonHouse{clip-path:polygon(65.35% 42.85%,67% 40%,78% 31%,78% 27%,81% 27%,81% 31%,86% 36%,86% 31%,90% 31%,90% 39%,93.5% 42%,93.2% 47%,90% 47%,87.4% 48.5%,86% 51.5%,84.2% 51.9%,82% 55.2%,76% 55.2%,74.8% 54.5%,72% 51.4%,69.8% 51%,67.5% 48.1%,65.4% 48.1%)}
+:root{--drops:url(assets/drops.webp)}
+.pic.snowdrops{background:var(--drops) center/100% 100%}
+.carrotLeaves i{background:inherit;position:absolute;width:86%;height:88%;bottom:25%;left:7%;transform:scaleX(-1);z-index:-1}
+.morning .doorKnob{position:absolute;left:62.45%;top:42.9%;width:.49%;height:.82%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff4a2,#d18a11 55%,#583407);box-shadow:1px 1px 1px #3e0c0a}
+/* Keep the mapped window and the gazebo. Only the table settings change. */
+:root{--roots:url(assets/roots.webp);--plated:url(assets/plated.webp);--rolls:url(assets/rolls.webp)}
+.dish6{background-size:100% 100%}
+.tableArt:before{background:var(--plated) center/100% 100% no-repeat;clip-path:inset(43.6% 0 0)}
+.morning:before{content:"";position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:var(--rolls) center/100% 100%;clip-path:ellipse(16.2% 11.7% at 51.9% 81.5%)}
+#panel .dish + h2{margin-top:14px}
+#panel .recipeKey{margin-bottom:12px}

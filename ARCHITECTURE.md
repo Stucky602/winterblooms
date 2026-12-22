@@ -34,13 +34,13 @@ The storage key is steve-shari-winter-1. Edition 1 holds chronological first win
 
 The title says “The climbing wall”. A single crop thumbnail and numbered rows do not give a player a map. Each of seven rooms needs a distinct scene with five reachable crop locations. A and D compare 0, 12 and 25 wins in the same room. B verifies a nonsequential harvest changes the correct bed. F checks every link against the existing puzzle bank and the final gate. C reviews crop and location labels on narrow screens. E checks the route from a bed to the tray and back. G follows each of the existing five hidden sets and checks their optional status after a save is moved forward. The evidence must come from the running game. A gallery of illustrations disconnected from the player's progress would fail.
 
-## Runtime in v1.4.0
+## Runtime in v1.4.6
 
 - boards.js holds edition 1. logic.js implements growth and exact cover. data.js determines access, counts, crop names, menu, projects and validated import. game.js owns screen changes, normal drafts, input, audio and persistence.
 - lessons.js provides eight small trays. Demos and passed copies take the practice branch of the controller with a return address. Winning one cannot issue a campaign reward. Practice is always opt-in. The old noLessons field remains readable for save compatibility. Existing saves keep edition 1.
 - celebrate.js takes the ordered list of earned IDs and reconstructs the state on either side of the winning move. The controller records the win first. The timer only controls the presentation. It can be cancelled. Motion preferences skip the animation.
 - journal.js renders a prefix of earned IDs without changing the active save. A packet code indexes a known edition 1 ID. No solution, save or player data travels. Settings keeps a recovery copy when replacing a garden and checks for a conflicting local write.
-- style.css places the image sheets. tools/build.js embeds all 46 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
+- style.css places the image sheets. tools/build.js embeds all 54 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
 
 ## From a win to its picture
 
@@ -48,7 +48,7 @@ The title says “The climbing wall”. A single crop thumbnail and numbered row
 - For projects and hidden sets, craft.js draws a succession of parts from local sheets in 362-unit coordinates. The bench uses the same hand tool dimensions for its preview and finished state. The nesting shelf and robin have separate layers. When motion is disabled, the bird remains on its perch.
 - In the main house scene.js places the strawberry basket and cords separately on the existing glass. A dry gap between ropes stays clear. Front and interior maps share crop flags. A single win need not alter the title. The detailed rewards live in the corresponding rooms, projects and finds.
 - journal.js stores two optional local favorite IDs. Imports keep only recognized, already earned trays. Opening a gift uses guest play. Existing saves lacking gifts receive two empty slots.
-- supper.js contains the eight kitchen scenes and their crop indices. The table clears pending. The controls can cancel the timer. Changing tabs pauses the sequence and an interrupted first visit resumes on its saved course. The packed HTML includes full-resolution WebP sheets. Unused regions in the sheets are not game frames.
+- supper.js contains seven dinner scenes, two optional prep views and their crop indices. The table clears pending. The controls can cancel the timer. Changing tabs pauses the sequence and an interrupted first visit resumes on its saved course. The packed HTML includes full-resolution WebP sheets. Unused regions in the sheets are not game frames.
 
 workshop.js draws the open shelf, pump linkage and clock. harvest.js supplies 35 crop notes. Each crops up in the fifth win and on the completed bed.
 
@@ -58,7 +58,7 @@ Our winter uses chronological first wins. Its Previous, Next and Before controls
 
 Menu pages point into the ordered crop list using five beds per room. sourceBed uses the saved counts for that room and the same harvest note as the original reward. During the first visit, course and dinnerPaused survive reload. The table clears pending. A later replay is optional.
 
-The portable build embeds 46 WebP files. The website uses the process described below.
+The portable build embeds 54 WebP files. The website uses the process described below.
 
 ## Interface and launch in 1.1
 
@@ -90,3 +90,45 @@ music.js runs a pair of synchronized audio loops per arrangement. recordings.js 
 lights.js owns seven optional room paths and the final ordering puzzle. glass.js holds 22 boards. The normal Bloom controller and solver handle their growth rules. Save validation checks prerequisites and completed orders. Version 1.3 saves receive an empty lights state and existing harvests count. The Journal groups unlocked entries and masks the rest.
 
 gazebo.js clips furniture by outline. Seven solved shelves determine the objects present and their individual ornaments. The morning camera reverses the final order on the same beam. A four-column kitchen window is assembled at runtime. Raw master sheets include unused pixels. Compare the composite against qa/Building-reference.jpg. tools/site-plan.js checks the route and bearings, and writes qa/Garden-plan.svg. It does not project the artwork mathematically.
+
+## Drawing rules in 1.4.6
+
+The H, G and Z numbers in qa/Garden-plan.svg are permanent reference points. Check the marked views on qa/Building-reference.jpg whenever a room, illustration, icon or reward changes. Use the current rendered composites. A full source sheet can include unused parts from earlier editions.
+
+The same south elevation informs the title, journal photographs, kitchen window, moon garden, installation preview and icons. The east wall is visible from the breakfast seat. The two worktop shots face the north wall from inside the house. The window frame masks the exterior separately through each of its twelve panes.
+
+Grow real plants and serve recognizable ingredients. Keep each plant's crown, petioles, leaves and roots together. Use braided bread for a basket, pretzels for beams and sliced citrus for glass. A prepared dish may contain cut produce. A raw carrot gets carrot greens. Keep a sprig of rosemary separate. Compare new art between the adjacent courses, at phone scale and close up. Keep the warm rim light on the objects near a candle. Avoid changing the whole game palette to match one picture.
+
+## Kitchen sequence in 1.4.6
+
+The numerical IDs in Courses are saved values. Append new IDs and place them in plateOrder where they play. Keep data.js in step with the highest supported ID. On reload 5 still means the beans, 6 the roast and 7 dessert. The new two-bowl still uses 8. Forward, back, music and the progress marks use presentation order. The journal and menu count the entries in menuPages. Ingredient IDs refer to planting positions, in groups of five. Keep both directions of this link usable.
+
+IDs 1 and 2 now open from the tart recipe. An old dinner paused at either moves to the baked tart, ID 3. The four panels of sides.webp are soup, pickles, dessert and the oven, in reading order. The roast has its own sheet. The table uses the same window mask as before. Its lower layer is plated.webp. The gables above the red door and bench use plain glass. The small handheld orange suncatcher is a separate project.
+
+For art revisions, run node serve.cjs from tools/kitchen and node render.cjs from tools/ribbons with @napi-rs/canvas available. The PNG masters are already rendered. No graphics packages are required to build or play. Keep the top of the tart referenced to the front pastry in sides.png. Any changed camera angle, pastry or plate requires checking the traced rim and cut faces again.
+
+### The two served pieces
+
+tools/kitchen/knife.cjs defines the shared edges and the vegetable landmarks on each cut. Its angular deflections average to zero weighted by radius, keeping the portions constant. faces.cjs maps those landmarks into section.png, the approved cross-section artwork. Each top samples the same oven tart. Shadows and crumbs belong to the destination. The cross section illustrates depth from the same reference, without reconstructing a real pastry volume.
+
+tools/ribbons/pile.cjs reads the settled meshes and measures the centreline of each strip. render.cjs assigns visible pixels to individual strips. material.cjs limits the food texture to these regions. The game shows the final frame of the simulation. See qa/Ribbon-geometry.json for dimensions and occlusion.
+
+After changing either master, inspect it at full size and in both dinner views, encode the corresponding WebP, then update the approved art hashes in tools/kitchen/cuts.json only after inspection. Run npm test and npm run build. The ordinary build uses the checked-in assets.
+
+### Offline rendering in 1.4.6
+
+In tools/kitchen/pressure.cjs, a row of coupled springs models each radial cut. The three shared edge profiles each carry a different pressure pattern. The simulation pushes down through the vegetables, cheese and tomato. A stiffer pastry layer sits on a fixed support. Some compression remains after unloading. The renderer samples the inverse depth map and adds local drag and loose crumbs. The shared area calculation uses undeformed pastry coordinates. The effect is an approximation for illustration. The solver constants are not measured food properties.
+
+The prepared plate artwork in place.png includes the side dishes and corrected carrot crowns. Keep the carrots' thick ends toward their stems. The dinner renderer adds both slices, the serving board tart and their contact shadows. The active window is always rendered separately.
+
+Each strip begins as a vertical 49 by 11 grid. For each of six drops, the middle of the upper edge follows the recorded grip for 300 steps. All strips settle together for another 150 steps. The active mesh keeps earlier positions and velocities. Constraints resist stretching, shear and bending. Each contact between free nodes moves both participants. Board friction and strip friction are tuned separately. These values approximate the behavior of damp vegetables and have no experimental calibration. Only after the last release does the solver correct residual centreline strain across all six strips.
+
+Run `bash reproduce.sh /absolute/output/directory` from tools/ribbons on Linux with g++, Node, @napi-rs/canvas and ffmpeg available. This offline study checks the saved JSON, then generates the comparison image, silent movie and standalone replay. Floating point differences between compilers may affect the equality check. All binary caches are temporary. The phone uses only the prepared WebP. The simulation and the review controls add no dependencies to the game.
+
+* fixed.cpp repeats the prior release. The old clip records just the incoming strip. Earlier ones come from the previous release’s stored poses.
+* drop.cpp maintains all strips together. The solver writes XYZ doubles for each active vertex every five steps. The offline HTML quantizes these recordings to 1/32 board unit. The movie reads the original doubles.
+* control.cpp repeats the new friction with the earlier layers locked. The player uses the last sampled frame for this control, before any global strain correction.
+* The GHOST_LAST build removes contact between the last strip and its five predecessors. The two piles are identical until drop six. The viewer hides the test strip in both panes and compares the last sampled frames before correction. Its invisible path is excluded from collision reporting.
+* motion.cjs compares the grip samples, immobility of the controls, and net change from the beginning of each drop. verify.cpp checks sampled frames for edge crossings through nonadjacent triangles. This test does not certify continuous collision detection or coplanar contacts.
+
+Changing a mesh also requires registering surface.png again. Set UNLIT=1 to prepare a guide render. Keep a backup of the approved master first. The previous Ribbon-study and Serving-comparison sheets in qa belong to 1.4.5.

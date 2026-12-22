@@ -15,7 +15,7 @@ const projects=[
  ['Potting bench','Legs|Lower shelf|Countertop|Seed tray|First seedling','A green shoot has pushed through the soil. There’s just enough room on the bench for another pot.'],
  ['Robin’s nesting shelf','Floor|Walls|Roof|Perch|Radish robin','A robin tries the ledge under the eaves. Picture this spot when spring comes.'],
  ['Cat’s basket','Base|Braided sides|Rim|Cushion|Sleeping kitten','A yawn, two paws over the edge, then she curls up again.'],
- ['Orange suncatcher','Copper rim|Citrus slices|Fine wire|Green leaf|Hanging loop','The orange catches the last light of the day. Look above the red door.'],
+ ['Orange suncatcher','Copper rim|Citrus slices|Fine wire|Green leaf|Hanging loop','Hold it up to the window. A little patch of amber light falls across your palm.'],
  ['Herb rack','Crossbar|Pegs|Rosemary|Thyme|Lavender','The rosemary brushes your sleeve. You can still smell it at the door.'],
  ['Seed cabinet','Frame|Drawers|Knobs|Glass jars|Mortar','One drawer stops an inch short. There’s something behind it.'],
  ['Gramophone','Case|Turntable|Tonearm|Horn|Record','A new waltz is on the turntable. Choose it in Settings.'],
@@ -30,7 +30,7 @@ const secrets=[
  ['The lost packet','p5','Look behind the shallow drawer.','There are enough heirloom seeds here for another winter.'],
  ['The moon garden','p11','Follow the moonlight.','The white flowers open when the snow turns blue.'],
  ['The mouse pantry','p9','Follow the floury footprints.','Someone saved a little tart for each of the mice.'],
- ['First snowdrop',null,'A green tip peeks through the snow.','In the morning, the first snowdrop opens by the door.']
+ ['First snowdrop',null,'A green tip peeks through the snow.','In the morning, the first snowdrop opens beside the east wall.']
 ]
 const all=Object.keys(BOARDS),main=all.filter(k=>k[0]!=='s'),list=Object.values(BOARDS).flat(),lookup=Object.fromEntries(list.map(b=>[b.id,b]))
 const name=t=>t[0]==='p'?projects[+t.slice(1)][0]:t[0]==='s'?secrets[+t.slice(1)][0]:names[+t.slice(1)]
@@ -69,7 +69,7 @@ function checked(raw){
  if(Array.isArray(raw.gifts))d.gifts=[0,1].map(i=>known(raw.gifts[i])&&d.wins.includes(raw.gifts[i])?raw.gifts[i]:null)
  d.last=raw.last
  if(!allowed(d,lookup[d.last])||d.pending&&total(d)!==250)throw Error('Locked tray')
- d.course=d.pending&&Number.isInteger(raw.course)&&raw.course>=0&&raw.course<8?raw.course:0
+ d.course=d.pending&&Number.isInteger(raw.course)&&raw.course>=0&&raw.course<9?raw.course:0
  if(!d.pending)d.dinnerPaused=false
  if(Array.isArray(raw.seen))d.seen=all.filter(t=>t[0]==='s'&&raw.seen.includes(t)&&open(d,t))
  for(const [id,h] of Object.entries(raw.drafts)){

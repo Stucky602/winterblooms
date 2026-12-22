@@ -36,32 +36,47 @@ const Greenhouse=(()=>{
  }
  return {map,render}
 })()
-// The small exterior has its own perspective. Coordinates in each 591 x 887 portrait.
+// South elevation. All clips are registered to the same 1536 x 1024 view.
+// Use the original title lettering above it. The wall code here is also used by the Journal.
 function facade(data){
  const n=Garden.total(data),state=Greenhouse.map(data),has=t=>Garden.full(data,t)
- let out='<div class="art" data-facade="winter"></div>'
- function add(visible,p,tag='',src = 'right'){
-  if(visible)out+='<div class="art" '+(tag?'data-crop="'+tag+'"':'')+' style="background-position:'+src+';clip-path:'+contour(p,591,887)+'"></div>'
+ let out='<div class="art lettering" style="background-position:'+(n>=125?'right':'left')+' center"></div>'
+ let face='<div class="yardBase"></div>'
+ const show=(p,tag='',cls='')=>{
+  face+='<i class="yardLayer '+cls+'" '+(tag?'data-crop="'+tag+'"':'')+' style="clip-path:'+contour(p,1536,1024)+'"></i>'
  }
- if(n===250)return '<div class="art" style="background-position:right" data-facade="full"></div>'+vapour(79,35)
- // Repair the broken panes first. Later projects each have their own silhouette.
- add(n>=1,'155,519 202,519 202,608 155,608','','center')
- add(n>=2,'350,469 400,469 400,607 335,610 335,582 350,581','','center')
- add(n>=3,'470,481 496,481 496,597 470,597','','center')
- add(n>=4,'203,381 265,381 265,429 203,438','','center')
- add(n>=5,'114,464 205,464 205,429 262,429 262,431 215,451 201,478 201,612 116,612','','center')
- add(n>=5,'325,469 540,461 540,577 401,615 325,611','','center')
- add(n>=5,'315,319 460,355 543,455 404,467','','center')
- add(has('p9'),'435,312 431,291 450,266 520,245 502,282 460,312','','center')
- add(has('p3'),'126,464 262,317 393,465 325,465 308,439 267,426 230,435 206,465')
- add(has('p8'),'211,512 218,478 238,464 264,451 291,465 315,484 319,520 305,542 303,554 280,552 293,582 270,575 258,562 236,581 244,554 219,555 223,534')
- add(has('p1'),'0,827 55,782 11,744 39,684 97,664 144,691 122,742 113,761 161,743 199,694 224,739 175,768 125,786 110,849 69,860 33,823 0,856')
- add(n>=125,'0,0 481,0 544,40 591,38 591,253 484,249 423,285 344,262 314,277 280,250 251,253 210,323 64,290 0,240')
- add(state.peas,'121,605 123,501 135,476 143,481 149,505 158,496 164,515 158,597','peas')
- add(state.tomatoes,'163,598 165,537 178,501 194,491 199,541 203,600','tomatoes')
- add(state.carrots,'330,606 333,523 346,534 366,511 377,527 392,510 401,558 401,608','carrots')
- add(state.chard,'409,480 425,488 440,520 452,479 468,487 483,538 475,584 435,602 419,601','chard')
- add(state.greens,'487,577 489,538 498,522 518,534 531,520 540,541 538,569','greens')
- add(state.berries,'498,496 512,469 527,488 520,475 517,467 532,493 534,505 525,520 514,524 502,513','berries')
- return out+(has('p9')?vapour(79,35):'')
+ // Unfrost a separate pane on each of the first five trays.
+ const panes=[[489,573],[985,1047],[578,626],[913,979],[631,677],[862,908]]
+ panes.forEach(([l,r],i)=>{if(n>Math.min(4,i))show(l+',342 '+r+',342 '+r+',549 '+l+',549','','warmPane')})
+ if(has('p9'))show('898,0 1176,0 1176,192 945,162')
+ if(has('p3'))show('494,333 768,112 1034,333 844,333 822,311 787,299 750,299 718,310 694,333')
+ if(has('p8'))show('692,413 701,361 726,329 774,315 816,338 841,379 839,421 817,449 815,499 777,462 727,506 737,451 710,446')
+ if(state.tomatoes)show('579,348 677,348 677,548 579,548','tomatoes')
+ if(state.peas)show('489,347 574,347 574,548 489,548','peas')
+ if(state.greens)show('861,349 906,349 906,482 884,489 861,480','greens')
+ if(state.carrots)show('861,478 886,494 907,479 924,464 951,481 963,517 978,534 969,548 861,548','carrots')
+ if(state.chard)show('956,495 968,470 996,456 1020,455 1038,439 1046,446 1046,549 961,549 976,531','chard')
+ if(state.berries)show('981,342 989,342 1005,383 1045,375 1045,434 1019,447 1015,456 979,467 947,458 929,451 924,431 914,425 934,402 955,399','berries')
+ if(n===250)face='<div class="yardLayer"></div>'
+ // A real latch belongs on the finished door as well as the bare one.
+ face+='<span class="brassGrip"></span>'
+ out+='<div class="titleYard" data-facade="'+(n===250?'full':'winter')+'">'+face+'</div>'
+ if(has('p1'))out+='<span class="branchBird"></span>'
+ return out
+}
+// H2. Each opening samples the same field. Keep the actual pretzel bars, candles
+// and spruce outside these polygons. The extra view to the right contains the spur.
+function kitchenView(){
+ const cols=[[86,184],[195,290],[306,435],[447,529]]
+ const top=['86,139 86,96 107,97 99,78 132,51 153,56 164,47 184,58',
+ '195,54 219,72 216,55 237,61 249,42 272,35 275,55 290,50',
+ '306,44 331,61 341,49 361,44 374,57 386,49 400,74 424,48 435,45',
+ '447,47 468,62 480,49 493,55 513,38 528,46']
+ let shapes=[]
+ cols.forEach(([a,b],i)=>{
+  shapes.push(top[i]+' '+b+',149 '+a+',149')
+  shapes.push(a+',162 '+b+',162 '+b+',272 '+a+',272')
+  shapes.push((i===0?'87,284 87,308 98,299 87,315 87,330 91,331 93,342 97,343 92,334 93,331 98,320 107,319 114,328 114,334 112,341 102,344 98,342 95,349 98,353 104,351 99,361 92,375 111,357 124,351 119,365 140,360 111,374 124,378 125,382':a+',283 '+a+',382')+' '+b+',382 '+b+',284')
+ })
+ return '<span class="kitchenView" aria-hidden="true">'+shapes.map(p=>'<i style="clip-path:'+contour(p,600,900)+'"></i>').join('')+'</span>'
 }
