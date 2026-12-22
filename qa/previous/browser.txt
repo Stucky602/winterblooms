@@ -1,0 +1,25 @@
+js: INPUT true 3 -1 row 2, column 1. Seed 2, 1 left
+js: AUDIO running
+js: TOUCH true
+js: INPUT true 3 3 row 3, column 1. Sprout of row 2, column 1
+js: KEY ArrowRight true
+js: KEY   true
+js: INPUT true 7 3 row 3, column 2. Seed 1, 0 left
+js: PASS · 175 levels, 35 beds, smallest 47px, 25 secret wins, epilogue at width 1440
+js: PASS browser · complete route, target 84.15625 · width 1440
+js: PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 320
+js: PASS browser · complete route, target 44.03125 · width 320
+js: PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 390
+js: PASS browser · complete route, target 55.3125 · width 390
+js: PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 844
+js: PASS browser · complete route, target 44.765625 · width 844
+js: LAYOUT 1440 {"pages":176,"targets":2331,"min":44} problems 0 []
+js: LAYOUT 320 {"pages":176,"targets":2331,"min":44} problems 0 []
+js: LAYOUT 390 {"pages":176,"targets":2331,"min":44} problems 0 []
+js: LAYOUT 844 {"pages":176,"targets":2331,"min":44} problems 0 []
+js: PASS previous draft 3
+js: PASS live version update and restored partial board
+js: PASS actual reload at soup and table clears pending
+js: PASS partial replay preserved
+js: PASS completed garden reload
+js: PASS missing pack fallback

@@ -1,0 +1,77 @@
+pixwip.png 100/100 art changes. Smallest: [
+  {
+    group: 11,
+    win: 7,
+    points: 76,
+    minx: 86,
+    miny: 67,
+    maxx: 106,
+    maxy: 85
+  },
+  {
+    group: 11,
+    win: 8,
+    points: 100,
+    minx: 83,
+    miny: 78,
+    maxx: 94,
+    maxy: 88
+  },
+  {
+    group: 9,
+    win: 6,
+    points: 118,
+    minx: 116,
+    miny: 93,
+    maxx: 127,
+    maxy: 104
+  },
+  {
+    group: 4,
+    win: 2,
+    points: 136,
+    minx: 38,
+    miny: 19,
+    maxx: 143,
+    maxy: 26
+  }
+]
+pixbatch.png 175/175 art changes. Smallest: [
+  {
+    group: 12,
+    win: 1,
+    points: 232,
+    minx: 205,
+    miny: 68,
+    maxx: 254,
+    maxy: 87
+  },
+  {
+    group: 10,
+    win: 1,
+    points: 238,
+    minx: 52,
+    miny: 68,
+    maxx: 100,
+    maxy: 87
+  },
+  {
+    group: 26,
+    win: 1,
+    points: 245,
+    minx: 124,
+    miny: 65,
+    maxx: 172,
+    maxy: 83
+  },
+  {
+    group: 31,
+    win: 1,
+    points: 266,
+    minx: 138,
+    miny: 71,
+    maxx: 161,
+    maxy: 92
+  }
+]
+Every harvest affects only the shelf. All other growth is in the garden.

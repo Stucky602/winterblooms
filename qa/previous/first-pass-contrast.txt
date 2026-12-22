@@ -1,0 +1,7 @@
+slate · sampled text area, minimum 9.14, 1st percentile 11.89, median 13.25 · 100.00% at 4.5 or better
+pine · sampled text area, minimum 6.84, 1st percentile 8.22, median 10.35 · 100.00% at 4.5 or better
+jam · sampled text area, minimum 1.09, 1st percentile 7.92, median 15.03 · 99.48% at 4.5 or better
+stake · sampled text area, minimum 3.89, 1st percentile 6.96, median 9.25 · 99.98% at 4.5 or better
+biscuit · sampled text area, minimum 1.39, 1st percentile 3.36, median 5.55 · 86.45% at 4.5 or better
+envelope · sampled text area, minimum 3.96, 1st percentile 9.03, median 11.81 · 100.00% at 4.5 or better
+cocoa · sampled text area, minimum 7.20, 1st percentile 10.80, median 14.24 · 100.00% at 4.5 or better

@@ -1,0 +1,237 @@
+'use strict'
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
+const B=require('../logic.js'),boards=require('../boards.js')
+const source=file=>fs.readFileSync(path.join(__dirname,'..',file+'.js'),'utf8')
+const G=vm.runInNewContext(source('data')+'\nGarden',{Bloom:B,BOARDS:boards})
+const shapes=new Set()
+let tested=0,removed=0,steps=0
+const masks=[1,2,4,8,3,12,15]
+for(const [name,pack] of Object.entries(boards)){
+ const index=+name.slice(1),family=name[0]
+ assert.equal(pack.length,family==='w'?25:family==='p'&&index>=9?10:5)
+ let score=0
+ for(const [i,b] of pack.entries()){
+  assert.equal(b.id,name+'-'+(i+1))
+  assert.equal(b.mask,family==='w'?masks[index]:0)
+  const shape=B.canonical(b)
+  assert(!shapes.has(shape),b.id+' repeats another board')
+  shapes.add(shape)
+  const g=B.setup(b),q=g.solve(2)
+  assert.deepEqual(q.out,[b.answer],b.id)
+  assert.equal(q.split,0,b.id)
+  assert.equal(q.score,b.score)
+  assert.equal(q.depth,b.rounds)
+  assert(b.score>=score,b.id)
+  score=b.score
+  for(let bit of [1,2,4,8])if(bit&b.mask){
+   assert.equal(B.setup(b,b.mask&~bit).solve(2).out.length,2,b.id+' redundant '+bit)
+   removed++
+  }
+  const a=B.rootMap(b),route=[]
+  while(a.includes(-1)){
+   const j=g.ids.find(i=>a[i]<0&&!g.tryMove(a,b.answer[i],i))
+   assert(j!==undefined,b.id)
+   a[j]=b.answer[j];route.push(j);steps++
+   assert(g.valid(a),b.id)
+  }
+  assert(g.valid(a,true))
+  for(const i of route.reverse()){assert.equal(g.tryMove(a,-1,i),'');a[i]=-1;assert(g.valid(a))}
+  assert.deepEqual(a,B.rootMap(b))
+  tested++
+ }
+}
+assert.equal(tested,275)
+console.log(tested+'/275 levels solved uniquely, no guesses in the shape solver, no rotated or reflected repeats.')
+console.log(removed+'/'+removed+' individual rule removals gave multiple answers. '+steps+' growth moves added and removed.')
+const d=G.empty(),finish=b=>{assert(G.allowed(d,b),b.id);d.wins.push(b.id)}
+assert(!G.open(d,'p1'));assert(!G.open(d,'w0'))
+finish(boards.p0[0]);assert(G.open(d,'p1'));assert(!G.open(d,'w0'))
+boards.p0.slice(1).forEach(finish);assert(G.open(d,'w3'));assert(!G.open(d,'w4'))
+for(let i=0;i<6;i++)boards['w'+i].slice(0,5).forEach(finish)
+assert(G.open(d,'w6'));assert(!G.allowed(d,boards.w6[24]))
+while(G.next(d))finish(G.lookup[G.next(d)])
+assert.equal(d.wins.length,250);assert.equal(d.wins.at(-1),'w6-25')
+assert(!G.open(d,'s4'));for(let i=0;i<5;i++)boards['s'+i].forEach(finish)
+assert.equal(G.total(d),250);assert.equal(G.checked(d).wins.length,275)
+for(const invalid of [{wins:['constructor']},{last:'__proto__'},{drafts:[]},{wins:['p0-1','p0-1']},{wins:['w6-25']},{drafts:{'p0-1':{a:[],r:-1,past:[],future:[]}}},{pending:true},{edition:2}]){
+ assert.throws(()=>G.checked({...G.empty(),...invalid}))
+}
+console.log('250 main and 25 bonus trays accessible in order. Rejected 8/8 malformed backups.')
+// DOM facade for a repeatable regression run. Rendering is checked separately in a browser.
+const mem={},localStorage={getItem:k=>mem[k],setItem:(k,v)=>mem[k]=v}
+function runtime(){
+ const dom={}
+ const get=id=>dom[id]||(dom[id]={hidden:true,dataset:{},style:{},clientWidth:330,children:[],setAttribute(){},removeAttribute(){},appendChild(el){this.children.push(el)},querySelector(){return {focus(){}}}})
+ const context={assert,console,clearInterval,localStorage,window:{scrollTo(){},addEventListener(){}},document:{getElementById:get,createElement:()=>get(Math.random()),body:{},addEventListener(){}}}
+ Object.defineProperty(get('app'),'innerHTML',{get(){return this.html},set(s){this.html=s;delete dom.tray}})
+ vm.createContext(context)
+ for(const f of ['logic','boards','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','game'])vm.runInContext(source(f),context)
+ return code=>vm.runInContext(code,context)
+}
+let run=runtime()
+run(`assert(app.innerHTML.includes('Begin'));enter();assert(lesson);leavePractice();tap(3);tap(0);assert.equal(total(),0);hint();assert($('status').innerHTML.includes('Take back'));undo(false);tap(6);tap(2);tap(5);tap(4);tap(5);assert(st.a[5]===2);assert($('status').innerHTML.includes('connects'))`)
+run=runtime()
+run(`assert(app.innerHTML.includes('Continue'));enter();assert.equal(st.a[4],2);undo(false);assert.equal(st.a[4],-1);undo(true);assert.equal(st.a[4],2);restart();undo(false);assert.equal(st.a[4],2);tap(8);tap(1);tap(0);assert.equal(total(),1);undo(false);undo(true);assert.equal(total(),1);advance();assert.equal(board.id,'p0-2')`)
+run=runtime()
+run(`assert(app.innerHTML.includes('Continue'));enter();assert.equal(board.id,'p0-2');let realSave=save;save=()=>{}
+ function finishTray(b){
+  play(b.id,true)
+  while(st.a.includes(-1)){
+   let j=g.ids.find(i=>st.a[i]<0&&!g.tryMove(st.a,b.answer[i],i)),owner=b.answer[j]
+   tap(owner);tap(j);assert.equal(st.a[j],owner)
+   undo(false);assert.equal(st.a[j],-1);undo(true);assert.equal(st.a[j],owner)
+  }
+  assert(won(b.id));restart();assert(st.a.includes(-1));undo(false);assert(g.valid(st.a,true))
+ }
+ for(let name of G.main)for(let b of BOARDS[name])finishTray(b)
+ assert.equal(total(),250);assert(d.pending);realSave()`)
+run=runtime()
+run(`assert(app.innerHTML.includes('Follow the footprints'));d.quiet=true;enter();assert(d.pending);assert(app.innerHTML.includes('Skip to dinner'));table();assert(!d.pending);assert(app.innerHTML.includes('Letter'));meal();assert($('panel').innerHTML.includes('Pumpkin'));letter();assert(d.letter);assert($('panel').innerHTML.replace(/<[^>]*>/g,'').includes('What up Big Dawg and Mrs Big Dawg!'));assert($('panel').innerHTML.includes('I heard you liked my games but specifically were enjoying bloom, so I decided to make you a whole game around it as a treat.'));assert($('panel').innerHTML.includes('Happy holidays to you both,<br><span class="signature">Kevin</span>'));hub(2);assert(app.innerHTML.includes('Return to the table'))`)
+console.log('250/250 main trays replayed through the controller with undo, redo and restart. Passed reload, intro, dinner and letter.')
+run=runtime()
+run(`d=G.empty();d.wins=BOARDS.p0.map(b=>b.id);d.last='p0-5';enter();assert(lesson);leavePractice();assert.equal(board.id,'w0-1')
+ const plants={peas:'w0-1',tomatoes:'w1-1',carrots:'w2-1',greens:'w2-16',berries:'w3-1',chard:'w6-16'}
+ for(let mask=0;mask<64;mask++){
+  d.wins=BOARDS.p0.map(b=>b.id)
+  Object.values(plants).forEach((id,i)=>{if(mask&(1<<i))d.wins.push(id)})
+  const state=Greenhouse.map(d)
+  Object.keys(plants).forEach((k,i)=>assert.equal(state[k],!!(mask&(1<<i))))
+  const inside=greenhouse()
+  assert(!cover().includes('class="inside"'))
+  for(const k of Object.keys(plants))assert.equal(cover().includes('data-crop="'+k+'"'),state[k])
+  d.wins.reverse();assert.equal(greenhouse(),inside)
+ }
+ d.wins=G.main.filter(k=>k[0]==='p').flatMap(k=>BOARDS[k].map(b=>b.id))
+ assert(!Greenhouse.map(d).tomatoes);assert(!Greenhouse.map(d).peas);assert(!Greenhouse.map(d).carrots);assert(Greenhouse.map(d).berries)
+ for(const tag of ['s0','s1','s2','s3']){
+  discover(+tag[1]);assert.equal(group,tag)
+  for(const b of BOARDS[tag]){play(b.id);while(st.a.includes(-1)){let i=g.ids.find(j=>st.a[j]<0&&!g.tryMove(st.a,b.answer[j],j));tap(b.answer[i]);tap(i)}assert(won(b.id))}
+ }
+ assert(!available('s4'));assert.equal(total(),75)`)
+console.log('64/64 planting combinations matched in both title windows and the greenhouse. Bonus trays leave the main count intact.')
+run=runtime()
+run(`d=G.empty();enter()
+ assert.equal(lesson.i,0)
+ const bankShapes=new Set(G.list.map(Bloom.canonical))
+ const before=JSON.stringify(d.drafts)
+ for(let i=0;i<8;i++){
+  startPractice(i,'p0-1')
+  assert(!bankShapes.has(Bloom.canonical(board)))
+  bankShapes.add(Bloom.canonical(board))
+  const q=g.solve(2);assert.equal(q.out.length,1)
+  for(const mask of [1,2,4,8])if(board.mask&mask)assert.equal(Bloom.setup(board,board.mask&~mask).solve(2).out.length,2)
+  const first=coach()[0];tap(first);tap(coach()[0]);undo(false);undo(true);restart()
+  let steps=0
+  while(!g.valid(st.a,true)&&steps++<40){const tip=coach()[0];assert(tip!==-1);tap(tip)}
+  assert(g.valid(st.a,true));assert.equal(d.wins.length,0);assert.equal(JSON.stringify(d.drafts),before)
+ }
+ leavePractice();assert.equal(board.id,'p0-1');tap(3);tap(6)
+ const state=JSON.stringify(st)
+ startPractice(4);tap(5);tap(4);assert(coach()[1].includes('another plant'));tap(coach()[0]);assert.equal(st.a[4],-1)
+ leavePractice();assert.equal(JSON.stringify(st),state)
+ const copy=JSON.parse(JSON.stringify(d));delete copy.trained;assert.equal(G.checked(copy).trained.length,0)
+ for(let i=0;i<7;i++){
+  const t='w'+i
+  for(let a=0;a<7776;a++){
+   const q=[0,1,2,3,4].map(k=>Math.floor(a/6**k)%6)
+   const wins=BOARDS[t].filter((b,j)=>(j%5)<q[Math.floor(j/5)]).reverse().map(b=>b.id)
+   assert.equal(Rooms.counts({wins},i).join(),q.join())
+   const markup=Rooms.render(i,q,0,true)
+   assert.equal(markup.split('onclick=').length,6)
+   assert(!markup.includes('undefined'))
+  }
+ }`)
+console.log('8/8 guided demos solved independently. Draft unchanged. All 54,432 room growth combinations produced five markers.')
+run=runtime()
+run(`d=G.empty();play('p0-1',true);tap(3);tap(0)
+ const initial=JSON.stringify(d)
+ for(let b of G.list){
+  const id=readPacket(packetCode(b.id));assert.equal(id,b.id)
+  play(id,true,-1,{guest:true,i:-1,id:'p0-1'})
+  while(st.a.includes(-1)){
+   const next=g.ids.find(i=>st.a[i]===-1&&!g.tryMove(st.a,board.answer[i],i))
+   tap(board.answer[next]);tap(next)
+  }
+  assert.equal(JSON.stringify(d),initial)
+ }
+ closePacket();assert.equal(JSON.stringify(d),initial)
+ assert(!readPacket('B2-w0-3'));assert(!readPacket('B1-__proto__'))
+ d.wins=[...G.main,'s0','s1','s2','s3','s4'].flatMap(t=>BOARDS[t].map(b=>b.id))
+ const exact=JSON.stringify(d)
+ for(const t of ['house',...G.main,'s0','s1','s2','s3','s4']){
+  const limit=t==='house'?250:BOARDS[t].length
+  for(let n=0;n<=limit;n++)assert(!timeView(t,n).includes('undefined'))
+ }
+ assert.equal(exact,JSON.stringify(d))
+ console.log('275/275 pass-and-play copies left the original unchanged. 550 journal positions rendered without a save change.')`)
+run=runtime()
+run(`d=G.empty();d.noLessons=true;play('p0-1',true)
+ ;[3,6,1,0,2,5,4,8].forEach(j=>tap(j))
+ leaveGift(0);assert.equal(d.gifts[0],'p0-1')
+ assert.equal(G.checked(JSON.parse(JSON.stringify(d))).gifts[0],'p0-1')
+ const ach=JSON.stringify(d);openGift(0);assert(lesson.guest&&st.a.includes(-1));closePacket();assert.equal(ach,JSON.stringify(d))
+ assert.equal(new Set(Courses.flatMap(x=>x[4])).size,35)
+ console.log('Favorite saved, restored and played without changing progress. 35 harvests referenced in dinner.')`)
+run=runtime()
+run(`assert.equal(new Set(gatherings).size,35)
+ assert(dial(3,30).includes('rotate(105 179 168)'))
+ assert(dial(3,30).includes('rotate(180 179 168)'))
+ assert(!pump(9).includes('primed'));assert(!robinShelf(3).includes('visitor'))
+ console.log('35 different harvest notes, clock at 3:30, pump priming and empty shelf passed.')`)
+run=runtime()
+run(`d=G.empty();d.wins=[...G.main,'s0','s1','s2','s3','s4'].flatMap(t=>BOARDS[t].map(b=>b.id));const snap=JSON.stringify(d)
+ for(let k=1;k<=275;k++){
+  const old=memoryAt(k,true),next=memoryAt(k)
+  assert(!old.includes('undefined')&&!next.includes('undefined'))
+  assert.notEqual(old.split('</div><small>')[0],next.split('</div><small>')[0])
+ }
+ assert.equal(snap,JSON.stringify(d))
+ assert.deepEqual([...new Set(menuPages.flatMap(p=>p[3]))].sort((a,b)=>a-b),Array.from({length:35},(_,k)=>k))
+ for(let i=0;i<8;i++){
+  d.pending=true;d.quiet=true;d.dinnerPaused=true;d.course=i;save()
+  d=G.checked(JSON.parse(JSON.stringify(d)));dinner()
+  assert.equal(course,i);assert(paused);assert(app.innerHTML.includes(Courses[i][2]))
+ }
+ table();assert(!d.pending);assert.equal(d.course,0)
+ console.log('275 album comparisons, 35 ingredient links and 8 dinner resumes passed.')`)
+run=runtime()
+run(`d=G.empty()
+ for(let step=0;step<250;step++){
+  const path=remainingPaths(),next=G.next(d)
+  assert(path.includes(next))
+  assert.equal(path.includes("w6-25"),step===249)
+  d.wins.push(next)
+ }
+ assert(!remainingPaths())
+ console.log('250/250 progress checkpoints offered a playable next tray. Final tray appeared only after 249.')`)
+// Play in a reproducibly shuffled order, including the hidden trays as they open.
+run=runtime()
+run(`d=G.empty(); d.noLessons=true
+ let seq=11941,positions=0
+ function choose(options){
+   seq=(Math.imul(seq,1664525)+1013904223)>>>0
+   return options[seq%options.length]
+ }
+ const persist=save;save=()=>{}
+ for(let n=0;n<275;n++){
+  const b=choose(G.list.filter(b=>!won(b.id)&&G.allowed(d,b)))
+  assert(b)
+  play(b.id,true)
+  while(st.a.includes(-1)){
+   const next=g.ids.filter(j=>st.a[j]<0&&!g.tryMove(st.a,b.answer[j],j))
+   assert(next.length)
+   const j=choose(next);tap(b.answer[j]);tap(j)
+   const before=st.a.join()
+   restart();assert.equal(st.a.join(),Bloom.rootMap(b).join())
+   undo(false);assert.equal(st.a.join(),before)
+   undo(false);assert.equal(st.a[j],-1)
+   undo(true);assert.equal(st.a.join(),before);positions++
+  }
+  assert.equal(d.wins.length,n+1)
+  if(d.pending)table()
+  if(n%25===0||n===274){
+   const check=G.checked(JSON.parse(JSON.stringify(d)));assert.equal(JSON.stringify(check),JSON.stringify(d))
+  }
+ }
+ assert.equal(total(),250)
+ console.log('Shuffled all 275 trays, verified restart, undo and redo on '+positions+' growth steps and imported the complete save.')`)

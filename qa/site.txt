@@ -1,0 +1,2 @@
+v1.1.0 site verified, 16 dependencies and 43 font and art files matched source.
+4/4 opaque PNG icons and the stable standalone launch path verified.

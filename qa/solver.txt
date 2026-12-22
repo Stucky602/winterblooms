@@ -1,0 +1,16 @@
+
+> winter-of-blooms@1.1.0 test
+> node tools/test.js
+
+275/275 levels solved uniquely, no guesses in the shape solver, no rotated or reflected repeats.
+300/300 individual rule removals gave multiple answers. 3731 growth moves added and removed.
+250 main and 25 bonus trays accessible in order. Rejected 8/8 malformed backups.
+250/250 main trays replayed through the controller with undo, redo and restart. Passed reload, intro, dinner and letter.
+64/64 planting combinations matched in both title windows and the greenhouse. Bonus trays leave the main count intact.
+8/8 guided demos solved independently. Draft unchanged. All 54,432 room growth combinations produced five markers.
+275/275 pass-and-play copies left the original unchanged. 550 journal positions rendered without a save change.
+Favorite saved, restored and played without changing progress. 35 harvests referenced in dinner.
+35 different harvest notes, clock at 3:30, pump priming and empty shelf passed.
+275 album comparisons, 35 ingredient links and 8 dinner resumes passed.
+250/250 progress checkpoints offered a playable next tray. Final tray appeared only after 249.
+Shuffled all 275 trays, verified restart, undo and redo on 3731 growth steps and imported the complete save.
