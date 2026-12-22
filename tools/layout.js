@@ -59,9 +59,9 @@ function layout(){
  for(let i=0;i<7;i++)for(let j=0;j<5;j++){
   roomView('w'+i,j);inspect('room '+i+'/'+j)
  }
- for(let i=0;i<8;i++){paused=true;plate(i);inspect('plate'+i)}
- table();inspect('table')
- for(let j=0;j<5;j++){meal(j);inspect('dinner '+j)}
+ for(const i of plateOrder){paused=true;plate(i);inspect('plate'+i)}
+ table();inspect('table');tartPrep();inspect('slicer');tartPrep(1);inspect('spiral')
+ for(let j=0;j<menuPages.length;j++){meal(j);inspect('dinner '+j)}
  for(let j=0;j<35;j++){sourceBed(j,0);inspect('ingredient '+j)}
  letter();inspect('letter');hide()
  Lights.home();inspect('lights')
@@ -78,7 +78,7 @@ function layout(){
  hub(2);for(let j=0;j<5;j++){journalPage(j);inspect('journal '+j);hide()}
  for(let k=1;k<7;k++){journalPage(0,k);inspect('crops '+k);hide()}
  
- WinterUpdates.gate('1.4.0',winterChanges,'1.0.0')
+ WinterUpdates.gate('1.4.6',winterChanges,'1.0.0')
  inspect('multiple updates')
  const restart=$('winterRestart').getBoundingClientRect()
  if(restart.top<0||restart.bottom>innerHeight)problems.add('restart outside view')

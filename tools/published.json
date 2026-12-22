@@ -200,20 +200,20 @@
   "path": "v1.1.0/boards.js"
  },
  "celebrate.js": {
-  "digest": "d12addad6c3d3b6f2e1146bdbd0e74830e5ec655f9cfdcc23a08b94ac246c6d5",
-  "path": "v1.1.0/celebrate.js"
+  "path": "v1.4.0/celebrate.js",
+  "digest": "cd9b8a2a797eb521ae62683633b429d87bba9c54cf20605fd7b115a1aef91d54"
  },
  "craft.js": {
   "path": "v1.3.0/craft.js",
   "digest": "412c1821fd774798131d637c908748aebbc3b67c502088a6986a6c50ce9ecaa4"
  },
  "data.js": {
-  "path": "v1.3.0/data.js",
-  "digest": "6c5b6e01aaa9389c93eabb5b79c4dfd199f9ccad474b07c7cd26fa01928c262e"
+  "path": "v1.4.0/data.js",
+  "digest": "7fb459d876651a56bb6de433b53facde607466d8cd9514e025677a0c8a1ea985"
  },
  "game.js": {
-  "path": "v1.3.0/game.js",
-  "digest": "875c5546bcdda040791d22f13f977bc9605fd88bf7f8ec5c988ebbfdb3b915c7"
+  "path": "v1.4.0/game.js",
+  "digest": "d82b96b787dd81cbeacd1949fab17bf042604fdda7c842d00c4d29bac6fcc430"
  },
  "harvest.js": {
   "digest": "39ecda345d605d68ba1c322d04bab413f21c8ca5b88ec482d04d04460d608c29",
@@ -224,8 +224,8 @@
   "digest": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6"
  },
  "journal.js": {
-  "digest": "16e70bb65eb175f2c0a1f6b7780f8157dbf10e0a0c5387e128dea9c27f28e696",
-  "path": "v1.1.0/journal.js"
+  "path": "v1.4.0/journal.js",
+  "digest": "fe5e3307f91ab3d4809b8486b2a09d5aa29bf52f767fae7f88c1236afbba6799"
  },
  "lessons.js": {
   "path": "v1.3.0/lessons.js",
@@ -244,8 +244,8 @@
   "path": "v1.1.0/outlines.js"
  },
  "scene.js": {
-  "digest": "14f8290e5f6afaa0151c327ab44714e6e3342a84bbc908396d67259781115808",
-  "path": "v1.1.0/scene.js"
+  "path": "v1.4.0/scene.js",
+  "digest": "8bf1aafe35a0a584f5e2da9aca05131cc8e30b7324703d504234719a09db3ff2"
  },
  "style.css": {
   "digest": "6302166178de6a4049b078ca5cdd1ff652a508113098340f49f2b859c4779eaf",
@@ -256,20 +256,20 @@
   "digest": "e2a7ceed16cd967fe8a5e70f8dfb958c35d5168e2198763c689ec8cfe4854f0a"
  },
  "workshop.js": {
-  "path": "v1.3.0/workshop.js",
-  "digest": "1ebb065080ecb4edc15dd742648e46acfd180f0a8aa71ff057dcba8d2aa3a262"
+  "path": "v1.4.0/workshop.js",
+  "digest": "1561a49aa98334695e1e1f19104e883835378ad8c564291d7558aec7b8d1d000"
  },
  "changes.js": {
-  "path": "v1.3.0/changes.js",
-  "digest": "4b4ca3770c43949348ee04484bfb07916a2743385ba9a4fc5cb6625a5bc05d4f"
+  "path": "v1.4.0/changes.js",
+  "digest": "29491dcb6541d505f4fbe1f301509ff0244c9a28fbccbead45881641306a9f25"
  },
  "checkpoint.js": {
   "path": "v1.3.0/checkpoint.js",
   "digest": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083"
  },
  "music.js": {
-  "path": "v1.3.0/music.js",
-  "digest": "7a3d0042a4f9ac07aa528d4cfb385f38e06fa710d78f0f022bc9e384fcaab3aa"
+  "path": "v1.4.0/music.js",
+  "digest": "07f352505debf30a24229ee2cb93a55af6bc37a4c05c55c5b961b8fd4b7d9cce"
  },
  "updates.js": {
   "path": "v1.3.0/updates.js",
@@ -278,5 +278,41 @@
  "assets/soil.webp": {
   "path": "v1.3.0/assets/soil.webp",
   "digest": "225bd96e34ffcb2132793f7b3ea58fe1e06037fd5e0470d0d9c63225284e7744"
+ },
+ "assets/dawn.webp": {
+  "path": "v1.4.0/assets/dawn.webp",
+  "digest": "860fd25ef9d1ea48ffed1838ebb9398161ab90fde6cdc1710587cfcc7bf9aeee"
+ },
+ "assets/furniture.webp": {
+  "path": "v1.4.0/assets/furniture.webp",
+  "digest": "9c8273bdf672c22ddd7e29b684ed4f05cd88d06397645419e03e9c012004d3f7"
+ },
+ "assets/gazebo.webp": {
+  "path": "v1.4.0/assets/gazebo.webp",
+  "digest": "43993e51ee9663f24b1d4726ffccdfba394ab03105774a13743a44d664a665c8"
+ },
+ "assets/lights.webp": {
+  "path": "v1.4.0/assets/lights.webp",
+  "digest": "21a634a6d42775e52c358fdfcaa270c5f49bb01525a9d0e4f0500f66d5b4f2b5"
+ },
+ "assets/woodland.webp": {
+  "path": "v1.4.0/assets/woodland.webp",
+  "digest": "a1ae86e06110efb77e8b112dabb751af651b88bac38f294704591c79c3a1c360"
+ },
+ "gazebo.js": {
+  "path": "v1.4.0/gazebo.js",
+  "digest": "9074eb610b66cd3811d0d6407299a2bc35485dd52391f7c8c6285d0fe352a8f2"
+ },
+ "glass.js": {
+  "path": "v1.4.0/glass.js",
+  "digest": "dbc0b12e2b18b367d6b60e837def459bf8ee8e07cd57bfc62e56dd73767ef394"
+ },
+ "lights.js": {
+  "path": "v1.4.0/lights.js",
+  "digest": "70c34a7928f4f3f4cef6a5202fefd6d6cd1a93f777145fb6c394fa8caf1605aa"
+ },
+ "recordings.js": {
+  "path": "v1.4.0/recordings.js",
+  "digest": "2661cfd3b8fb2fc97b0a227aa1d46f58868eed0ad7fc68f2056df131237a6539"
  }
 }

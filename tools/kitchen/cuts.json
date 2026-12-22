@@ -1,0 +1,51 @@
+{
+  "pieces": [
+    {
+      "where": "Board",
+      "start": 135,
+      "end": 405,
+      "x": 510,
+      "y": 816,
+      "R": 175,
+      "p": 0.55,
+      "h": 46,
+      "turn": 0
+    },
+    {
+      "where": "Steve",
+      "start": 45,
+      "end": 90,
+      "x": 224,
+      "y": 1251,
+      "R": 182,
+      "p": 0.785,
+      "h": 38,
+      "turn": -94
+    },
+    {
+      "where": "Shari",
+      "start": 90,
+      "end": 135,
+      "x": 743,
+      "y": 1276,
+      "R": 184,
+      "p": 0.785,
+      "h": 38,
+      "turn": -151
+    }
+  ],
+  "art": {
+    "masters/sides.png": "3f3aac9bacd7dfaa8390c5f97dd356556e150bbfcd675a079c5b875db2a17329",
+    "masters/plated.png": "6240cc308061d77d099e2179eb0d88c0613d167f1b8bfd3d370178894883836f",
+    "assets/plated.webp": "16837413d3913390bd55da4bf02244191663fa89b764b7453894499f7ea96945",
+    "assets/sides.webp": "8469180d663b0f650633964b737b640a4e89d5e1d1ffdf2d518f3996972fb542",
+    "assets/slicer.webp": "638cab233084f0be975199201c2cae94638e1d725e2ca33a67d98b7ae0a4c6a6",
+    "masters/slicer.png": "4cc92e7c42f11eac53ea32658dc6c396947c75caf13257730892ca788aa1fcaf",
+    "tools/kitchen/section.png": "e79d758f821b587b2cca84ddea7b1e1f7c878dfbe60e2896fa7005e9ce44815e",
+    "tools/ribbons/surface.png": "231e145f5ce651e3b84fc9094458171c26c27b85eebbc6b7015e9c58fa84690e",
+    "tools/kitchen/place.png": "1d22bf72faf53537d9776b542347f714ba86f62365f96854cae80eea337ea5d8",
+    "tools/ribbons/worktop.png": "39444c4571b05ea0915722459ea6850defea31195c4f0948e62dcfc72710f6f1",
+    "tools/ribbons/settled.json": "f82975c7dfead9059e8e6327f1e69fe8af652dc6ae965f08265ff74aead88f16",
+    "tools/ribbons/drop.cpp": "1b4d58988e7b742193fbc1a11daa75e09195f6ad0d01c62b6f24491a64270736"
+  }
+}

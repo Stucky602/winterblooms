@@ -1,0 +1,68 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Winter of Blooms · Ribbon replay</title>
+<style>
+@font-face{font-family:Nunito;src:url(data:font/ttf;base64,/*FONT*/)}
+*{box-sizing:border-box}body{background:#081e25;color:#edf8ef;margin:0;font:16px/1.42 Nunito,system-ui,sans-serif}main{max-width:1090px;margin:auto;padding:12px 18px 24px}h1{font-size:26px;color:#ffdc93;margin:0}header,nav,.options,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}article{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}figure{margin:0;min-width:0}figcaption{font-weight:650;margin-bottom:6px}canvas{width:100%;display:block;background:#143238}button,select{font:inherit;font-weight:600;color:inherit;background:#133a40;border:1px solid #4e7674;border-radius:5px;padding:7px 12px;min-height:44px;cursor:pointer}button:hover,select:hover{border-color:#fbd28c}button[aria-pressed=true],#play{background:#f7ce83;color:#102326}input{accent-color:#f5c578;cursor:pointer;min-height:36px;margin:0}#time{width:100%;display:block}label{display:flex;align-items:center;gap:6px;min-height:44px}#turn{width:140px}#under{width:20px}.options,.tools{margin-top:10px}.tools{border-top:1px solid #345658;padding-top:10px}#state{color:#ffe3a8;margin-left:auto;font-weight:600}p{margin:10px 0;color:#c7e1d6}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffce79;outline-offset:2px}[hidden]{display:none!important}
+@media(max-width:720px){main{padding:10px}article{gap:6px}h1{font-size:21px}body{font-size:14px}figcaption{min-height:42px}figcaption span{display:block}button,select{padding:6px 8px}.options{gap:6px}#state{width:100%;margin:0}}
+</style>
+<main><header><h1>The ribbon pile</h1><button id=art>See finished art</button></header>
+<article><figure><figcaption id=left>1.4.5 <span>· Earlier ribbons fixed</span></figcaption><canvas id=old width=522 height=522 aria-label="Fixed pile"></canvas></figure><figure><figcaption id=right>1.4.6 <span>· All ribbons free</span></figcaption><canvas id=fresh width=522 height=522 aria-label="Moving pile"></canvas></figure></article>
+<div id=controls><nav><button id=play>Play</button><button id=reset>Start over</button><select id=rate aria-label="Playback speed"><option value=1>1×</option><option value=.5 selected>½×</option><option value=.25>¼×</option></select><output id=state></output></nav>
+<input type=range id=time min=0 max=540 value=450 aria-label="Simulation time">
+<div class=options><select id=jump aria-label="Jump to a drop"></select><select id=model aria-label="Left simulation"><option value=0>Left · Original 1.4.5</option><option value=2>Left · Same friction as 1.4.6</option><option value=3>Last drop · With and without contact</option></select><label><input type=checkbox id=under>Hide incoming ribbon</label></div>
+<div class=tools><select id=angle aria-label="Camera"><option value=side>Side view</option><option value=board>Game view</option><option value=top>Overhead</option></select><label>Rotate <input id=turn type=range min=-180 max=180 value=0></label><button id=home>Reset view</button></div>
+<p id=hint></p><p>Drag the timeline to inspect any landing. The gold dot marks the grip. Hiding a strip only changes what you see. The replay uses recorded 3D positions from the solver.</p></div>
+<p id=caption hidden>The two kitchen illustrations use the settled positions from the original and new runs. Both are stills in the game.</p>
+</main>
+<script>
+/*DRAW*/
+const $=id=>document.getElementById(id),runs=/*RUNS*/,images=(/*ART*/).map(src=>{const img=new Image;img.src=src;return img})
+function getRun(i){
+ const run=runs[i]
+ if(!run.data){const s=atob(run.bytes),a=new Uint8Array(s.length);for(let j=0;j<a.length;j++)a[j]=s.charCodeAt(j);run.data=Float32Array.from(new Uint16Array(a.buffer),n=>n/32);delete run.bytes}
+ return run
+}
+let f=450,playing=false,art=false,then=0,ready=false
+const names=Array.from({length:6},(_,i)=>(i+1)+' · '+['Zucchini','Yellow squash','Carrot'][i%3])
+names.forEach((n,i)=>$('jump').add(new Option(n,i)))
+function show(){
+ if(!ready)return
+ const frame=Math.floor(f),idx=Math.min(5,Math.floor(frame/90)),left=+$('model').value
+ $('left').innerHTML=art||!left?'1.4.5 <span>· Earlier ribbons fixed</span>':'Control <span>· Earlier ribbons fixed</span>'
+ const test=left===3&&!art
+ if(test)$('left').innerHTML='Without contact <span>· Settling only</span>'
+ $('right').innerHTML=test?'With contact <span>· Carrot hidden</span>':'1.4.6 <span>· All ribbons free</span>'
+ $('under').disabled=test;$('time').min=test?450:0;$('jump').disabled=test
+ $('state').textContent=frame===540?'Settled pile':names[idx]+(frame%90<60?' · Lowering':' · Released')
+ $('jump').value=idx;$('time').value=frame
+ $('hint').textContent=test?'Both piles start in exactly the same position. The last carrot is hidden on both sides. Only the right pile feels it land. Watch the upper yellow strip.':left?'Both sides use the new friction. Only the right side lets earlier strips react to each landing.':'The original run uses less grip against the board. Select matching friction to isolate the effect of letting the pile move.'
+ ;['old','fresh'].forEach((id,j)=>{
+  const c=$(id)
+  if(art)c.getContext('2d').drawImage(images[1+j],580,489,450,450,0,0,522,522)
+  else{
+   const ff=test||(!j&&left===2)?Math.min(539,frame):frame
+   let piles
+   if(!j&&test){
+    const cache=getRun(3).data,offset=(ff-450)*6*1617
+    piles=Array.from({length:6},(_,i)=>Array.from({length:539},(_,v)=>{let k=offset+i*1617+3*v;return [cache[k],cache[k+1],cache[k+2]]}))
+   }else piles=snapshot(getRun(j?1:left),ff)
+   paint(c,piles,ff,images[0],$('angle').value,+$('turn').value*Math.PI/180,test||$('under').checked)
+  }
+ })
+}
+function pause(){playing=false;$('play').textContent='Play';cancelAnimationFrame(timer)}
+let timer=0
+function tick(t){
+ if(!playing)return
+ const next=Math.min(540,f+Math.min(t-then,100)*.03*+$('rate').value)
+ then=t;const redraw=Math.floor(next)!==Math.floor(f);f=next;if(redraw)show()
+ if(f===540)pause();else timer=requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(playing)return pause();if(f===540)f=+$('time').min;playing=true;then=performance.now();$('play').textContent='Pause';show();timer=requestAnimationFrame(tick)}
+function seek(x){pause();f=x;show()}
+$('reset').onclick=()=>seek(+$('time').min);$('time').oninput=()=>seek(+$('time').value);$('jump').onchange=()=>seek(90*+$('jump').value)
+for(let id of ['angle','turn','under'])$(id).oninput=show
+$('model').oninput=()=>{if(+$('model').value===3){$('under').checked=true;seek(450)}else{$('under').checked=false;show()}}
+$('home').onclick=()=>{$('angle').value='side';$('turn').value=0;$('under').checked=+$('model').value===3;show()}
+$('art').onclick=()=>{pause();art=!art;$('art').textContent=art?'Return to replay':'See finished art';$('controls').hidden=art;$('caption').hidden=!art;show()}
+Promise.all(images.map(i=>i.decode())).then(()=>{ready=true;show()}).catch(()=>{$('hint').textContent='The artwork could not load. Open the downloaded file in a current browser.'})
+</script></html>

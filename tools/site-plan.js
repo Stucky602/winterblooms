@@ -63,7 +63,7 @@ section('House   /   kitchen faces north',[
 'H7   Cookie masonry, dark foundation and an east–west almond roof.'])
 section('Greenhouse   /   front faces south',[
 'G1   Central arched red door. Brass handle, bow and wreath.',
-'         Citrus wheel above the arch, edible finials along a north–south ridge.',
+'         Warm glass above the arch, edible finials along a north–south ridge.',
 'G2   Pea trellis, four legs. G3   Taller tomatoes behind the peas.',
 'G4   Carrots rooted in soil, chard near the edge. G5   Low greens.',
 'G6   Potting bench below the north panes, tray and tools.',
@@ -95,3 +95,15 @@ for(const i of [0,1])assert(bearing(cameras[i],gazebo[0],gazebo[3])>cameras[i][4
 assert.deepEqual(trail[0],thresholds[0]);assert.deepEqual(trail.at(-1),thresholds[1]);assert.equal(junction[1],thresholds[2][1])
 assert(bearing(cameras[3],0,0)>bearing(cameras[3],2.35,0))
 console.log('Sightlines passed. Both doors and steps connected. House left, greenhouse right at breakfast.')
+// A visible face has to be on the camera side of its wall. Distances in metres.
+const seen=(site,c)=>[c[2]<site[1]?'south':c[2]>site[3]?'north':'',c[1]>site[2]?'east':c[1]<site[0]?'west':''].filter(Boolean)
+assert.deepEqual(seen(glass,cameras[0]),['south'])
+assert(cameras[1][1]-glass[2]<.15) // grazing view of east edge
+assert.deepEqual(seen(glass,cameras[3]),['south','east'])
+assert.deepEqual(seen(house,cameras[3]),['north','east'])
+assert.deepEqual(seen(gazebo,cameras[4]),['west'])
+assert.equal(thresholds[2][0],gazebo[0])
+assert.equal(thresholds[0][1],house[3])
+assert.equal(thresholds[1][1],glass[1])
+assert(Math.abs(bearing(cameras[0],...junction))<cameras[0][4]/2)
+assert(bearing(cameras[0],...junction)<bearing(cameras[0],...thresholds[1]))

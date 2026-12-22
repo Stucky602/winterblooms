@@ -187,13 +187,20 @@ run(`d=G.empty();d.wins=[...G.main,'s0','s1','s2','s3','s4'].flatMap(t=>BOARDS[t
  }
  assert.equal(snap,JSON.stringify(d))
  assert.deepEqual([...new Set(menuPages.flatMap(p=>p[3]))].sort((a,b)=>a-b),Array.from({length:35},(_,k)=>k))
- for(let i=0;i<8;i++){
+ assert.deepEqual(plateOrder,[0,3,4,8,5,6,7])
+ assert.deepEqual(Courses[5][4],[0,1,2,3,4,30])
+ assert.deepEqual(menuPages.find(p=>p[0]===5)[3],Courses[5][4])
+ assert.deepEqual(menuPages.find(p=>p[0]===8)[3],[13,14,20,31])
+ assert(menuPages.find(p=>p[0]===3)[3].includes(33))
+ assert(kitchenStill(6).includes('var(--roots)')&&kitchenStill(8).includes('var(--sides)'))
+ assert.equal(menuPages.length,6)
+ for(let i=0;i<Courses.length;i++){
   d.pending=true;d.quiet=true;d.dinnerPaused=true;d.course=i;save()
   d=G.checked(JSON.parse(JSON.stringify(d)));dinner()
-  assert.equal(course,i);assert(paused);assert(app.innerHTML.includes(Courses[i][2]))
+  assert.equal(course,[1,2].includes(i)?3:i);assert(paused);assert(app.innerHTML.includes(Courses[course][2]))
  }
  table();assert(!d.pending);assert.equal(d.course,0)
- console.log('275 album comparisons, 35 ingredient links and 8 dinner resumes passed.')`)
+ console.log('275 album comparisons, 37 ingredient links for 35 harvests and 9 dinner resumes passed.')`)
 run=runtime()
 run(`d=G.empty()
  for(let step=0;step<250;step++){
@@ -333,7 +340,39 @@ const complete=JSON.parse(JSON.stringify(d))
 complete.lights.orders[7].reverse();assert.throws(()=>G.checked(complete))
 complete.lights={...Lights.empty(),trays:[21]};assert.throws(()=>G.checked(complete))
 d=G.empty();hub(2)
-for(const limit of [35,12,5,8,5])assert(app.innerHTML.includes('0 of '+limit+' found'))
+for(const limit of [35,12,5,8,6])assert(app.innerHTML.includes('0 of '+limit+' found'))
 for(let i=0;i<5;i++){journalPage(i);assert(!$('panel').innerHTML.includes('Ruby chard'));assert(!$('panel').innerHTML.includes('Clockwork'));hide()}
 `)
 console.log('8/8 ordering puzzles have one solution. All 28 clues necessary. 305/305 puzzles passed.')
+
+// The challenge screens, replay and install guide all use the shipping renderers.
+run=runtime()
+run(`
+d=G.empty()
+const oldWinter=d.lights
+const yard=kitchenView()
+assert.equal((yard.match(/clip-path:polygon/g)||[]).length,12)
+assert.equal((yard.match(/kitchenView/g)||[]).length,1)
+assert(kitchenStill(0).includes('var(--basket)'))
+assert(kitchenStill(5).includes('var(--salad)'))
+assert(guideFrame(0).includes('miniHouse'))
+for(let i=0;i<=5;i++){
+ const moon=discovery(2,i)
+ assert(moon.includes('moonHouse'))
+ assert.equal(moon.includes('moonFrost'),i<5)
+ assert(discovery(4,i).includes('snowdrops'))
+ assert.equal(Rooms.render(2,[i,0,0,0,0]).includes('carrotLeaves'),i>=3)
+}
+d.wins=G.main.flatMap(t=>BOARDS[t].map(b=>b.id))
+assert(cover().includes('data-facade="full"'))
+table()
+assert(app.innerHTML.includes(yard))
+const finished={...oldWinter,done:Bloom.range(8),trays:Bloom.range(22)}
+finished.orders[7]=Lights.solve(7)[0]
+const positions=html=>Array.from(html.matchAll(/left:([0-9.]+)%"><span aria-hidden="true" class="bauble/g),m=>Number(m[1]))
+const front=positions(Pavilion.render(finished)),back=positions(Pavilion.morning(finished))
+assert.equal(front.length,7)
+assert.equal(back.length,7)
+assert(front.every((x,i)=>x+back[i]===100))
+`)
+console.log('Building continuity passed. 12 panes, 7 reversed ornaments, two kitchen views, guide and both garden discoveries.')

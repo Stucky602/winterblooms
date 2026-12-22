@@ -65,16 +65,27 @@ try{
   $('tray').children[board.answer[i]].click();$('tray').children[i].click()
  }
  check(d.pending,'pending')
- if(winTimer)click('Skip animation');click('Follow the footprints');check(d.pending,'kitchen interrupted');click('Pause');click('Next');check(document.querySelector('.dish1'),'mandoline');click('Next');click('Back');click('Skip to dinner');check(!d.pending,'dinner arrived');click('Replay');click('Skip to dinner');click('Menu')
+ if(winTimer)click('Skip animation');click('Follow the footprints');check(d.pending,'kitchen interrupted');click('Pause');click('Next');check(document.querySelector('.dish3'),'baked tart');click('Next');click('Back');click('Skip to dinner');check(!d.pending,'dinner arrived');click('Replay')
+ if(!paused)click('Pause')
+ for(let step=0;step<plateOrder.length;step++){
+  const id=[0,3,4,8,5,6,7][step]
+  check(course===id&&document.querySelector('.dish'+id),'wrong dinner image '+step)
+  check(document.querySelectorAll('.steps .here').length===step+1,'wrong dinner count '+step)
+  if(step===4){click('Back');check(course===8,'pickles back');click('Next');check(course===5,'lemon next')}
+  click(step===6?'Set the table':'Next')
+ }
+ click('Menu');click('Previous');check($('panel').textContent.includes('6 of 6'),'wrap back');click('Next')
  let visits=0
- for(let p=0;p<5;p++){
+ for(let p=0;p<menuPages.length;p++){
+  check($('panel').textContent.includes((p+1)+' of 6'),'dinner menu count')
+  if(p===2){click("How we made it");check(document.querySelector(".dish1"),"ribbons");click("Wind the spiral");check(document.querySelector(".dish2"),"ricotta");click("See the ribbons");click("Back to the tart")}
   for(let id of menuPages[p][3]){
    const crop=G.crops[Math.floor(id/5)][id%5]
    click(crop);check($('panel').textContent.includes(gatherings[id]),'harvest '+crop);click('Back to the menu');visits++
   }
   click('Next')
  }
- check(visits===36,'dish count');click('×');click('Letter');click('×');click('Garden');click('Return to the table')
+ check(visits===37,'dish count');console.log('PASS seven dinner scenes and two optional prep views, back and forward, six menu pages, 37 links to 35 harvests');click('×');click('Letter');click('×');click('Garden');click('Return to the table')
  check(document.documentElement.scrollWidth<=window.innerWidth,'overflow')
  groupView('p6');click('View reward');click('Play record');check(d.music&&d.waltz,'gramophone');click('Stop record');click('×');groupView('p11');click('View reward');click('Set to local time')
  check($('when').textContent.length>2&&$('work').querySelectorAll('.dial g').length===2,'live hands');click('×');check(clockLoop===null,'clock did not stop')
