@@ -161,3 +161,38 @@ function winterList(){
  if(total()===250)return
  modal('Still to grow','<p>Choose a set to open its first unfinished tray. Your other moves will stay saved.</p><div class="routes">'+remainingPaths()+'</div><p class="sub">The last conservatory tray opens after the other 249. Hidden trays are a bonus.</p>')
 }
+
+// The index only renders the selected page. Unfound slots have no names,
+// alt text, links, or art to spoil a discovery.
+function journalIndex(){
+ const counts=[0,G.projects.filter((_,i)=>full('p'+i)).length,d.seen.length,d.lights.done.filter(i=>i!==7||Lights.morning(d.lights)).length, total()===250&&!d.pending?menuPages.length:0]
+ for(let i=0;i<7;i++)counts[0]+=Rooms.counts(d,i).filter(n=>n===5).length
+ const names=['Harvests','Projects','Discoveries','Glass ornaments','Dinner dishes']
+ 
+ const icons=[produce(30),construction(0,5),'<span class="folioSprig"></span>',Lights.art(0),'<span class="folioPlate"></span>']
+ return '<div class="bookIndex"><h2>Field journal</h2>'+names.map((v,i)=>btn('<span class="folioArt" aria-hidden="true">'+icons[i]+'</span><span><b>'+v+'</b><small>'+counts[i]+' of '+[35,12,5,8,5][i]+' found</small></span><strong>›</strong>','journalPage('+i+')','folioLine')).join('')+'</div>'
+}
+function journalPage(c,k=0){
+ const found=(title,action,art='')=>btn(art+'<span>'+title+'</span>',action,'folioItem')
+ const unknown=i=>'<div class="folioItem unseen" aria-label="Entry '+(i+1)+' not found"><span>?</span><small>Not found</small></div>'
+ const row=(max,fn)=>'<div class="folioGrid">'+Bloom.range(max).map(i=>fn(i)||unknown(i)).join('')+'</div>'
+ let body='',title=['Harvests','Projects','Discoveries','Glass ornaments','Dinner dishes'][c]
+ if(c===0){
+  const picked=Rooms.counts(d,k).map(v=>v===5)
+  body='<p>'+G.names[k]+' · '+picked.filter(Boolean).length+' of 5 found</p>'+row(5,i=>picked[i]&&found(G.crops[k][i],'journalCrop('+k+','+i+')',produce(k*5+i)))+'<div class="actions">'+btn('Previous','journalPage(0,'+((k+6)%7)+')')+'<b>'+(k+1)+' / 7</b>'+btn('Next','journalPage(0,'+((k+1)%7)+')')+'</div><p>Gather a crop by finishing all five trays in its bed.</p>'
+ }else if(c===1)body='<p>Finish each project to add it here.</p>'+row(12,i=>full('p'+i)&&found(G.name('p'+i),"groupView('p"+i+"')",picture('p'+i)))
+ else if(c===2)body='<p>Look closely at finished projects. Four of them hide something.</p>'+row(5,i=>d.seen.includes('s'+i)&&found(G.name('s'+i),"groupView('s"+i+"')",picture('s'+i)))+(available('s4')&&!d.seen.includes('s4')?btn('Look under the snow','discover(4)','primary'):'')+(full('s4')?btn('Visit the snowdrops','snowdrop()'):'')
+ else if(c===3)body='<p>Gather a crop to find your first set of clues.</p>'+row(8,i=>d.lights.done.includes(i)&&(i!==7||Lights.morning(d.lights))&&found(i===7?'Christmas star':G.names[i],i===7?'Lights.dawn()':'Lights.order('+i+')',Lights.art(i)))+(G.names.some((_,i)=>Lights.open(d,i))?btn('Seven lights','Lights.home()','primary'):'')
+ else body='<p>See how the harvest made its way to the table.</p>'+row(5,i=>total()===250&&!d.pending&&found(menuPages[i][1],'meal('+i+')',produce(menuPages[i][3][0])))
+ modal(title,'<div class="folioPage">'+body+'<div class="actions">'+btn('Journal','hide()','primary')+'</div></div>')
+}
+function journalCrop(i,j){
+ if(Rooms.counts(d,i)[j]!==5)return
+ modal(G.crops[i][j],'<div class="routeArt">'+Rooms.render(i,Rooms.counts(d,i))+'</div>'+harvestNote(i,j)+'<div class="actions">'+btn('Harvests','journalPage(0,'+i+')')+btn('Visit bed',"roomView('w"+i+"',"+j+")",'primary')+'</div>')
+}
+function parkedTrays(){
+ const ids=Object.keys(d.drafts).filter(id=>!won(id)&&d.drafts[id].past.length)
+ const hidden=Object.keys(d.lights.drafts).filter(id=>!d.lights.trays.includes(+id)&&d.lights.drafts[id].past.length)
+ return [...ids.map(id=>link(G.name(id.split('-')[0])+' · '+id.split('-')[1],'play',id)),...hidden.map(id=>btn(id==21?'The last star':'Glass · '+G.names[Math.floor(id/3)]+' · '+(id%3+1),'Lights.playTray('+id+')'))]
+}
+function openParked(){modal('Set aside','<div class="actions">'+parkedTrays().join('')+'</div>')}

@@ -55,7 +55,7 @@ function showWin(first=true,skip=false){
  const dots=Bloom.range(size).map(j=>'<i class="'+(j<progress?'lit ':'')+(j===progress-1?'earned':'')+'"></i>').join('')
  // Repaint the solved controls behind the dialog. Closing it stays on the tray.
  paint()
- modal(heading,'<div class="winBox '+(fast?'fast':'')+'"><div class="gain">'+old+'<div class="arrive">'+art+'</div></div><div class="stamp">'+dots+'</div><div class="result"><h2>'+part+'</h2><p>'+caption+'</p>'+(first?'':'<small>Already earned. Your harvest is unchanged.</small>')+'</div><div class="actions">'+(dest==='View map'?'':btn(back,t[0]==='w'?'groupView(group)':t[0]==='p'?'hub(1)':'hub(2)'))+btn(dest,'hide();advance()','primary')+'</div>'+btn('See solved tray','hide()','flat')+btn('Pass tray','packetMenu()','flat')+'</div>')
+ modal(heading,'<div class="winBox '+(fast?'fast':'')+'"><div class="gain">'+old+'<div class="arrive">'+art+'</div></div><div class="stamp">'+dots+'</div><div class="result"><h2>'+part+'</h2><p>'+caption+'</p>'+(first?'':'<small>Already earned. Your harvest is unchanged.</small>')+'</div><div class="actions">'+(dest==='View map'?'':btn(back,t[0]==='w'?'groupView(group)':t[0]==='p'?'hub(1)':'hub(2)'))+btn(dest,'hide();advance()','primary')+'</div>'+(t[0]==='w'&&progress===5&&!d.pending&&!d.lights.done.includes(i)?Lights.entry(i):'')+btn('See solved tray','hide()','flat')+btn('Pass tray','packetMenu()','flat')+'</div>')
  if(!fast&&d.sound)[60,64,67,72].forEach((note,k)=>tone(note,.9,.04+k*.19,.04))
  else if(d.sound)chime()
 }

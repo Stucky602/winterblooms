@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const B=require('../logic.js'),boards=require('../boards.js')
 const source=file=>fs.readFileSync(path.join(__dirname,'..',file+'.js'),'utf8')
-const G=vm.runInNewContext(source('data')+'\nGarden',{Bloom:B,BOARDS:boards})
+const G=vm.runInNewContext(source('glass')+';'+source('lights')+';'+source('data')+'\nGarden',{Bloom:B,BOARDS:boards})
 const shapes=new Set()
 let tested=0,removed=0,steps=0
 const masks=[1,2,4,8,3,12,15]
@@ -65,7 +65,7 @@ function runtime(){
  const context={assert,console,clearInterval,localStorage,window:{scrollTo(){},addEventListener(){}},document:{getElementById:get,createElement:()=>get(Math.random()),body:{},addEventListener(){}}}
  Object.defineProperty(get('app'),'innerHTML',{get(){return this.html},set(s){this.html=s;delete dom.tray}})
  vm.createContext(context)
- for(const f of ['logic','boards','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','changes','music','game'])vm.runInContext(source(f),context)
+ for(const f of ['logic','boards','glass','gazebo','lights','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','changes','music','game'])vm.runInContext(source(f),context)
  return code=>vm.runInContext(code,context)
 }
 let run=runtime()
@@ -249,13 +249,91 @@ run(`for(const t of ['w0','w1','w2','w3','p0']){
  assert.equal(total(),1);assert.equal(G.checked(d).wins[0],t+'-1')
  hub(0);enter();assert.equal(board.id,t+'-2')
 }
-for(const w of [false,true])for(const p of [0,30,140])for(let t=0;t<96;t++){
- const a=WinterScore.beat(t,w,p)
- assert.deepEqual(a,WinterScore.beat(t+96,w,p))
- for(const [n,l,v,q] of a){
-  // The waltz includes a quiet third harmonic up to D6 + 19 semitones.
-  assert(n>=40&&n<=105&&l>0&&v>0&&v<=.04&&q>=0)
-  if(n>100)assert(w&&v===.002&&l===.32&&a.some(([p])=>p===n-19))
+assert.deepEqual([0,29,30,139,140,250].map(layersFor),[0,0,.52,.52,1,1])`)
+const tracks=vm.runInNewContext(source('recordings')+'\nWinterRecordings')
+assert.equal(tracks.length,2)
+for(const tune of tracks){
+ assert(tune.length>90&&tune.length<120)
+ for(const part of ['main','trim']){
+  const data=Buffer.from(tune[part],'base64')
+  assert.equal(data.subarray(0,3).toString(),'ID3')
+  assert(Math.abs(data.length*8/(part==='main'?112000:48000)-tune.length)<.25)
  }
-}`)
-console.log('5/5 starting paths passed choice, first win and resume. Both 32-bar tunes checked at three growth stages.')
+}
+console.log('5/5 starting paths passed choice, first win and resume. Two scores, four audio parts and both musical milestones verified.')
+
+// Seven lights. Check each extra board against every prior shape, then
+// remove each condition separately and recompute every ordering solution.
+const more=vm.runInNewContext(source('glass')+';GLASS')
+let newRules=0
+for(const [i,b] of more.entries()){
+ const shape=B.canonical(b)
+ assert(!shapes.has(shape));shapes.add(shape)
+ const result=B.setup(b).solve(2)
+ assert.equal(result.out.length,1);assert.deepEqual(result.out[0],Array.from(b.answer))
+ assert.equal(result.split,0);assert.equal(result.score,b.score)
+ assert.equal(b.mask,masks[Math.floor(i/3)]||15)
+ if(i%3||i===21)assert(b.score>more[i-1].score)
+ for(const bit of [1,2,4,8])if(b.mask&bit){
+  assert.equal(B.setup(b,b.mask&~bit).solve(2).out.length,2);newRules++
+ }
+}
+assert(more[21].score>boards.w6.at(-1).score)
+console.log('297/297 Bloom boards solved uniquely. '+newRules+' extra rule removals all created other solutions.')
+run=runtime()
+run(`
+d=G.empty()
+const old=JSON.parse(JSON.stringify(d));delete old.lights
+assert.deepEqual(G.checked(old).lights,Lights.empty())
+assert.equal(Lights.open(d,0),false)
+const mainWin=[...G.main.filter(t=>t.startsWith('p')),...G.main.filter(t=>t.startsWith('w'))].flatMap(t=>BOARDS[t].map(b=>b.id))
+d.wins=mainWin.slice(0,-1)
+d.quiet=true
+function verify(){assert.deepEqual(JSON.stringify(G.checked(JSON.parse(JSON.stringify(d)))),JSON.stringify(d))}
+function solveGlass(id){
+ Lights.playTray(id)
+ assert.equal(board.id,'light-'+id)
+ hint()
+ let safety=40
+ while(st.a.includes(-1)&&safety-->0){
+  const j=g.ids.find(i=>st.a[i]<0&&!g.tryMove(st.a,board.answer[i],i))
+  assert.notEqual(j,undefined)
+  tap(board.answer[j]);tap(j)
+  if(st.a.includes(-1)){
+   const copy=st.a.slice()
+   undo(false);undo(true);assert.deepEqual(copy,st.a)
+   restart();undo(false);assert.deepEqual(copy,st.a)
+  }
+ }
+ assert(d.lights.trays.includes(id));verify();hide()
+}
+for(let i of [3,1,4,0,6,2,5,7]){
+ if(i<7){
+  for(let j=0;j<3;j++)solveGlass(i*3+j)
+ }else{
+  assert(!Lights.open(d,7))
+  d.wins.push('w6-25');d.pending=true;assert(!Lights.open(d,7))
+  table();assert(Lights.open(d,7))
+ }
+ const rules=Lights.rules[i]
+ const sols=Lights.solve(i)
+ assert.equal(sols.length,1)
+ for(let j=0;j<rules.length;j++)assert(Lights.solve(i,rules.filter((_,k)=>k!==j)).length>1)
+ Lights.order(i)
+ Lights.hint();Lights.hint();Lights.check()
+ assert(!d.lights.done.includes(i))
+ const answer=sols[0]
+ d.lights.orders[i]=answer.slice();Lights.check();hide()
+ assert(d.lights.done.includes(i));verify()
+}
+assert(!Lights.morning(d.lights))
+solveGlass(21);assert.equal(total(),250);assert(Lights.morning(d.lights));Lights.dawn()
+assert(app.innerHTML.includes('Christmas morning'))
+const complete=JSON.parse(JSON.stringify(d))
+complete.lights.orders[7].reverse();assert.throws(()=>G.checked(complete))
+complete.lights={...Lights.empty(),trays:[21]};assert.throws(()=>G.checked(complete))
+d=G.empty();hub(2)
+for(const limit of [35,12,5,8,5])assert(app.innerHTML.includes('0 of '+limit+' found'))
+for(let i=0;i<5;i++){journalPage(i);assert(!$('panel').innerHTML.includes('Ruby chard'));assert(!$('panel').innerHTML.includes('Clockwork'));hide()}
+`)
+console.log('8/8 ordering puzzles have one solution. All 28 clues necessary. 305/305 puzzles passed.')

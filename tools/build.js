@@ -20,6 +20,6 @@ const inline=`<script>
 })(${JSON.stringify(images)})
 </script>`
 const output=read('index.html').replace('<link rel="manifest" href="./app.webmanifest">','').replace(/href="(assets\/icon-\d+\.png)"/g,(_,name)=>'href="data:image/png;base64,'+fs.readFileSync(path.join(base,name)).toString('base64')+'"').replace(/<script src="([\w.-]+)"><\/script>/g,(_,f)=>'<script>\n'+read(f)+'\n</script>').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>'+inline)
-if(/src=|href="style.css"|url\(assets\//.test(output)||!output.includes('name="version" content="'+version+'"')||Object.keys(images).length!==41)throw Error('Check dependencies and version')
+if(/src=|href="style.css"|url\(assets\//.test(output)||!output.includes('name="version" content="'+version+'"')||Object.keys(images).length!==46)throw Error('Check dependencies and version')
 fs.writeFileSync(file,output)
 console.log('Built '+path.basename(file)+' · '+fs.statSync(file).size+' bytes')

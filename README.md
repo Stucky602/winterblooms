@@ -1,10 +1,10 @@
 # Steve & Shari’s Winter of Blooms
 
-Private build, v1.3.0. This is a private holiday game for two people who liked Bloom.
+Private build, v1.4.0. This is a private holiday game for two people who liked Bloom.
 
 ## iPhone and iPad
 
-For the Home Screen version, host the contents of dist together on HTTPS. The 1.3.0 ZIPs contain changes only. Merge the matching patch into the existing 1.1.0 folder. Keep v1.1.0 in place. See UPDATING.md before publishing. This cumulative update includes the offline support and update notices introduced in 1.2.0. No intermediate patch is needed.
+For the Home Screen version, host the contents of dist together on HTTPS. The 1.4.0 ZIPs contain changes only. Merge one patch into a complete 1.3.0 installation. Keep both v1.1.0 and v1.3.0 asset directories. See UPDATING.md before publishing.
 
 Send the website link and the 28-second video in qa. Open the link in Safari. The title offers Add to Home Screen on iPhone and iPad. The button opens a four-step demonstration. Use Safari’s Share menu to do the actual installation. Choose Add to Home Screen, enable Open as Web App if offered, then tap Add. Look for the red greenhouse door. The suggested name is Winter Blooms.
 
@@ -55,10 +55,21 @@ Tray 25 of the conservatory opens after 249 ordinary wins. That last solve start
 
 Inspect the completed nesting shelf, cabinet, clock and stove for four extra sets. Finish these and the 250 ordinary trays to uncover a final journal discovery. Bonus solves do not count toward dinner.
 
+## Seven lights
+
+A harvest from any of the seven rooms opens its ornament. Solve three new Bloom trays to collect three clues. Arrange the four seed packets on that shelf. Each completed shelf hangs an ornament and furnishes one more part of the gazebo. These can be done in any room order. The Journal keeps the counts for hidden groups separate from the 250 trays for dinner.
+
+After dinner and all seven shelves, arrange the ornaments using the first packet from each shelf. The seven values move onto the last 6 × 6 Bloom board with two fixed sun seeds. This tray uses all four rules. The reward is Christmas morning at the gazebo. There are 250 main trays, the original 25 secrets, 22 new Bloom boards and eight arrangement puzzles. The 30 additions never delay dinner.
+
+See qa/Garden-plan.svg and qa/Building-reference.jpg before drawing. The diagrams and labelled game views establish the path, all three buildings and five camera positions. Draw from the rendered game, since several source sheets contain unused areas.
+
 ## Source and maintenance
 
 Use a current Node installation in this folder. The game, main test suite and build use no external packages. The optional PNG analysis tools use pngjs. Re-encoding the original art uses sharp.
 
+- node tools/site-plan.js writes the drawing plan and checks camera bearings and door connections.
+- node tools/glass-generate.js recreates glass.js from the shape generator and tools/star.json. The optional search tool writes a candidate to the current directory. Keep the frozen finale to preserve existing drafts.
+- python3 tools/winter_score.py renders the two original arrangements. It requires NumPy, SciPy, FluidSynth 2, TimGM6mb and FFmpeg. Use WINTER_SF2 to specify the local SoundFont. Only the rendered performances are in recordings.js. Normal builds need none of those tools.
 - npm test checks the frozen puzzle bank, individual rules, the controller, saves, bonus gates and both views of each planting combination.
 - npm run build writes the portable HTML one level above this directory.
 - node tools/proofs.js writes the review pages. For the optional art test, capture _wip.html at 1980 × 3060 as pixwip.png and _batch.html at 1800 × 8610 as pixbatch.png at device scale 1. Run node tools/pixel-check.js and node tools/scale.js beside the captures.
@@ -67,7 +78,7 @@ Use a current Node installation in this folder. The game, main test suite and bu
 - node tools/browser.js writes _test.html. Open it in a disposable browser profile to exercise keyboard focus, clicks, storage, hints, settings, a late tray and the ending. The page uses a dedicated test key. Read the console for its result.
 - npm run generate recreates boards.js. It is an authoring tool. Keep the released edition unchanged for existing players.
 
-See ARCHITECTURE.md for module boundaries, PLANTS.md for horticultural references and REVIEW.md for the earlier handoffs and current checks.
+See ARCHITECTURE.md for module boundaries, PLANTS.md for horticultural references and REVIEW-1.4.md for the latest checks.
 
 ## Returning to a garden
 
@@ -75,7 +86,7 @@ In Journal → Our winter, move the slider and use Before to see the exact chang
 
 ## Packaging
 
-The full source includes all 27 original PNGs under masters, ready-to-use WebP files under assets, and a complete static site in dist. For the gift, send the separate self-contained HTML or the file produced by npm run build. Keep the review pictures and notes away from the recipients if you want the ending to be a surprise.
+The full source includes 31 art masters under masters, ready-to-use WebP files under assets, and a complete static site in dist. For the gift, send the separate self-contained HTML or the file produced by npm run build. Keep the review pictures and notes away from the recipients if you want the ending to be a surprise.
 
 For a website, run npm test, then use the contents of dist as the site root. Keep the folder structure. If the host ignores _headers, configure revalidation for / and /index.html and cache the versioned files as immutable. Also revalidate sw.js, disable rewriting game files, and keep the same origin and path for existing saves. Anyone with access to the host may be able to open the gift. The game has no sign-in. No public deployment is required.
 

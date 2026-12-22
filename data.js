@@ -55,7 +55,7 @@ function next(d,t){
  }
  return null
 }
-function empty(){return {edition:1,wins:[],gifts:[null,null],trained:[],drafts:{},last:'p0-1',sound:false,music:false,ambient:false,noLessons:false,waltz:false,quiet:false,letter:false,seen:[],pending:false,course:0,dinnerPaused:false}}
+function empty(){return {edition:1,lights:Lights.empty(),wins:[],gifts:[null,null],trained:[],drafts:{},last:'p0-1',sound:false,music:false,ambient:false,noLessons:false,waltz:false,quiet:false,letter:false,seen:[],pending:false,course:0,dinnerPaused:false}}
 function checked(raw){
  const known=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(lookup,id)
  if(!raw||raw.edition!==1||!Array.isArray(raw.wins)||!known(raw.last)||!raw.drafts||typeof raw.drafts!=='object'||Array.isArray(raw.drafts))throw Error('Unknown garden edition')
@@ -81,6 +81,7 @@ function checked(raw){
   }
   d.drafts[id]={...copy(h),past:h.past.map(copy),future:h.future.map(copy)}
  }
+ d.lights=Lights.checked(d,raw.lights)
  return d
 }
 return {names,rules,crops,projects,secrets,all,main,list,lookup,name,count,full,total,open,allowed,next,empty,checked}

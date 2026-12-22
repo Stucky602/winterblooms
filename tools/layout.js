@@ -64,7 +64,21 @@ function layout(){
  for(let j=0;j<5;j++){meal(j);inspect('dinner '+j)}
  for(let j=0;j<35;j++){sourceBed(j,0);inspect('ingredient '+j)}
  letter();inspect('letter');hide()
- WinterUpdates.gate('1.3.0',winterChanges,'1.0.0')
+ Lights.home();inspect('lights')
+ for(let i=0;i<7;i++){
+  Lights.room(i);inspect('shelf '+i)
+  for(let id=3*i;id<3*i+3;id++){
+   Lights.playTray(id);inspect('ornament '+id)
+   st.a=board.answer.slice();Lights.wonTray(id);inspect('light won '+id);hide()
+  }
+  Lights.order(i);inspect('order '+i);d.lights.orders[i]=Lights.solve(i)[0];Lights.check();inspect('glass '+i);hide()
+ }
+ Lights.home();inspect('all lights');Lights.order(7);inspect('star');Lights.notes();inspect('key');hide()
+ d.lights.orders[7]=Lights.solve(7)[0];Lights.check();inspect('last star');hide();Lights.playTray(21);inspect('star tray');st.a=board.answer.slice();Lights.wonTray(21);inspect('star win');Lights.dawn();inspect('breakfast')
+ hub(2);for(let j=0;j<5;j++){journalPage(j);inspect('journal '+j);hide()}
+ for(let k=1;k<7;k++){journalPage(0,k);inspect('crops '+k);hide()}
+ 
+ WinterUpdates.gate('1.4.0',winterChanges,'1.0.0')
  inspect('multiple updates')
  const restart=$('winterRestart').getBoundingClientRect()
  if(restart.top<0||restart.bottom>innerHeight)problems.add('restart outside view')

@@ -10,8 +10,8 @@ function robinShelf(n){
 }
 function dial(h,m,n=10){
  const turn=(degrees,length,w)=>'<g transform="rotate('+degrees+' 179 168)"><path d="M179 171V'+(168-length)+'" stroke="#241624" stroke-linecap="round" stroke-width="'+w+'"/></g>'
- const marks=Array.from({length:12},(_,i)=>'<path d="M179 118v'+(i%3?4:7)+'" stroke="#794421" stroke-width="2.5" transform="rotate('+(30*i)+' 179 168)"/>').join('')
- return objectArt(11,'half','clip-path:circle(14.5% at 49.45% 46.4%)')+'<svg class="dial" viewBox="0 0 362 362">'+marks+turn((h%12)*30+m/2,31,8)+(n>=7?turn(m*6,45,5):'')+(n>=8?'<circle cx="179" cy="168" r="9" stroke="#2a1a07" stroke-width="4" fill="#feb42a"/>':'')+'</svg>'
+ const marks=Array.from({length:12},(_,i)=>'<path d="M179 118v'+(i%3?3:6)+'" stroke="#794421" stroke-width="3" transform="rotate('+(30*i)+' 179 168)"/>').join('')
+ return objectArt(11,'half','clip-path:circle(14.5% at 49.45% 46.4%)')+'<svg class="dial" viewBox="0 0 362 362">'+marks+turn((h%12)*30+m/2,31,8)+(n>=7?turn(m*6,40,4):'')+(n>=8?'<circle cx="179" cy="168" r="9" stroke="#2a1a07" stroke-width="4" fill="#feb42a"/>':'')+'</svg>'
 }
 let clockLoop=null
 function stopDial(){if(clockLoop!==null)clearInterval(clockLoop);clockLoop=null}
@@ -46,6 +46,7 @@ function pump(n){
    // A still, full bucket. In the interactive view the stream is revealed on the lift.
    html+='<span class="resting strings">'+cut('194,127 223,123 254,145 258,197 212,189 208,164 194,159')+'<svg class="strings" viewBox="0 0 362 362"><path d="M209 196Q245 190 273 198L272 220 208 221Z" fill="#8e4724"/><path d="M209 196 Q242 189 272 197" stroke="#f4b77b" stroke-width="4" fill="none"/><ellipse cx="242" cy="222" rx="59" ry="13" fill="#948378"/><path d="M204 222Q229 216 274 222M219 227L258 227" fill="none" stroke="#efe1c8" stroke-width="2"/></svg></span>'
   }
+  if(n===10)html+='<svg class="strings" aria-hidden="true" viewBox="0 0 362 362"><ellipse class="pumpRing" cx="238" cy="222" rx="30" ry="6" stroke="#fff3cd" stroke-width="2.2" fill="none"/></svg>'
   if(n>=5)html+='<span class="strings rod">'+cut('124,45 136,45 136,94 124,94')+'</span>'
   if(n>=6)html+='<span class="strings pivot">'+cut('6,7 154,7 154,57 121,56 115,45 104,55 104,94 84,101 59,216 7,216')+'</span>'
   if(n===9)html+='<svg class="strings" viewBox="0 0 362 362"><path d="M143 92 Q158 82 183 66L199 38" stroke="#4e91ad" fill="none" stroke-width="8"/><path d="M143 92Q158 82 183 66L199 38" fill="none" stroke="#d6f7fb" stroke-width="3"/><path d="M226 24q24 -21 34 0t-18 27" fill="none" stroke="#c46f33" stroke-width="7"/><path d="M183 50L213 6Q239 14 248 50Q224 82 197 66L202 50Z" fill="#c17034" stroke="#f6ba65" stroke-width="3"/><path d="M202 50L220 20" stroke="#773412" stroke-width="4"/></svg>'

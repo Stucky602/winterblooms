@@ -34,13 +34,13 @@ The storage key is steve-shari-winter-1. Edition 1 holds chronological first win
 
 The title says “The climbing wall”. A single crop thumbnail and numbered rows do not give a player a map. Each of seven rooms needs a distinct scene with five reachable crop locations. A and D compare 0, 12 and 25 wins in the same room. B verifies a nonsequential harvest changes the correct bed. F checks every link against the existing puzzle bank and the final gate. C reviews crop and location labels on narrow screens. E checks the route from a bed to the tray and back. G follows each of the existing five hidden sets and checks their optional status after a save is moved forward. The evidence must come from the running game. A gallery of illustrations disconnected from the player's progress would fail.
 
-## Runtime in v1.3.0
+## Runtime in v1.4.0
 
 - boards.js holds edition 1. logic.js implements growth and exact cover. data.js determines access, counts, crop names, menu, projects and validated import. game.js owns screen changes, normal drafts, input, audio and persistence.
 - lessons.js provides eight small trays. Demos and passed copies take the practice branch of the controller with a return address. Winning one cannot issue a campaign reward. Practice is always opt-in. The old noLessons field remains readable for save compatibility. Existing saves keep edition 1.
 - celebrate.js takes the ordered list of earned IDs and reconstructs the state on either side of the winning move. The controller records the win first. The timer only controls the presentation. It can be cancelled. Motion preferences skip the animation.
 - journal.js renders a prefix of earned IDs without changing the active save. A packet code indexes a known edition 1 ID. No solution, save or player data travels. Settings keeps a recovery copy when replacing a garden and checks for a conflicting local write.
-- style.css places the image sheets. tools/build.js embeds all 41 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
+- style.css places the image sheets. tools/build.js embeds all 46 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
 
 ## From a win to its picture
 
@@ -58,7 +58,7 @@ Our winter uses chronological first wins. Its Previous, Next and Before controls
 
 Menu pages point into the ordered crop list using five beds per room. sourceBed uses the saved counts for that room and the same harvest note as the original reward. During the first visit, course and dinnerPaused survive reload. The table clears pending. A later replay is optional.
 
-The portable build embeds 40 WebP files. The website uses the process described below.
+The portable build embeds 46 WebP files. The website uses the process described below.
 
 ## Interface and launch in 1.1
 
@@ -83,4 +83,10 @@ Step inside opens hub(0). Continue still resolves a saved tray or pending dinner
 
 The tray owns one soil photograph. The eight masks in style.css cut the photographed seeds and sprouts away from their former backgrounds. A stable art string prevents unchanged nodes from being rebuilt. Only the newly placed tile gets the growth animation. Stem segments meet behind the pieces. Recalculate after the tool row renders so scrollbars cannot change the numeral size on the first tap.
 
-music.js supplies two 96-beat arrangements. The separate gain bus fades before disconnection. The lookahead loop uses the audio clock, avoids a backlog after suspension and keeps its position through ordinary page changes. Sound remains opt-in and starts on interaction. The existing garden and effect preferences stay independent.
+## Music, journal and optional ending in 1.4
+
+music.js runs a pair of synchronized audio loops per arrangement. recordings.js stores four MP3 parts as base64 for both local files and the cached site. The current pair decodes on demand. The extra part rises at 30 and 140 main wins. The Gramophone unlocks Winter Waltz. Fades, a request token and a separate music bus preserve playback across scenes and keep stale decodes from starting after a mute. Effects and garden sounds are independent.
+
+lights.js owns seven optional room paths and the final ordering puzzle. glass.js holds 22 boards. The normal Bloom controller and solver handle their growth rules. Save validation checks prerequisites and completed orders. Version 1.3 saves receive an empty lights state and existing harvests count. The Journal groups unlocked entries and masks the rest.
+
+gazebo.js clips furniture by outline. Seven solved shelves determine the objects present and their individual ornaments. The morning camera reverses the final order on the same beam. A four-column kitchen window is assembled at runtime. Raw master sheets include unused pixels. Compare the composite against qa/Building-reference.jpg. tools/site-plan.js checks the route and bearings, and writes qa/Garden-plan.svg. It does not project the artwork mathematically.

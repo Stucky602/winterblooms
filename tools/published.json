@@ -204,32 +204,32 @@
   "path": "v1.1.0/celebrate.js"
  },
  "craft.js": {
-  "digest": "e5da6b392ad4fd5d49fcfb169cc5dd8377266664cb28393d9cbd495620ca7995",
-  "path": "v1.1.0/craft.js"
+  "path": "v1.3.0/craft.js",
+  "digest": "412c1821fd774798131d637c908748aebbc3b67c502088a6986a6c50ce9ecaa4"
  },
  "data.js": {
-  "digest": "d314a6478067ab24606e9240d6c96d4c537aa97b86a89f9e88c17af0eb5a8d79",
-  "path": "v1.1.0/data.js"
+  "path": "v1.3.0/data.js",
+  "digest": "6c5b6e01aaa9389c93eabb5b79c4dfd199f9ccad474b07c7cd26fa01928c262e"
  },
  "game.js": {
-  "digest": "645957412a879c3d9bf39360449bf1dada5bb092f06ac44f2a41e1ef65d3ea09",
-  "path": "v1.1.0/game.js"
+  "path": "v1.3.0/game.js",
+  "digest": "875c5546bcdda040791d22f13f977bc9605fd88bf7f8ec5c988ebbfdb3b915c7"
  },
  "harvest.js": {
   "digest": "39ecda345d605d68ba1c322d04bab413f21c8ca5b88ec482d04d04460d608c29",
   "path": "v1.1.0/harvest.js"
  },
  "install.js": {
-  "digest": "53ab2928d30a1b3e4046e1e7a68452a8ce7bde3987a7544c52b857e6ea95d699",
-  "path": "v1.1.0/install.js"
+  "path": "v1.3.0/install.js",
+  "digest": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6"
  },
  "journal.js": {
   "digest": "16e70bb65eb175f2c0a1f6b7780f8157dbf10e0a0c5387e128dea9c27f28e696",
   "path": "v1.1.0/journal.js"
  },
  "lessons.js": {
-  "digest": "d7a94e797838aaa91bbff64dafcb774481fe0959f268831f681f6eb80890ece7",
-  "path": "v1.1.0/lessons.js"
+  "path": "v1.3.0/lessons.js",
+  "digest": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a"
  },
  "logic.js": {
   "digest": "66422b786971870dcc11d0c8212fa40823f30dc9fcb54f0fd18df0d9ee9f8065",
@@ -252,11 +252,31 @@
   "path": "v1.1.0/style.css"
  },
  "supper.js": {
-  "digest": "f456bc5b5e201477321c6efe0cbaf06c9ee7ab8c6c12ee50f9f4fdd8db6518ef",
-  "path": "v1.1.0/supper.js"
+  "path": "v1.3.0/supper.js",
+  "digest": "e2a7ceed16cd967fe8a5e70f8dfb958c35d5168e2198763c689ec8cfe4854f0a"
  },
  "workshop.js": {
-  "digest": "c936cf4a757148079fb92b7e852e174a7ce5636afa35f85b8f9b502ab3a25068",
-  "path": "v1.1.0/workshop.js"
+  "path": "v1.3.0/workshop.js",
+  "digest": "1ebb065080ecb4edc15dd742648e46acfd180f0a8aa71ff057dcba8d2aa3a262"
+ },
+ "changes.js": {
+  "path": "v1.3.0/changes.js",
+  "digest": "4b4ca3770c43949348ee04484bfb07916a2743385ba9a4fc5cb6625a5bc05d4f"
+ },
+ "checkpoint.js": {
+  "path": "v1.3.0/checkpoint.js",
+  "digest": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083"
+ },
+ "music.js": {
+  "path": "v1.3.0/music.js",
+  "digest": "7a3d0042a4f9ac07aa528d4cfb385f38e06fa710d78f0f022bc9e384fcaab3aa"
+ },
+ "updates.js": {
+  "path": "v1.3.0/updates.js",
+  "digest": "ddbc50c3857a2e20c0a5dc62e25391b41f5d010c29cd6a208001ae847351114e"
+ },
+ "assets/soil.webp": {
+  "path": "v1.3.0/assets/soil.webp",
+  "digest": "225bd96e34ffcb2132793f7b3ea58fe1e06037fd5e0470d0d9c63225284e7744"
  }
 }

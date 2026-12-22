@@ -29,19 +29,21 @@ function picture(t,css='icon'){
  if(t[0]==='p')return shell+construction(i,n)+'</span>'
  return shell+discovery(i,n)+'</span>'
 }
-let ctx,interval
-function tone(note,len=.18,delay=0,vol=.035,type='sine',bus=null){
+let ctx
+function tone(note,len=.18,delay=0,vol=.035,type='sine'){
  if(!ctx||ctx.state!=='running'||document.hidden)return
+ if(d.music)note+=d.waltz?5:3
  let o=ctx.createOscillator(),a=ctx.createGain(),at=ctx.currentTime+delay
- o.type=type;o.frequency.value=440*2**((note-69)/12);a.gain.setValueAtTime(.00001,at);a.gain.exponentialRampToValueAtTime(vol,at+(bus&&note<60?.09:.025))
- if(bus)a.gain.exponentialRampToValueAtTime(vol*.36,at+len*.39)
+ o.type=type;o.frequency.value=440*2**((note-69)/12);a.gain.setValueAtTime(.00001,at);a.gain.exponentialRampToValueAtTime(vol,at+.025)
  a.gain.exponentialRampToValueAtTime(.00001,at+len)
- o.connect(a);a.connect(bus||ctx.destination);o.start(at);o.stop(at+len+.03)
+ o.connect(a);a.connect(ctx.destination);o.start(at);o.stop(at+len+.03)
 }
 function audio(){
  syncMusic()
  if(!window.AudioContext&&!window.webkitAudioContext)return
- if(!ctx&&(d.sound||d.music||d.ambient))ctx=new (window.AudioContext||window.webkitAudioContext)()
+ if(!ctx&&(d.sound||d.music||d.ambient)){
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch{musicFailure=true;d.music=false;syncMusic();return}
+ }
  if(ctx&&['suspended','interrupted'].includes(ctx.state))ctx.resume().catch(()=>{})
  air();score()
 }
@@ -70,7 +72,7 @@ document.addEventListener('keydown',e=>{
  if(!$('overlay').hidden){
   if(e.key==='Escape')hide()
   if(e.key==='Tab'){let a=Array.from($('panel').querySelectorAll('button:not(:disabled),input,select,textarea'));if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&document.activeElement===a[a.length-1]){e.preventDefault();a[0].focus()}}
- }else if($('tray')&&e.key==='Escape'){if(winTimer!==null)return showWin(true,true);st.r=-1;paint()}
+ }else if($('tray')&&e.key==='Escape'){if(winTimer!==null)return lesson&&Number.isInteger(lesson.light)?Lights.revealGlass(lesson.light,true):showWin(true,true);st.r=-1;paint()}
 })
 function snow(){return '<div class="sky" aria-hidden="true">'+Bloom.range(32).map(i=>'<i style="left:'+i*47%100+'%;animation-duration:'+(7+i%9)+'s;animation-delay:-'+i*.81+'s"></i>').join('')+'</div>'}
 function cover(){return facade(d)}
@@ -79,7 +81,7 @@ function intro(){
  const n=total(),resume=n||d.drafts[d.last],go=d.pending?(d.course?'Back to the kitchen':'Follow the footprints'):'Continue'
  const guide=showInstallLink(),badge=typeof WinterUpdates==='undefined'?'':WinterUpdates.badge()
  const action=btn('Step inside','audio();hub(0)')+(resume?btn(go,'enter()'):'')
- page('<section class="theater'+(guide?' withGuide':'')+(badge?' hasOffline':'')+'"><div class="portrait" role="region" aria-label="Steve and Shari’s Winter of Blooms">'+cover()+snow()+musicKey()+'<div class="go">'+action+'</div><div class="under">'+(d.pending||n===250?'250 of 250 trays':resume?returnPlace().label+' · '+n+'/250':'Plant the first seeds of winter')+'</div></div>'+(guide?installButton():'')+badge+'</section>')
+ page('<section class="theater exterior'+(guide?' withGuide':'')+(badge?' hasOffline':'')+'"><div class="portrait" role="region" aria-label="Steve and Shari’s Winter of Blooms"><div class="coverArt">'+cover()+snow()+'</div>'+musicKey()+'<div class="go">'+action+'</div><div class="under">'+(d.pending||n===250?'250 of 250 trays':resume?returnPlace().label+' · '+n+'/250':'Plant the first seeds of winter')+'</div></div>'+(guide?installButton():'')+badge+'</section>')
 }
 function enter(){
  audio()
@@ -113,7 +115,7 @@ function paths(){
   return link(picture(t,'landscape')+'<span class="sign">'+produce(i*5)+'<b>'+G.names[i].replace('The ','').replace(/^./,c=>c.toUpperCase())+'</b><span>'+tip+'</span></span>'+(n?'<span class="yield">'+n+'/25</span>':''),'groupView',t,'path path'+i)
  }).join('')
  return '<div class="routeTitle">'+(total()?'Growing rooms':'Choose a place to start')+'</div><div class="paths">'+stops+'</div>'+
- link('<span class="plantName">'+produce(10)+'Classic Bloom</span><span>Potting bench · '+count('p0')+'/5 ›</span>','groupView','p0','classic')+
+ link('<span class="plantName"><span class="benchSign" aria-hidden="true">'+construction(0,5)+'</span>Classic Bloom</span><span>Potting bench · '+count('p0')+'/5 ›</span>','groupView','p0','classic')+
  '<div class="routeTitle">Beyond the first rooms</div><div class="grid">'+[4,5,6].map(i=>entry('w'+i)).join('')+'</div>'
 }
 function lessonLink(id){
@@ -126,21 +128,15 @@ function hub(i=tab){
  if(i===0)body=paths()
  if(i===1)body='<p class="sub">Each classic Bloom tray adds a piece. Inspect finished projects for hidden surprises.</p><div class="grid">'+G.projects.map((_,j)=>entry('p'+j)).join('')+'</div>'
  if(i===2){
-  let unfinished=Object.keys(d.drafts).filter(id=>!won(id)&&d.drafts[id].past.length)
-  body=(n===250?'<div class="note">'+btn('Return to the table','dinner()','primary')+'</div>':'')
-  body+='<div class="note actions">'+(n>0&&n<250?btn('Still to grow','winterList()'):'')+(n?btn('Look back','rewind()')+btn('Our winter','moments()'):'')+btn('Same seed packet','packetMenu()')+'</div>'
-  body+=giftShelf()
-  body+='<div class="note harvestList"><h2>Harvest basket</h2>'+G.crops.map((c,j)=>{
-   let fruit=c.filter((v,x)=>BOARDS['w'+j].slice(x*5,x*5+5).every(b=>won(b.id)))
-   return fruit.length?'<p><b>'+G.names[j]+'</b><span class="glean">'+fruit.map(c=>produce(j*5+G.crops[j].indexOf(c))).join('')+'</span>'+fruit.join(' · ')+'</p>':''
-  }).join('')+'<div class="sub">Finish the five trays in a bed to gather its crop.</div></div>'
-  if(full('s4'))body+='<div class="note">'+btn('Visit the snowdrops','snowdrop()')+'</div>'
-  if(unfinished.length)body+='<div class="note"><h2>Set aside</h2><div class="actions">'+unfinished.map(id=>link(G.name(id.split('-')[0])+' · '+id.split('-')[1],'play',id)).join('')+'</div></div>'
-  let found=G.secrets.map((v,j)=>'s'+j).filter(t=>available(t)&&d.seen.includes(t))
-  body+='<div class="note"><h2>Little discoveries</h2><p class="sub">Look closely at finished projects. Four of them hide something.</p><div class="grid">'+found.map(entry).join('')+'</div>'+(available('s4')&&!d.seen.includes('s4')?btn('Look under the snow','discover(4)','primary'):'')+'</div>'
+  const parked=parkedTrays()
+  body=(n===250?btn(d.pending?'Back to the kitchen':'Return to the table','dinner()','primary'):'')+
+   (Lights.open(d,7)?Lights.entry():'')+journalIndex()+
+   '<div class="note actions">'+(parked.length?btn('Set aside · '+parked.length,'openParked()'):'')+btn('Same seed packet','packetMenu()')+
+   (n>0&&n<250?btn('Still to grow','winterList()'):'')+(n?btn('Look back','rewind()')+btn('Our winter','moments()'):'')+
+   (available('s4')&&!d.seen.includes('s4')?btn('Look under the snow','discover(4)','primary'):'')+'</div>'+giftShelf()
   body+='<div class="note"><h2>From the path</h2>'+btn('See the greenhouse','outside()')+'</div>'
  }
- page('<div class="wrap greenhouse tab'+i+'">'+toolbar('Greenhouse<small>'+n+' / 250 trays</small>','Title','intro()')+'<div class="gardenBody"><div class="arrival"><div class="hero" role="region" aria-label="The greenhouse interior">'+greenhouse()+(next?btn(next,n===250?'dinner()':'enter()','resume'):'')+'</div><nav>'+['Grow','Projects','Journal'].map((l,j)=>btn(l,'hub('+j+')',i===j?'on':'','aria-pressed="'+(i===j)+'"')).join('')+'</nav>'+(!n&&!i?'<p class="welcome">Welcome in, Steve &amp; Shari. Each puzzle brings a little more of the garden to life.</p>':'')+'</div><div class="show">'+body+'</div></div></div>')
+ page('<div class="wrap greenhouse tab'+i+'">'+toolbar('Greenhouse<small>'+n+' / 250 trays</small>','Title','intro()')+'<div class="gardenBody"><div class="arrival"><div class="hero" role="region" aria-label="The greenhouse interior">'+greenhouse()+(next?btn(next,n===250?'dinner()':'enter()','resume'):'')+'</div><nav>'+['Grow','Projects','Journal'].map((l,j)=>btn(l,'hub('+j+')',i===j?'on':'','aria-pressed="'+(i===j)+'"')).join('')+'</nav>'+(i===0?Lights.entry():'')+(!n&&!i?'<p class="welcome">Welcome in, Steve &amp; Shari. Each puzzle brings a little more of the garden to life.</p>':'')+'</div><div class="show">'+body+'</div></div></div>')
 }
 function discover(i){let t='s'+i;if(!available(t))return;if(!d.seen.includes(t))d.seen.push(t);save();groupView(t)}
 function hiddenLink(t){
@@ -166,7 +162,7 @@ function roomView(t,j){
  const footer=n===5?'<span class="accent">Gathered</span>':next?link('Grow tray '+next.id.split('-')[1],'play',next.id,'primary'):'<span class="accent">'+(249-total())+' more '+(total()===248?'tray':'trays')+' to open tray 25.</span>'
  page('<div class="wrap room">'+toolbar(G.name(t)+'<small>'+G.rules[i]+' · '+count(t)+' / 25</small>','Garden','hub(0)')+
  '<div class="roomBody"><div><div class="roomFrame">'+Rooms.render(i,q,bed,true)+'</div><div class="row mapnote"><span>Pick a bed.</span>'+lessonLink((next||arr[0]).id)+btn('View room','lookRoom()','flat')+'</div></div>'+
- '<section><div class="row"><h2>'+active+'<small>Bed '+(bed+1)+' · '+n+' / 5</small></h2>'+footer+'</div><div class="levels">'+slots+'</div>'+(t==='w6'&&bed===4&&total()<249?btn('Still to grow','winterList()','flat'):'')+'<div class="plots">'+choose+'</div>'+(n===5?harvestNote(i,bed):'')+(full(t)?btn('View harvest','reward()'):'')+'</section></div></div>')
+ '<section><div class="row"><h2>'+active+'<small>Bed '+(bed+1)+' · '+n+' / 5</small></h2>'+footer+'</div><div class="levels">'+slots+'</div>'+(t==='w6'&&bed===4&&total()<249?btn('Still to grow','winterList()','flat'):'')+'<div class="plots">'+choose+'</div>'+Lights.entry(i)+(n===5?harvestNote(i,bed):'')+(full(t)?btn('View harvest','reward()'):'')+'</section></div></div>')
 }
 function lookRoom(){
  const i=+group.slice(1),q=Rooms.counts(d,i)
@@ -199,7 +195,7 @@ function snowdrop(){
  $('panel').classList.add('wide')
 }
 function outside(){
- page('<div class="theater"><div class="portrait">'+cover()+snow()+musicKey()+'<div class="go">'+btn('Garden','hub(2)')+'</div></div></div>')
+ page('<div class="theater exterior"><div class="portrait"><div class="coverArt">'+cover()+snow()+'</div>'+musicKey()+'<div class="go">'+btn('Garden','hub(2)')+'</div></div></div>')
 }
 function letter(){
  d.letter=true
@@ -209,7 +205,7 @@ function letter(){
 function settings(){
  const option=(key,name,on=d[key])=>btn('<span>'+name+' </span><b>'+(on?'on':'off')+'</b>',"toggle('"+key+"')",'setting','id="pref-'+key+'" aria-pressed="'+on+'"')
  const music=full('p6')?btn('<span>Tune </span><b>'+(d.waltz?'Waltz':'Snowfall')+'</b>',"toggle('waltz')",'setting melody','id="pref-waltz"'):''
- modal('Settings','<div class="preferences">'+option('sound','Effects')+option('ambient','Garden sounds')+option('music','Music')+music+option('quiet','Motion',!d.quiet)+'</div>'+ '<div class="note"><p>Progress stays in this browser when storage is available. Keep a backup to move it to another device.</p><div class="actions">'+btn('Save a copy','backup()')+(hasPrevious()?btn('Save previous garden','backup(true)'):'')+'<label class="btn">Load a copy<input type="file" accept=".json" onchange="restore(this)" style="width:1px;opacity:0"></label></div></div>'+installButton()+'<div class="note"><small>Steve &amp; Shari’s Winter of Blooms · v'+(typeof winterChanges==='undefined'?'1.3.0':winterChanges[0].version)+'</small></div>'+(typeof WinterUpdates==='undefined'?'':btn('Game updates','WinterUpdates.history()','patchLink'))+btn('Return to title','intro()','flat'))
+ modal('Settings',soundCard()+'<div class="preferences">'+option('sound','Effects')+option('ambient','Garden sounds')+option('music','Music')+music+option('quiet','Motion',!d.quiet)+'</div>'+ '<div class="note"><p>Progress stays in this browser when storage is available. Keep a backup to move it to another device.</p><div class="actions">'+btn('Save a copy','backup()')+(hasPrevious()?btn('Save previous garden','backup(true)'):'')+'<label class="btn">Load a copy<input type="file" accept=".json" onchange="restore(this)" style="width:1px;opacity:0"></label></div></div>'+installButton()+'<div class="note"><small>Steve &amp; Shari’s Winter of Blooms · v'+(typeof winterChanges==='undefined'?'1.4.0':winterChanges[0].version)+'</small></div>'+(typeof WinterUpdates==='undefined'?'':btn('Game updates','WinterUpdates.history()','patchLink'))+btn('Return to title','intro()','flat'))
 }
 function toggle(key){d[key]=!d[key];document.body.className=d.quiet?'quiet':'';audio();save();const y=$('panel').scrollTop;settings();$('panel').scrollTop=y;$('pref-'+key).focus({preventScroll:true});if(key==='sound'&&d.sound)tone(72)}
 function hasPrevious(){try{return !!localStorage.getItem(KEY+'-previous')}catch(e){return false}}
@@ -257,14 +253,16 @@ function play(id,skip=false,practiceIndex=-1,guest=null){
  const source=G.lookup[id]
  if(!source||!guest&&!G.allowed(d,source))return hub()
  lesson=guest||(practiceIndex<0?null:{id,i:practiceIndex,guide:true})
- const b=lesson&&!guest?lessons[practiceIndex]:source
+ const glass=guest&&Number.isInteger(guest.light),gid=glass?guest.light:-1
+ const b=gid===21?Lights.starBoard(d.lights):glass?GLASS[gid]:lesson&&!guest?lessons[practiceIndex]:source
  board=b;g=Bloom.setup(b);group=id.split('-')[0];hintStep=0;if(!lesson)d.last=id
- st=lesson?{a:Bloom.rootMap(b),r:-1,past:[],future:[]}:d.drafts[id]||(d.drafts[id]={a:Bloom.rootMap(b),r:-1,past:[],future:[]})
+ st=glass?(d.lights.drafts[gid]||(d.lights.drafts[gid]={a:Bloom.rootMap(b),r:-1,past:[],future:[]})):lesson?{a:Bloom.rootMap(b),r:-1,past:[],future:[]}:d.drafts[id]||(d.drafts[id]={a:Bloom.rootMap(b),r:-1,past:[],future:[]})
  if(!lesson&&full(group)&&!won(id))throw Error('Tray mismatch')
  const title=G.name(group),i=+group.slice(1),slot=+id.split('-')[1]
  const item=group[0]==='w'?G.crops[i][Math.floor((slot-1)/5)]:group[0]==='p'?buildNames[i].split('|')[won(id)?d.wins.slice(0,d.wins.indexOf(id)).filter(q=>q.split('-')[0]===group).length:Math.min(count(group),BOARDS[group].length-1)]:'A hidden garden'
- const practiceHeader=guest?'<header class="top">'+btn('Back','closePacket()','flat')+'<div class="label">Same seed packet<small>'+packetCode(id)+'</small></div>'+musicKey()+btn('Help','help()','flat')+'</header>':lesson?'<header class="top">'+btn('Garden','hub(0)','flat')+'<div class="label">'+tutorialName(lesson.i)+'<small>Practice tray</small></div>'+musicKey()+btn('Demos','practiceMenu()','flat')+'</header>':''
- page('<div class="game">'+(practiceHeader||toolbar(title+'<small>Tray '+slot+' of '+BOARDS[group].length+(won(id)?' · Replay':'')+'</small>','Garden','hub(0)'))+'<div class="play"><div class="bench"><div class="art"></div><div id="tray" aria-label="Bloom planting tray" role="group"></div></div><div class="tools"><div id="tiny" class="icon med">'+(lesson?'':picture(group,'artbox'))+'</div><h2>'+(lesson?'Try it here':item)+'</h2><div class="sub">'+(lesson?'Practice earns no harvest.':b.mask?G.rules[i]:'Classic Bloom')+'</div><div id="status" aria-live="polite"></div><div id="controls" class="actions"></div><div class="lesson">'+(guest?instructions(b):lesson?'<p>'+notes[lesson.i]+'</p>'+(lesson.i>0?instructions(b):''):instructions(b))+'</div><div class="actions">'+(guest?btn('Back to garden','closePacket()','flat'):lesson?btn('Go to my tray','leavePractice()','flat'):btn(group[0]==='w'?'Map':'Trays','groupView(group)','flat'))+btn('How to play','help()','flat')+(!lesson?btn('Practice','practiceMenu()','flat')+btn('Pass tray','packetMenu()','flat'):'')+'</div></div></div></div>')
+ const backGlass=gid===21?'Lights.home()':'Lights.room('+i+')'
+ const practiceHeader=gid===21?toolbar('The last star<small>All four rules</small>','Lights','Lights.home()'):glass?'<header class="top">'+btn('Back',backGlass,'flat')+'<div class="label">Seven lights<small>Clue '+(gid%3+1)+' of 3</small></div>'+musicKey()+btn('Help','help()','flat')+'</header>':guest?'<header class="top">'+btn('Back','closePacket()','flat')+'<div class="label">Same seed packet<small>'+packetCode(id)+'</small></div>'+musicKey()+btn('Help','help()','flat')+'</header>':lesson?'<header class="top">'+btn('Garden','hub(0)','flat')+'<div class="label">'+tutorialName(lesson.i)+'<small>Practice tray</small></div>'+musicKey()+btn('Demos','practiceMenu()','flat')+'</header>':''
+ page('<div class="game">'+(practiceHeader||toolbar(title+'<small>Tray '+slot+' of '+BOARDS[group].length+(won(id)?' · Replay':'')+'</small>','Garden','hub(0)'))+'<div class="play"><div class="bench '+(gid===21?'starry':'')+'"><div class="art"></div><div id="tray" aria-label="Bloom planting tray" role="group"></div></div><div class="tools"><div id="tiny" class="icon med">'+(glass?Lights.art(gid===21?7:i):lesson?'':picture(group,'artbox'))+'</div><h2>'+(gid===21?'Light the paths':glass?G.names[i]:lesson?'Try it here':item)+'</h2><div class="sub">'+(glass?G.rules[i]:lesson?'Practice earns no harvest.':b.mask?G.rules[i]:'Classic Bloom')+'</div><div id="status" aria-live="polite"></div><div id="controls" class="actions"></div><div class="lesson">'+(gid===21?'<p>Each light counts as one. Fill the tray, including both sun paths.</p>'+instructions(b):guest?instructions(b):lesson?'<p>'+notes[lesson.i]+'</p>'+(lesson.i>0?instructions(b):''):instructions(b))+'</div><div class="actions">'+(glass?btn('See clues',backGlass,'flat'):guest?btn('Back to garden','closePacket()','flat'):lesson?btn('Go to my tray','leavePractice()','flat'):btn(group[0]==='w'?'Map':'Trays','groupView(group)','flat'))+btn('How to play','help()','flat')+(!lesson?btn('Practice','practiceMenu()','flat')+btn('Pass tray','packetMenu()','flat'):'')+'</div></div></div></div>')
  const tray=$('tray')
  tray.className=''
  if(tray.style.setProperty)tray.style.setProperty('--across',String(g.n))
@@ -296,7 +294,10 @@ function plant(i,r,seed){
  }
  const stage=seed?(left?Math.min(2,seed-left-1):3):(left?0:1+g.roots.indexOf(r)%3)
  const position=(stage%2?'100%':'0%')+' '+(stage>=2?'100%':'0%')
- const bloom='<span aria-hidden="true" class="tile '+(seed?'bean':'sprout')+' stage'+stage+'" style="background-position:'+position+'">'+(seed||'')+'</span>'
+ const star=board.id==='light-21'
+ const slot=star?g.roots.filter(j=>!board.sun.seeds.includes(j)).indexOf(r):-1
+ const lamp=slot>=0?Lights.art(d.lights.orders[7][slot]):'<span class="sunOrb"></span>'
+ const bloom=star?'<span aria-hidden="true" class="tile lamp '+(seed?'rootLamp':'bulb')+'">'+lamp+(seed?'<b>'+seed+'</b>':'')+'</span>':'<span aria-hidden="true" class="tile '+(seed?'bean':'sprout')+' stage'+stage+'" style="background-position:'+position+'">'+(seed||'')+'</span>'
  return bloom+'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="'+paths+'" fill="none" stroke="#13230a" stroke-width="11"/><path d="'+paths+'" stroke="#afdc63" stroke-width="6"/></svg>'
 }
 function paint(msg='',suggest=-1,fresh=-1){
@@ -324,7 +325,10 @@ function paint(msg='',suggest=-1,fresh=-1){
  }
  let text=msg||invalid||(r<0?(b.id==='p0-1'&&!st.past.length?'Tap the 2 on the left. It needs one more square.':'Choose a numbered seed.'):remaining(r)?remaining(r)+' more '+(remaining(r)===1?'square':'squares')+' for this plant.':b.id==='p0-1'&&a[6]===-1&&remaining(3)===0?'The bottom left is out of reach. Try Undo.':'This plant is full. Choose another seed.')
  let controls=btn('Undo','undo(false)','','id="undo" '+(st.past.length?'':'disabled'))+btn('Redo','undo(true)','','id="redo" '+(st.future.length?'':'disabled'))+btn('Restart','restart()')+btn('Hint','hint()')
- if(lesson&&lesson.guest){
+ if(lesson&&Number.isInteger(lesson.light)){
+  if(complete&&lesson.light===21){text='<strong>The star is lit</strong>';controls=btn('Replay','restart()')+btn('Christmas morning','Lights.dawn()','primary')}
+  else if(complete){text='<strong>Clue found</strong>';controls=btn('Replay','restart()')+btn('See clues','Lights.room('+Math.floor(lesson.light/3)+')','primary')}
+ }else if(lesson&&lesson.guest){
   if(complete){text='<strong>Packet solved</strong><small>Your garden is unchanged.</small>';controls=btn('Play again','restart()')+btn('Hand back','closePacket()','primary')}
  }else if(lesson){[text,controls]=practiceTools(complete,msg)}else if(complete){
   let q=count(group),size=BOARDS[group].length,finished=q===size
@@ -355,10 +359,11 @@ function tap(i){
  if(own>=0){st.r=own;st.a[i]=-1}else st.a[i]=st.r
  let msg=''
  if(g.valid(st.a,true)){
+  if(lesson&&Number.isInteger(lesson.light))return Lights.wonTray(lesson.light)
   if(lesson){chime();return paint('',-1,i)}
   if(!won(board.id)){
    const before=Greenhouse.map(d)
-   d.wins.push(board.id)
+   d.wins.push(board.id);harvestSound()
    let q=count(group),i=+group.slice(1)
    if(group[0]==='p')msg=buildNames[i].split('|')[q-1]+' added'
    if(group[0]==='w'){
