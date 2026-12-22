@@ -1,0 +1,8 @@
+# Prevent line-ending conversion from invalidating the offline release inventory.
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.webmanifest text eol=lf
+*.webp binary
+*.png binary
+*.ttf binary
