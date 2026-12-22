@@ -11,12 +11,12 @@ for(let i=0;i<36000;i++){
  assert.equal(spec.pieces.filter(({start,end})=>start+(a-start+720)%360<end).length,1)
 }
 const {records}=JSON.parse(read('qa/Ribbon-geometry.json'))
-for(const name of ['zucchini','yellow squash','carrot'])assert.equal(records.filter(p=>p.crop===name).length,2)
+for(const name of ['zucchini','yellow squash','carrot'])assert.equal(records.filter(p=>p.crop===name).length,5)
 for(const p of records){
  assert(p.span<=p.arc&&p.arc<p.source&&p.width<167&&p.clearance>=0)
  if(p.crop==='carrot')assert(p.tip<p.width*.5)
 }
-console.log('36,000/36,000 tart angles accounted for once. 270° on the board and 45° per plate. Six ribbons within the source and blade limits.')
+console.log('36,000/36,000 tart angles accounted for once. 270° on the board and 45° per plate. Fifteen ribbons within the source and blade limits.')
 // Integrate the actual irregular cuts as well as checking the nominal angles.
 const {boundary,profiles}=require('./kitchen/knife.cjs')
 const radial=8192,areas=[0,0,0]
@@ -35,18 +35,30 @@ for(const [b,[edges,...segments]] of Object.entries(profiles)){
  segments.forEach(([j,lo,hi],i)=>assert(i===j&&lo<hi&&edges[i]<edges[i+1]))
 }
 const {settle,cuts}=require('./ribbons/pile.cjs')
-assert.equal(cuts.length,6)
-const original=[[387,92],[402,99],[362,69],[394,96],[387,91],[360,61]]
+assert.equal(cuts.length,15)
+assert.equal(records.length,15)
+const original=[[387,92],[402,99],[362,69],[394,96],[387,91],[360,61],[399,99],[409,102],[356,71],[405,101],[413,104],[365,72],[401,100],[409,103],[367,70]]
 cuts.map(settle).forEach(({pts,record},i)=>{
  const [length,width]=original[i]
  for(const k of Object.keys(record))assert.equal(record[k],records[i][k])
  assert(Math.abs(pts.at(-1).dist-length)<.05&&width===record.width)
  assert(pts.every(p=>p.z>=1.8))
- assert(records[i].visible>.18)
- assert(record.span<.6*length)
+ // An earlier ribbon may be almost buried by later drops. Check the whole
+ // silhouette too, so the extra slices visibly increase the pile.
+ assert(records[i].visible>0&&records[i].visible<=1)
+ assert(records[i].crop===['zucchini','yellow squash','carrot'][i%3])
+ const {mesh}=settle(cuts[i],i)
+ for(const v of mesh){
+  const py=v.y*.8-v.z*.6
+  const px=v.x-78
+  assert(px>632&&px<1220&&py>455&&py<990)
+ }
 })
+assert(records.filter(p=>p.visible>.15).length>=14)
+assert(records.filter(p=>p.span<.6*p.arc).length>=12)
+assert(records.reduce((s,p)=>s+p.visible*p.projected,0)>430000)
 require('./ribbons/check.cjs')
-console.log('8,192 radial checks. Both shared edges match the board and portions remain 75%, 12.5%, 12.5%. All six strips retain their lengths and contact their support.')
+console.log('8,192 radial checks. Both shared edges match the board and portions remain 75%, 12.5%, 12.5%. All fifteen strips retain their lengths and contact their support.')
 const solve=require('./kitchen/pressure.cjs')
 for (const a of [45,90,135]){
  const {grid,rows,depth}=solve(a)

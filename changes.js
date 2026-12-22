@@ -1,5 +1,8 @@
 // Keep newest first. Existing entries stay available to players who miss a release.
 const winterChanges=[
+ {version:"1.4.7",items:[
+   "The spiral tart recipe now shows fifteen ribbons of zucchini, yellow squash and carrot folded together."
+ ]},
  {version:"1.4.6",items:[
    "Open the spiral tart recipe to see the new pile of freshly shaved vegetables."
  ]},

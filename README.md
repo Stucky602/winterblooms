@@ -1,10 +1,10 @@
 # Steve & Shari’s Winter of Blooms
 
-Private build, v1.4.6. This is a private holiday game for two people who liked Bloom.
+Private build, v1.4.7. This is a private holiday game for two people who liked Bloom.
 
 ## iPhone and iPad
 
-For the Home Screen version, host the contents of dist together on HTTPS. The 1.4.6 ZIPs contain changes only. Merge one patch into a complete 1.4.0 installation. Keep v1.1.0, v1.3.0 and v1.4.0 asset directories. See UPDATING.md before publishing.
+For the Home Screen version, host the contents of dist together on HTTPS. The 1.4.7 ZIPs contain changes only. Merge one patch into a complete 1.4.6 installation. Keep v1.1.0, v1.3.0 and v1.4.0 asset directories. See UPDATING.md before publishing.
 
 Send the website link and the 28-second video in qa. Open the link in Safari. The title offers Add to Home Screen on iPhone and iPad. The button opens a four-step demonstration. Use Safari’s Share menu to do the actual installation. Choose Add to Home Screen, enable Open as Web App if offered, then tap Add. Look for the red greenhouse door. The suggested name is Winter Blooms.
 
@@ -78,7 +78,7 @@ Use a current Node installation in this folder. The game, main test suite and bu
 - node tools/browser.js writes _test.html. Open it in a disposable browser profile to exercise keyboard focus, clicks, storage, hints, settings, a late tray and the ending. The page uses a dedicated test key. Read the console for its result.
 - npm run generate recreates boards.js. It is an authoring tool. Keep the released edition unchanged for existing players.
 
-See ARCHITECTURE.md for module boundaries, PLANTS.md for horticultural references and REVIEW-1.4.6.md for the latest checks.
+See ARCHITECTURE.md for module boundaries, PLANTS.md for horticultural references and REVIEW-1.4.7.md for the latest checks.
 
 ## Returning to a garden
 

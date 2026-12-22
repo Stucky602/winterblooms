@@ -3,9 +3,9 @@ const {min,max,ceil,floor,hypot,abs}=Math
 function raster(c,meshes,ox,oy,k,ang){
  const W=c.width,H=c.height,g=c.getContext('2d'),depth=new Float32Array(W*H).fill(-1e5)
  const buf=g.getImageData(0,0,W,H),D=buf.data,r=Math.sqrt(1-ang*ang)
- const ns=Array(6).fill(0),owners=new Uint8Array(W*H)
+ const ns=Array(meshes.length).fill(0),owners=new Uint8Array(W*H)
  for(let id=0;id<meshes.length;id++){
- const pts=meshes[id].map(([x,y,z],i)=>[ox+k*(x-805),oy+k*(ang*(y-900)-r*z),ang*z+r*(y-900),i%11])
+ const pts=meshes[id].map(([x,y,z],i)=>[ox+k*(x-920),oy+k*(ang*(y-900)-r*z),ang*z+r*(y-900),i%11])
  const col=[[226,231,163],[255,228,135],[255,132,42]][id%3],edge=[[34,92,32],[254,175,6],[220,84,13]][id%3]
  function tri(a,b,d){
  let ax=b[0]-a[0],ay=b[1]-a[1],az=b[2]-a[2],bx=d[0]-a[0],by=d[1]-a[1],bz=d[2]-a[2],det=ax*by-bx*ay

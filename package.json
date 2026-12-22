@@ -1,6 +1,6 @@
 {
   "name": "winter-of-blooms",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "private": true,
   "scripts": {
     "test": "node tools/site-plan.js && node tools/cut-check.js && node tools/test.js && node tools/release.js && node tools/check-site.js && node tools/offline-test.js",

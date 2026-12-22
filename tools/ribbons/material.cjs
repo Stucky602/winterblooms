@@ -5,14 +5,14 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas')
 module.exports=async function material(ctx,owners,W,H,S,pile){
  const src=await loadImage('surface.png')
  const p=createCanvas(W,H).getContext('2d')
- p.drawImage(src,-37*S,130*S,690*S,520*S)
+ p.drawImage(src,-28*S,79*S,840*S,630*S)
  const pixels=ctx.getImageData(0,0,W,H),data=pixels.data,lit=p.getImageData(0,0,W,H).data
- for(let y=148*S;y<571*S;y++)for(let x=75*S;x<685*S;x++){
+ for(let y=92*S;y<696*S;y++)for(let x=70*S;x<735*S;x++){
   const n=x+y*W,i=4*n,id=owners[n]
   const r=lit[i],g=lit[i+1],b=lit[i+2]
   if(!id){
     if(lit[i+3]===255&&g<72&&g<data[i+1]&&r<data[i]&&g<.73*r){
-     let weight=Math.max(0,Math.min(1,(x/S-108)/62,(545-x/S)/80,(y/S-185)/68,(570-y/S)/56))
+     let weight=Math.max(0,Math.min(1,(x/S-78)/56,(732-x/S)/72,(y/S-107)/54,(694-y/S)/54))
      for(let j=0;j<3;j++)data[i+j]+=weight*.52*(lit[i+j]-data[i+j])
     }
     continue

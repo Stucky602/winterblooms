@@ -1,6 +1,6 @@
 # Updating Winter of Blooms
 
-## Apply the 1.4.0 to 1.4.6 patch
+## Apply the 1.4.6 to 1.4.7 patch
 
 Use one ZIP. Each contains only changed or new files and keeps their relative paths.
 

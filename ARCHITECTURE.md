@@ -34,7 +34,7 @@ The storage key is steve-shari-winter-1. Edition 1 holds chronological first win
 
 The title says “The climbing wall”. A single crop thumbnail and numbered rows do not give a player a map. Each of seven rooms needs a distinct scene with five reachable crop locations. A and D compare 0, 12 and 25 wins in the same room. B verifies a nonsequential harvest changes the correct bed. F checks every link against the existing puzzle bank and the final gate. C reviews crop and location labels on narrow screens. E checks the route from a bed to the tray and back. G follows each of the existing five hidden sets and checks their optional status after a save is moved forward. The evidence must come from the running game. A gallery of illustrations disconnected from the player's progress would fail.
 
-## Runtime in v1.4.6
+## Runtime in v1.4.7
 
 - boards.js holds edition 1. logic.js implements growth and exact cover. data.js determines access, counts, crop names, menu, projects and validated import. game.js owns screen changes, normal drafts, input, audio and persistence.
 - lessons.js provides eight small trays. Demos and passed copies take the practice branch of the controller with a return address. Winning one cannot issue a campaign reward. Practice is always opt-in. The old noLessons field remains readable for save compatibility. Existing saves keep edition 1.
@@ -91,7 +91,7 @@ lights.js owns seven optional room paths and the final ordering puzzle. glass.js
 
 gazebo.js clips furniture by outline. Seven solved shelves determine the objects present and their individual ornaments. The morning camera reverses the final order on the same beam. A four-column kitchen window is assembled at runtime. Raw master sheets include unused pixels. Compare the composite against qa/Building-reference.jpg. tools/site-plan.js checks the route and bearings, and writes qa/Garden-plan.svg. It does not project the artwork mathematically.
 
-## Drawing rules in 1.4.6
+## Drawing rules in 1.4.7
 
 The H, G and Z numbers in qa/Garden-plan.svg are permanent reference points. Check the marked views on qa/Building-reference.jpg whenever a room, illustration, icon or reward changes. Use the current rendered composites. A full source sheet can include unused parts from earlier editions.
 
@@ -99,7 +99,7 @@ The same south elevation informs the title, journal photographs, kitchen window,
 
 Grow real plants and serve recognizable ingredients. Keep each plant's crown, petioles, leaves and roots together. Use braided bread for a basket, pretzels for beams and sliced citrus for glass. A prepared dish may contain cut produce. A raw carrot gets carrot greens. Keep a sprig of rosemary separate. Compare new art between the adjacent courses, at phone scale and close up. Keep the warm rim light on the objects near a candle. Avoid changing the whole game palette to match one picture.
 
-## Kitchen sequence in 1.4.6
+## Kitchen sequence in 1.4.7
 
 The numerical IDs in Courses are saved values. Append new IDs and place them in plateOrder where they play. Keep data.js in step with the highest supported ID. On reload 5 still means the beans, 6 the roast and 7 dessert. The new two-bowl still uses 8. Forward, back, music and the progress marks use presentation order. The journal and menu count the entries in menuPages. Ingredient IDs refer to planting positions, in groups of five. Keep both directions of this link usable.
 
@@ -115,20 +115,16 @@ tools/ribbons/pile.cjs reads the settled meshes and measures the centreline of e
 
 After changing either master, inspect it at full size and in both dinner views, encode the corresponding WebP, then update the approved art hashes in tools/kitchen/cuts.json only after inspection. Run npm test and npm run build. The ordinary build uses the checked-in assets.
 
-### Offline rendering in 1.4.6
+### Offline rendering in 1.4.7
 
 In tools/kitchen/pressure.cjs, a row of coupled springs models each radial cut. The three shared edge profiles each carry a different pressure pattern. The simulation pushes down through the vegetables, cheese and tomato. A stiffer pastry layer sits on a fixed support. Some compression remains after unloading. The renderer samples the inverse depth map and adds local drag and loose crumbs. The shared area calculation uses undeformed pastry coordinates. The effect is an approximation for illustration. The solver constants are not measured food properties.
 
 The prepared plate artwork in place.png includes the side dishes and corrected carrot crowns. Keep the carrots' thick ends toward their stems. The dinner renderer adds both slices, the serving board tart and their contact shadows. The active window is always rendered separately.
 
-Each strip begins as a vertical 49 by 11 grid. For each of six drops, the middle of the upper edge follows the recorded grip for 300 steps. All strips settle together for another 150 steps. The active mesh keeps earlier positions and velocities. Constraints resist stretching, shear and bending. Each contact between free nodes moves both participants. Board friction and strip friction are tuned separately. These values approximate the behavior of damp vegetables and have no experimental calibration. Only after the last release does the solver correct residual centreline strain across all six strips.
+The 15 slices use the original thickness setting and friction. Each starts as a vertical 49 by 11 mesh. They descend in groups of 3, 2, 2, 3, 2 and 3. The grip positions turn together as the strips descend. The first, third and fifth groups release together. Within the other groups, releases are separated by ten solver steps. All earlier meshes continue to move. After the sixth group settles, gravity remains active during the centreline length correction.
 
-Run `bash reproduce.sh /absolute/output/directory` from tools/ribbons on Linux with g++, Node, @napi-rs/canvas and ffmpeg available. This offline study checks the saved JSON, then generates the comparison image, silent movie and standalone replay. Floating point differences between compilers may affect the equality check. All binary caches are temporary. The phone uses only the prepared WebP. The simulation and the review controls add no dependencies to the game.
+From tools/ribbons on Linux, run `bash reproduce.sh /absolute/output/directory` with g++, Node, @napi-rs/canvas and ffmpeg. The output includes an interactive replay, comparison and movie. Floating point results can vary by compiler. The C++ solver writes every fifth step as XYZ doubles. Each group lasts 450 steps. The viewer reads 90 frames per group with coordinates quantized to 1/32 board unit. groups.json mirrors the drop boundaries and delays in drop.cpp. The left view uses the earlier 15-slice draft. The two trials use different grip paths and the same nominal cuts. The earlier six-strip experiment is archived in tools/study146.
 
-* fixed.cpp repeats the prior release. The old clip records just the incoming strip. Earlier ones come from the previous release’s stored poses.
-* drop.cpp maintains all strips together. The solver writes XYZ doubles for each active vertex every five steps. The offline HTML quantizes these recordings to 1/32 board unit. The movie reads the original doubles.
-* control.cpp repeats the new friction with the earlier layers locked. The player uses the last sampled frame for this control, before any global strain correction.
-* The GHOST_LAST build removes contact between the last strip and its five predecessors. The two piles are identical until drop six. The viewer hides the test strip in both panes and compares the last sampled frames before correction. Its invisible path is excluded from collision reporting.
-* motion.cjs compares the grip samples, immobility of the controls, and net change from the beginning of each drop. verify.cpp checks sampled frames for edge crossings through nonadjacent triangles. This test does not certify continuous collision detection or coplanar contacts.
+The game uses a static WebP. For a new pose run the unlit render first with UNLIT=1. Realign surface.png and the registered detail crop folds.png before rendering normally. The renderer translates the pile 78 board units left to sit near the mandoline. The contact finish is local to strips 8 and 9 and strips 11 and 12, with numbers starting at 1. finish.cjs blends detail over the visible folds. It changes the apparent gap and cut thickness in the illustration without moving the simulated vertices. Protect the approved masters before rerendering.
 
-Changing a mesh also requires registering surface.png again. Set UNLIT=1 to prepare a guide render. Keep a backup of the approved master first. The previous Ribbon-study and Serving-comparison sheets in qa belong to 1.4.5.
+verify.cpp checks sampled poses for nonadjacent triangle crossings. check.cjs tests final geometry and support. No claim of continuous collision detection or physical calibration. The six-slice study and comparison in qa remain as historical references. See Ribbon-groups.jpg and Fold-details.jpg for the current comparisons.

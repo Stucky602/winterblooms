@@ -12,8 +12,8 @@ bool hit(V a,V b,T y){
 }
 int main(int argc,char**argv){
  if(argc!=2)return 2; FILE *fin=fopen(argv[1],"rb");if(!fin)return 2;int errors=0,total=0,inter=0;
- for(int k=0;k<6;k++)for(int frame=0;frame<90;frame++){
- int count=(k+1)*n;
+ for(int k=0;k<batches;k++)for(int frame=0;frame<90;frame++){
+ int count=ends[k]*n;
  if(fread(p,sizeof(V),count,fin)!=size_t(count))return 1;
  vector<T> m;
  for(int i=0;i<count;i++)if(i%n<528&&i%11<10)for(int v:{1,11}){
@@ -33,6 +33,6 @@ int main(int argc,char**argv){
  }
  if(fail)errors++;
  }
- printf("540 frames, %d frames with any crossings, %d triangle pairs, %d between different strips\n",errors,total,inter);
+ printf("%d frames, %d frames with any crossings, %d triangle pairs, %d between different strips\n",batches*90,errors,total,inter);
  return errors>0;
 }

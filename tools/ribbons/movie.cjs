@@ -1,5 +1,5 @@
 const fs=require('fs'),{createCanvas,GlobalFonts,loadImage}=require('@napi-rs/canvas')
-const {snapshot,paint}=require('./replay.cjs')
+const {snapshot,paint}=require('../study146/replay.cjs')
 const dir=process.argv[2]
 const read=f=>fs.readFileSync(dir+'/'+f)
 const runs=['fixed','live'].map((name,i)=>{
@@ -11,7 +11,7 @@ GlobalFonts.registerFromPath('../../assets/Nunito_700Bold.ttf','Label')
 const out=createCanvas(1280,880),g=out.getContext('2d'),work=createCanvas(600,596)
 function label(t,x,y,font='bold 25px Label',color='#edf8ef'){g.fillStyle=color;g.font=font;g.fillText(t,x,y)}
 ;(async()=>{
- const wood=await loadImage('worktop.png'),arts=await Promise.all([loadImage(dir+'/before.webp'),loadImage('../../assets/slicer.webp')])
+ const wood=await loadImage('../ribbons/worktop.png'),arts=await Promise.all([loadImage(dir+'/before.webp'),loadImage('../ribbons/before.webp')])
  for(let frame=0;frame<780;frame++){
    // Regular speed through drop 5, then half speed through the last landing.
    const f=frame<450?frame:Math.min(540,450+Math.floor((frame-450)/2))

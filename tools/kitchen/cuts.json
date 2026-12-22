@@ -39,13 +39,16 @@
     "masters/plated.png": "6240cc308061d77d099e2179eb0d88c0613d167f1b8bfd3d370178894883836f",
     "assets/plated.webp": "16837413d3913390bd55da4bf02244191663fa89b764b7453894499f7ea96945",
     "assets/sides.webp": "8469180d663b0f650633964b737b640a4e89d5e1d1ffdf2d518f3996972fb542",
-    "assets/slicer.webp": "638cab233084f0be975199201c2cae94638e1d725e2ca33a67d98b7ae0a4c6a6",
-    "masters/slicer.png": "4cc92e7c42f11eac53ea32658dc6c396947c75caf13257730892ca788aa1fcaf",
+    "assets/slicer.webp": "dc98ba8b4bdf24dee90adc3d7f2d9c766b1cc5edf3f38fb9f750dff6cebc7d37",
+    "masters/slicer.png": "408ed3404aea2d6ca46e82679fe010cf8e74616cc7f567f523c14197bd9f9ea9",
     "tools/kitchen/section.png": "e79d758f821b587b2cca84ddea7b1e1f7c878dfbe60e2896fa7005e9ce44815e",
-    "tools/ribbons/surface.png": "231e145f5ce651e3b84fc9094458171c26c27b85eebbc6b7015e9c58fa84690e",
+    "tools/ribbons/surface.png": "54520827ace6800705dd0cd51a933a4c9e31a4dc4856ebd18350a9ebc13b9a40",
     "tools/kitchen/place.png": "1d22bf72faf53537d9776b542347f714ba86f62365f96854cae80eea337ea5d8",
     "tools/ribbons/worktop.png": "39444c4571b05ea0915722459ea6850defea31195c4f0948e62dcfc72710f6f1",
-    "tools/ribbons/settled.json": "f82975c7dfead9059e8e6327f1e69fe8af652dc6ae965f08265ff74aead88f16",
-    "tools/ribbons/drop.cpp": "1b4d58988e7b742193fbc1a11daa75e09195f6ad0d01c62b6f24491a64270736"
+    "tools/ribbons/settled.json": "15570befadea1614f98e01c6414c8649e90a1f81bae6099cf41d111a8cab1683",
+    "tools/ribbons/drop.cpp": "0169c1425f34a30bcdef17f702382e8af97e4188413285e64c6121d30993da18",
+    "tools/ribbons/folds.png": "d0b77155baaf38c2685ca1bd379ff110eaa7b1ba6848cdc5abad2e75d06b0969",
+    "tools/ribbons/finish.cjs": "1bf75999da939428ca0a8d0007a6d2d613a236d566dae59708afb91fafebb9b5",
+    "tools/ribbons/groups.json": "57c9b2176056c69feec6e8c49a2eeeba24941acd0b497a9a9dfa6b33db70bf4e"
   }
 }

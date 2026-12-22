@@ -2,7 +2,7 @@
 // A continuous skin follows both edges. The depth test resolves folds within a slice.
 const {createCanvas,loadImage}=require('@napi-rs/canvas'),fs=require('fs'),assert=require('node:assert/strict')
 const {cuts,settle,sources,N}=require('./pile.cjs')
-const W=1536,H=1024,S=2,W2=760*S,H2=650*S,X=518,Y=315
+const W=1536,H=1024,S=2,W2=760*S,H2=705*S,X=518,Y=315
 const {hypot,sin,cos,abs,max,min}=Math
 let texture,seed=55
 const rand=()=>((seed=seed*16807%2147483647)/2147483647-.5)
@@ -28,6 +28,7 @@ function render({pts,mesh,record,kind,id},ctx,owners){
  function vertex(i,t){
   const j=Math.round((t+1)*5),q=(k,l)=>mesh[max(0,min(k,N))*11+max(0,min(l,10))]
   let {x,y,z}=q(i,j)
+  x-=78 // Move the whole pile closer to the slicer on the unobstructed board.
   const A=q(i-1,j),B=q(i+1,j),C=q(i,j-1),D=q(i,j+1)
   const dx=B.x-A.x,dy=B.y-A.y,dz=B.z-A.z
   const nx=dy*(D.z-C.z)-dz*(D.y-C.y),ny=dz*(D.x-C.x)-dx*(D.z-C.z),nz=dx*(D.y-C.y)-dy*(D.x-C.x)
@@ -93,7 +94,8 @@ function render({pts,mesh,record,kind,id},ctx,owners){
    if(process.env.RIBBON_STEPS)fs.writeFileSync(process.env.RIBBON_STEPS+"/"+p.id+".png",table.toBuffer("image/png"))
  })
  if(!process.env.UNLIT)await require('./material.cjs')(ctx,owners,W2,H2,S,pile)
- const counts=new Int32Array(7)
+ if(!process.env.UNLIT)await require("./finish.cjs")(ctx,owners,W2,H2,S)
+ const counts=new Int32Array(pile.length+1)
  for(let v of owners)counts[v]++
  const records=pile.map(({record,id})=>({...record,visible:+(counts[id+1]/record.projected).toFixed(3)}))
  g.imageSmoothingQuality='high';g.drawImage(table,X,Y,W2/S,H2/S)

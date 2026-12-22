@@ -3,9 +3,9 @@ const sources=[
  [625,287,1008,123,102,[43,69,8]],
  [815,353,1201,200,105,[244,176,7]],
  [1092,389,1447,277,74,[221,94,12]]]
-// The C++ solver writes 49 rows of 11 vertices for each of six shavings.
+// The C++ solver writes 49 rows of 11 vertices for each of fifteen shavings.
 // Indexed in material space, with row 0 the gripped end.
-const cuts=[[0,387,92],[1,402,99],[2,362,69],[0,394,96],[1,387,91],[2,360,61]]
+const cuts=[[0,387,92],[1,402,99],[2,362,69],[0,394,96],[1,387,91],[2,360,61],[0,399,99],[1,409,102],[2,356,71],[0,405,101],[1,413,104],[2,365,72],[0,401,100],[1,409,103],[2,367,70]]
 const stock=require('./settled.json')
 const N=48
 const dist=(p,q)=>hypot(p.x-q.x,p.y-q.y,p.z-q.z)

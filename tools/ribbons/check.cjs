@@ -41,4 +41,4 @@ for(let i=0;i<tris.length;i++){
  }
 }
 assert.equal(num,0)
-console.log(tris.length+' triangles, no detected crossings in the settled pile. All six meshes touch a support.')
+console.log(tris.length+' triangles, no detected crossings in the settled pile. All 15 meshes touch a support.')
