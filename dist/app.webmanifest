@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Steve & Shari’s Winter of Blooms",
+  "short_name": "Winter Blooms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#07142b",
+  "background_color": "#07142b",
+  "icons": [
+    {"src":"v1.1.0/assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"v1.1.0/assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
