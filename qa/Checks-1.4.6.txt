@@ -1,0 +1,201 @@
+
+--- repro146.log ---
+final z correction -0.059  0 length 390.440 / 387 height 38.54
+final z correction 0.116  1 length 405.579 / 402 height 39.58
+final z correction 0.676  2 length 368.107 / 362 height 46.15
+final z correction -0.351  3 length 399.200 / 394 height 63.50
+final z correction 0.137  4 length 390.899 / 387 height 71.63
+final z correction 0.217  5 length 367.295 / 360 height 80.93
+0 length 387.000 / 387 height 29.60
+1 length 402.000 / 402 height 43.88
+2 length 362.000 / 362 height 34.97
+3 length 394.000 / 394 height 50.71
+4 length 387.000 / 387 height 79.84
+5 length 360.000 / 360 height 57.05
+0 length 387.000 / 387 height 36.59
+1 length 402.000 / 402 height 60.76
+2 length 362.000 / 362 height 51.84
+3 length 394.000 / 394 height 69.89
+4 length 387.000 / 387 height 78.79
+5 length 360.000 / 360 height 100.32
+0 length 387.000 / 387 height 30.56
+1 length 402.000 / 402 height 41.91
+2 length 362.000 / 362 height 36.18
+3 length 394.000 / 394 height 49.04
+4 length 387.000 / 387 height 77.99
+5 length 360.000 / 360 height 38.20
+540 frames, 0 frames with any crossings, 0 triangle pairs, 0 between different strips
+540 frames, 0 frames with any crossings, 0 triangle pairs, 0 between different strips
+Drop 1 matched grips. Mean displacement per earlier layer in board units 
+Drop 2 matched grips. Mean displacement per earlier layer in board units 9.42
+Drop 3 matched grips. Mean displacement per earlier layer in board units 4.26 18.93
+Drop 4 matched grips. Mean displacement per earlier layer in board units 6.60 15.89 3.25
+Drop 5 matched grips. Mean displacement per earlier layer in board units 6.57 8.98 2.27 9.60
+Layer 1 with vs without contact from last carrot, mean 4.934 max 21.059
+Layer 2 with vs without contact from last carrot, mean 1.190 max 4.398
+Layer 3 with vs without contact from last carrot, mean 0.822 max 3.576
+Layer 4 with vs without contact from last carrot, mean 3.269 max 10.485
+Layer 5 with vs without contact from last carrot, mean 10.035 max 20.905
+Drop 6 matched grips. Mean displacement per earlier layer in board units 8.73 8.21 1.83 7.95 26.89
+All earlier layers remained fixed throughout the friction control. First drop identical between control and live.
+5760 triangles, no detected crossings in the settled pile. All six meshes touch a support.
+
+--- replay146.log ---
+390 [ 390, 831, '6 · Carrot · Lowering' ]
+PASS replay with last contact test 390
+1320 [ 1320, 949, '6 · Carrot · Lowering' ]
+PASS replay with last contact test 1320
+
+--- all146.log ---
+
+> winter-of-blooms@1.4.6 review
+> node tools/browser.js && node tools/proofs.js && node tools/layout.js && node tools/atlas.js && node tools/compare.js && node tools/screens.js
+
+
+> winter-of-blooms@1.4.6 test
+> node tools/site-plan.js && node tools/cut-check.js && node tools/test.js && node tools/release.js && node tools/check-site.js && node tools/offline-test.js
+
+Sightlines passed. Both doors and steps connected. House left, greenhouse right at breakfast.
+36,000/36,000 tart angles accounted for once. 270° on the board and 45° per plate. Six ribbons within the source and blade limits.
+5760 triangles, no detected crossings in the settled pile. All six meshes touch a support.
+8,192 radial checks. Both shared edges match the board and portions remain 75%, 12.5%, 12.5%. All six strips retain their lengths and contact their support.
+Three knife strokes transferred pressure from vegetable to cheese to tomato, with ordered layers and a fixed pastry base.
+275/275 levels solved uniquely, no guesses in the shape solver, no rotated or reflected repeats.
+300/300 individual rule removals gave multiple answers. 3731 growth moves added and removed.
+250 main and 25 bonus trays accessible in order. Rejected 8/8 malformed backups.
+250/250 main trays replayed through the controller with undo, redo and restart. Passed reload, intro, dinner and letter.
+64/64 planting combinations matched in both title windows and the greenhouse. Bonus trays leave the main count intact.
+8/8 guided demos solved independently. Draft unchanged. All 54,432 room growth combinations produced five markers.
+275/275 pass-and-play copies left the original unchanged. 550 journal positions rendered without a save change.
+Favorite saved, restored and played without changing progress. 35 harvests referenced in dinner.
+35 different harvest notes, clock at 3:30, pump priming and empty shelf passed.
+275 album comparisons, 37 ingredient links for 35 harvests and 9 dinner resumes passed.
+250/250 progress checkpoints offered a playable next tray. Final tray appeared only after 249.
+Shuffled all 275 trays, verified restart, undo and redo on 3731 growth steps and imported the complete save.
+5/5 starting paths passed choice, first win and resume. Two scores, four audio parts and both musical milestones verified.
+297/297 Bloom boards solved uniquely. 40 extra rule removals all created other solutions.
+8/8 ordering puzzles have one solution. All 28 clues necessary. 305/305 puzzles passed.
+Building continuity passed. 12 panes, 7 reversed ornaments, two kitchen views, guide and both garden discoveries.
+game · 1.4.6 · 88 verified offline files · 7151198042dee75a
+dist · 1.4.6 · 88 verified offline files · 93ee14154d89507e
+Source 1.4.6 · 88/88 offline files, launch scope, hashes and 4 icons passed.
+Web 1.4.6 · 88/88 offline files, launch scope, hashes and 4 icons passed.
+88/88 offline dependencies match. Missing file recovery, interrupted install, scope and launch paths passed.
+
+> winter-of-blooms@1.4.6 build
+> node tools/build.js
+
+Built Steve-and-Sharis-Winter-of-Blooms-v1.4.6.html · 45801449 bytes
+slate · sampled text area, estimated minimum 9.14, 1st percentile 11.89, median 13.25 · 100.00% at 4.5 or better
+pine · sampled text area, estimated minimum 6.84, 1st percentile 8.22, median 10.35 · 100.00% at 4.5 or better
+jam · sampled text area, estimated minimum 4.70, 1st percentile 13.62, median 17.30 · 100.00% at 4.5 or better
+stake · sampled text area, estimated minimum 4.76, 1st percentile 8.71, median 11.12 · 100.00% at 4.5 or better
+biscuit · sampled text area, estimated minimum 5.23, 1st percentile 7.38, median 8.99 · 100.00% at 4.5 or better
+envelope · sampled text area, estimated minimum 4.69, 1st percentile 9.96, median 12.57 · 100.00% at 4.5 or better
+cocoa · sampled text area, estimated minimum 7.20, 1st percentile 10.80, median 14.24 · 100.00% at 4.5 or better
+fff8e9 07142b 17.36
+bfd1df 07142b 11.71
+ffcf77 07142b 12.63
+fff8e9 122b44 13.65
+bfd1df 122b44 9.21
+ffcf77 122b44 9.93
+372009 ffc45d 9.69
+ffffff 842419 9.34
+ffffff 90371d 7.64
+ddffdb 144a3e 9.33
+ffffff 0e4852 10.16
+fff4a0 6e3209 8.81
+eeffbe 14502c 8.89
+ffffff 124126 11.60
+201500 ffcd65 12.13
+ffffff 132d43 14.15
+ffffff 963528 7.40
+
+--- layout146.log ---
+LAYOUT 390 {"pages":1112,"targets":24463,"min":44} problems 0 []
+PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+PASS seven dinner scenes and two optional prep views, back and forward, six menu pages, 37 links to 35 harvests
+PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 390
+PASS browser · complete route, target 51.0625 · width 390
+LAYOUT 1440 {"pages":1112,"targets":24467,"min":44} problems 0 []
+PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+PASS seven dinner scenes and two optional prep views, back and forward, six menu pages, 37 links to 35 harvests
+PASS · 175 levels, 35 beds, smallest 46px, 25 secret wins, epilogue at width 1440
+PASS browser · complete route, target 84.5 · width 1440
+LAYOUT 844 {"pages":1112,"targets":24467,"min":44} problems 0 []
+PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+PASS seven dinner scenes and two optional prep views, back and forward, six menu pages, 37 links to 35 harvests
+PASS · 175 levels, 35 beds, smallest 46px, 25 secret wins, epilogue at width 844
+PASS browser · complete route, target 44.765625 · width 844
+LAYOUT 320 {"pages":1112,"targets":24463,"min":44} problems 0 []
+PASS iPhone and iPad guide, Back, Next, Done, hidden after install
+PASS seven dinner scenes and two optional prep views, back and forward, six menu pages, 37 links to 35 harvests
+PASS · 175 levels, 35 beds, smallest 44px, 25 secret wins, epilogue at width 320
+PASS browser · complete route, target 44.03125 · width 320
+
+--- switch146.log ---
+before
+Step inside
+Plant the first seeds of winter
+Saving for offline play · 50%
+Ready on 1.4 1.4.0
+An update is ready
+Version 1.4.0 → 1.4.6
+Version 1.4.6
+Open the spiral tart recipe to see the new pile of freshly shaved vegetables.
+Version 1.4.5
+Take another look at the folded ribbons, the cut tart and Steve and Shari’s plates at dinner.
+Version 1.4.4
+Follow the vegetable ribbons from the mandoline to the spiral inside each slice of tart.
+Version 1.4.3
+See the same greenhouse, garden paths and kitchen door from the title, dinner table and gazebo.
+Look for the trellis, strawberry basket and a familiar roof in the moon garden.
+Bring in fresh carrots and roast them with parsnips and potatoes.
+Share the wok-seared beans and peas, then find the pickles and relish on the menu.
+The spiral tart gets one scene at dinner. Open its menu page to see how we made it.
+
+Your garden is saved. Restart to keep playing.
+
+Restart
+Offline new artwork [
+  1536, 1536, 1536, 1536,
+  1254, 1254, 1536, 1536,
+  1536, 1536, 1024, 1536,
+  1671, 1672, 1536, 1536,
+  1536, 1536, 1536, 1536,
+  1536, 1536
+]
+PASS forced local v1.4.0 upgrade to v1.4.6, preserved progress and displayed dinner offline.
+
+--- verify146.log ---
+Steve & Shari’s Winter of Blooms   /   1.4.6
+The garden in detail
+Open the drawing plan
+52 new or changed
+All 106 views
+54 unchanged views
+K
+PASS review controls 390
+Steve & Shari’s Winter of Blooms   /   1.4.6
+The garden in detail
+Open the drawing plan
+52 new or changed
+All 106 views
+54 unchanged views
+K
+PASS review controls 1440
+
+--- input146.log ---
+The puzzle file didn’t load. Reconnect and try again.
+Try again
+GRID 321.515625 214.96875 507.03125 510.96875
+INPUT true 3 -1 row 2, column 1. Seed 2, 1 left
+first 3
+TOUCH true
+INPUT true 3 3 row 3, column 1. Sprout of row 2, column 1
+touch 3
+KEY ArrowRight true
+KEY   true
+INPUT true 7 3 row 3, column 2. Seed 1, 0 left
+keyboard 7
+PASS missing file, mouse, touch and keyboard

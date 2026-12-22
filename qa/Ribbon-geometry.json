@@ -1,0 +1,83 @@
+{
+  "units": "board units, corrected for perspective",
+  "records": [
+    {
+      "crop": "zucchini",
+      "source": 434,
+      "arc": 387,
+      "target": 387,
+      "span": 130.06,
+      "width": 92,
+      "tip": 89.9,
+      "clearance": 0,
+      "peak": 30,
+      "projected": 67353,
+      "visible": 0.386
+    },
+    {
+      "crop": "yellow squash",
+      "source": 430,
+      "arc": 402,
+      "target": 402,
+      "span": 90.71,
+      "width": 99,
+      "tip": 92.3,
+      "clearance": 0.111,
+      "peak": 44,
+      "projected": 72117,
+      "visible": 0.433
+    },
+    {
+      "crop": "carrot",
+      "source": 381,
+      "arc": 362,
+      "target": 362,
+      "span": 98.67,
+      "width": 69,
+      "tip": 22.6,
+      "clearance": 0.12,
+      "peak": 35,
+      "projected": 46403,
+      "visible": 0.674
+    },
+    {
+      "crop": "zucchini",
+      "source": 434,
+      "arc": 394,
+      "target": 394,
+      "span": 140.4,
+      "width": 96,
+      "tip": 91.6,
+      "clearance": 0.595,
+      "peak": 51,
+      "projected": 86734,
+      "visible": 0.564
+    },
+    {
+      "crop": "yellow squash",
+      "source": 430,
+      "arc": 387,
+      "target": 387,
+      "span": 142.2,
+      "width": 91,
+      "tip": 87.6,
+      "clearance": 0.358,
+      "peak": 80,
+      "projected": 69305,
+      "visible": 0.758
+    },
+    {
+      "crop": "carrot",
+      "source": 381,
+      "arc": 360,
+      "target": 360,
+      "span": 104.18,
+      "width": 61,
+      "tip": 21.4,
+      "clearance": 11.822,
+      "peak": 57,
+      "projected": 26478,
+      "visible": 1
+    }
+  ]
+}
