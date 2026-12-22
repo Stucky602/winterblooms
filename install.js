@@ -1,0 +1,39 @@
+'use strict'
+// This guide is a demonstration. The system's Share sheet belongs to Safari.
+function showInstallLink(env=typeof navigator==='undefined'?null:navigator){
+ if(!env||env.standalone||window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)return false
+ return /iPhone|iPad|iPod/.test(env.userAgent)||(env.platform==='MacIntel'&&env.maxTouchPoints>1)
+}
+function installButton(){return btn('<i class="miniIcon" aria-hidden="true"></i> Add to Home Screen','installGuide()','guideLink')}
+function installGuide(){
+ modal('Add to Home Screen','<div id="iosGuide"><div id="iosStep" aria-live="polite"></div><div class="actions"><button id="iosBack" onclick="guidePage(guideAt-1)">Back</button><button class="primary" id="iosNext" onclick="guidePage(guideAt+1)">Next</button></div></div>')
+ guidePage(0)
+}
+let guideAt=0
+function guidePage(i){
+ if(i===4)return hide()
+ if(i<0||i>3)return
+ const next=$('iosNext'),prev=$('iosBack'),fromBack=document.activeElement===prev
+ guideAt=i
+ $('iosStep').innerHTML=guideFrame(i)
+ prev.disabled=i===0
+ next.textContent=i===3?'Done':'Next'
+ if(fromBack&&i===0)next.focus()
+}
+function guideFrame(i){
+ const share='<svg width="26" height="29" viewBox="0 0 26 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11H4Q2 11 2 14V24Q2 27 5 27H21Q24 27 24 24V14Q24 11 22 11H18M13 18V2M7 8L13 2L19 8"/></svg>'
+ const icon='<i class="miniIcon"></i>',tap='<i class="tapRing"></i>'
+ const labels=[
+ ['Open the game in Safari','Tap Share, the square with the up arrow. On iPhone, it may be under the page menu or the three dots.','Use the website link. A downloaded file won’t install.'],
+ ['Choose Add to Home Screen','Scroll through the Share menu. On iPad, open More or View More if needed.','Missing on iPhone? Use Edit Actions at the bottom of the list.'],
+ ['Save your greenhouse','Turn on Open as Web App if you see it. Then tap Add.','You can leave the name as Winter Blooms.'],
+ ['Tap the greenhouse','Open Winter Blooms from your Home Screen. Start here each time you play.','Already playing in Safari? Use Settings → Save a copy there, then Load a copy in the app.']
+ ][i]
+ const views=[
+ '<div class="safariView"><div class="miniHouse"></div><div class="bar"><span>‹</span><b>Winter Blooms</b><strong>'+share+tap+'</strong></div></div>',
+ '<div class="shareView"><div>'+icon+'Winter Blooms</div><div>Copy Link</div><div class="highlight">Add to Home Screen <b>⊞</b>'+tap+'</div></div>',
+ '<div class="saveView"><div><b>Home Screen</b><strong>Add'+tap+'</strong></div><div>'+icon+'Winter Blooms</div><div>Open as Web App<i class="switch"></i></div></div>',
+ '<div class="launchView"><div>'+icon+tap+'Winter Blooms</div></div>'
+ ]
+ return '<div class="guideCount">Safari · iPhone &amp; iPad · '+(i+1)+' of 4</div><div class="glass" aria-hidden="true">'+views[i]+'</div><h3>'+labels[0]+'</h3><p>'+labels[1]+'</p><p class="guideAside">'+labels[2]+'</p>'
+}

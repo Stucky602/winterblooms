@@ -1,0 +1,67 @@
+# Steve & Shari’s Winter of Blooms
+
+## 0. Coverage before implementation
+
+The previous test tray said “Each number counts the seed itself.” Keep this explicit in the live lesson. The original reward prompt pointed to a picture already complete. Now each win must change an owned piece.
+
+| Request | Failure to look for | Review and proof |
+|---|---|---|
+| Return to a growing intro on each load | Skip straight to an unfinished board or reveal dinner early | A, E, G. Cold launch, partial reload, finished reload |
+| 250 ordinary puzzles | Duplicate boards, cosmetic rules, invalid answers | B, F. Exhaustive solver, symmetry check, remove each rule |
+| Grow, undo and return | A local dead end poisons the draft, or a replay earns twice | B, E. Replay every solution through the move validator and check history |
+| Restore 12 objects | All projects act like blank meters | D, G. Inspect project sheet, milestones and each reward |
+| Food collage with a complete window | A rail ends in air or cuts jump between scenes | D. Inspect the generated picture at native size and check each crossing |
+| Play on a small phone | Tiny grid, hidden clues, misleading advice | C, D, E, F. Plain language and target size tests, layout review |
+| A surprise for two | Secret wins required or meal appears too early | A, G. Exercise main and bonus milestones separately |
+
+## Structure
+
+The game runs from static files without a server or package dependencies. The HTML shell loads artwork locally. A build step can inline the entire game for gifting. Board IDs belong to a frozen edition. Generation is an offline authoring operation. Keep old editions if a pack changes. The shared engine uses zero-based seed locations as owners and -1 for empty cells. Selection, drafts and permanent first wins are separate. All views derive their progress from first wins. The introduction is the entry point on every load. A saved draft can resume after one press.
+
+A search enumerates all connected full-size candidate shapes per seed. Constraints filter shapes before exact cover. Each plantable square must occur exactly once. Count up to two results. A branch or enumeration cutoff never proves uniqueness. Every combined board must lose uniqueness when any one rule is taken away. Reflect and rotate the clue geometry before comparing boards. Rank by empty squares and dependency depth, then flag changes for manual play.
+
+## Revised coverage after the planting feedback
+
+A count of solved trays cannot determine which plants are visible. Two people can finish exactly five growing trays and have entirely different beds. A and D compare the same save from both sides of the door. B and G check every subset of the six display groups, then reverse the order of the wins. The previous approach cropped the interior into a diagonal exterior. Even with matching plant identities, the aisle met the glass at the wrong angle. The current test checks the identity of the plants and the visual review checks perspective separately.
+
+The front view now has its own straight-on artwork. Greenhouse.map in scene.js identifies peas, tomatoes, greens, berries, carrots and chard from actual first wins. Greenhouse.render and facade consume that one record. The outside uses panels that meet at the frame of the glazing. Each room in maps.js has five independent positions. Bed counts select bare soil, first shoots, young, filling out and mature plants. A fifth win keeps the plant in place and adds a basket below. The map marker tracks every tray. Most rooms have a common boundary grid. The kitchen and conservatory have special contours to accommodate overhanging branches.
+
+## Save and distribution
+
+The storage key is steve-shari-winter-1. Edition 1 holds chronological first wins, selection, per-board history, optional finds, sound choices and the pending visit. Check the whole copy before replacing a save. Reject malformed positions, impossible unlocks and unknown IDs. New artwork and text leave existing board IDs intact. Preserve this pack for future migrations. The offline release has no tracking, external calls, build-time packages or account. The single file embeds the image bytes and makes temporary browser URLs for display. Use a stable origin if hosting privately.
+
+## v0.2 coverage before implementation
+
+The title says “The climbing wall”. A single crop thumbnail and numbered rows do not give a player a map. Each of seven rooms needs a distinct scene with five reachable crop locations. A and D compare 0, 12 and 25 wins in the same room. B verifies a nonsequential harvest changes the correct bed. F checks every link against the existing puzzle bank and the final gate. C reviews crop and location labels on narrow screens. E checks the route from a bed to the tray and back. G follows each of the existing five hidden sets and checks their optional status after a save is moved forward. The evidence must come from the running game. A gallery of illustrations disconnected from the player's progress would fail.
+
+## Runtime in v1.1.0
+
+- boards.js holds edition 1. logic.js implements growth and exact cover. data.js determines access, counts, crop names, menu, projects and validated import. game.js owns screen changes, normal drafts, input, audio and persistence.
+- lessons.js provides eight small trays. Demos and passed copies take the practice branch of the controller with a return address. Winning one cannot issue a campaign reward. A trained family, disabled automatic demos and garden sounds are optional save fields. Existing saves keep edition 1.
+- celebrate.js takes the ordered list of earned IDs and reconstructs the state on either side of the winning move. The controller records the win first. The timer only controls the presentation. It can be cancelled. Motion preferences skip the animation.
+- journal.js renders a prefix of earned IDs without changing the active save. A packet code indexes a known edition 1 ID. No solution, save or player data travels. Settings keeps a recovery copy when replacing a garden and checks for a conflicting local write.
+- style.css places the image sheets. tools/build.js embeds all 40 WebP images and three fonts into the HTML. tools/atlas.js and tools/compare.js use the live renderers for review. Generated test pages are local scratch files.
+
+## From a win to its picture
+
+- For room rewards, count wins in the corresponding set of five, in any order. The first shoots use separate seedling sprites. Subsequent stages use 105 SVG contours in outlines.js at the source aspect ratio. The fifth win draws the harvest below the greenhouse, leaving the soil and foliage intact. The collection shelf is a UI element.
+- For projects and hidden sets, craft.js draws a succession of parts from local sheets in 362-unit coordinates. The bench uses the same hand tool dimensions for its preview and finished state. The nesting shelf and robin have separate layers. When motion is disabled, the bird remains on its perch.
+- In the main house scene.js places the strawberry basket and cords separately on the existing glass. A dry gap between ropes stays clear. Front and interior maps share crop flags. A single win need not alter the title. The detailed rewards live in the corresponding rooms, projects and finds.
+- journal.js stores two optional local favorite IDs. Imports keep only recognized, already earned trays. Opening a gift uses guest play. Existing saves lacking gifts receive two empty slots.
+- supper.js contains the eight kitchen scenes and their crop indices. The table clears pending. The controls can cancel the timer. Changing tabs pauses the sequence and an interrupted first visit resumes on its saved course. The packed HTML includes full-resolution WebP sheets. Unused regions in the sheets are not game frames.
+
+workshop.js draws the open shelf, pump linkage and clock. harvest.js supplies 35 crop notes. Each crops up in the fifth win and on the completed bed.
+
+## Version 1.0
+
+Our winter uses chronological first wins. Its Previous, Next and Before controls reconstruct the state of the relevant room, discovery or project. Still to grow checks each main set for its first eligible unfinished tray, including the lock on w6-25. Neither view mutates the garden.
+
+Menu pages point into the ordered crop list using five beds per room. sourceBed uses the saved counts for that room and the same harvest note as the original reward. During the first visit, course and dinnerPaused survive reload. The table clears pending. A later replay is optional.
+
+The portable build encodes the 40 WebP files directly. A static build keeps the entry URL stable and uses a versioned base URL for scripts, styles and inline references to image variables. This last case matters for the kitchen and journal. Bump the version in package.json, index.html and the in-game version text together before publishing changed assets. Each numbered folder is immutable. Root and index.html must revalidate.
+
+## Interface and launch in 1.1
+
+The visual language lives in style.css. Navigation labels use sliced endcaps, a greenhouse destination has 25 leaf positions and a project has one position per tray. The selected marker and numbered biscuits have distinct outlines. The frame is a tiled border so long panels can scroll without moving a decoration over the writing. Text, native buttons and keyboard focus remain in the document.
+
+install.js renders four user-paced illustrations. The device check controls only the title shortcut. The guide always remains available from Settings. It reads no garden data and calls no installation API. Motion preferences turn off its CSS animations. The app manifest uses a relative start path and scope, independent of the numbered asset directory. The Apple touch PNG is 180 pixels square. The other sizes are 32, 192 and 512. The portable file embeds its icon and drops the website manifest. There is no service worker or remote save. Keep the site at the same origin and use manual backups between storage contexts.

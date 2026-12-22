@@ -1,0 +1,12 @@
+{
+  "name": "winter-of-blooms",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test.js",
+    "generate": "node tools/generate.js",
+    "build": "node tools/build.js",
+    "site": "node tools/release.js",
+    "review": "node tools/browser.js && node tools/proofs.js && node tools/layout.js && node tools/atlas.js && node tools/compare.js"
+  }
+}
