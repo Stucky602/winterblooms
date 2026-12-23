@@ -1121,7 +1121,7 @@ button.folioLine{background:var(--slate) center/720px}
 .mFace,.ringSeal{position:relative;display:inline-block;width:60px;flex:none;vertical-align:middle;border-radius:50%;background:var(--orchard) 3% 55%/540% auto no-repeat;box-shadow:0 0 0 1px #4c260e,0 0 0 3px #d5a04e,0 0 0 4px #39150c,0 3px 6px 3px #100b088f}
 .mFace:before,.ringSeal:before{display:block;content:"";padding-top:100%}
 .mFace1{background-position:25% 29%}.mFace2{background-position:50% 33%}.mFace3{background-position:75% 29%}.mFace4{background-position:100% 49%}
-.ringSeal{background:var(--trapdoor) 52.6% 54%/390% auto}
+.ringSeal{background:url(assets/inlay.webp) center/100% 100%}
 .lilTalk,.stationVoice>p,.parcelGift,.sendline,.hall>p{font-size:17px;line-height:1.4;margin:16px 0;text-align:center}
 .lilTalk{display:flex;text-align:left;align-items:center;padding:4px 8px;gap:17px}
 .lilFoot,.signet,.stationCard small,.cellarLink small,.buildRow small{color:#ffe5ad;font-size:14px;line-height:1.23}
@@ -1229,40 +1229,57 @@ button.stationCard .mFace,button.cellarLink .mFace,.cellarLink .ringSeal{width:4
 .thresholdArt{position:absolute;z-index:2;left:0;bottom:0;width:37.5%;height:21.875%;background:url(assets/vestibule.webp) center bottom/100% 100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,black 24%);mask-image:linear-gradient(to bottom,transparent,black 24%)}
 .thresholdArt.clearFloor{display:none}.greenhouse .hero{background:var(--cold) center/100% 100%}.greenhouse .hero .inside{background:none}.inside::after{background-size:100% 118.51852%;background-position:center top}
 button.floorLink,button.liftItem,button.looseBrick,button.dial{position:absolute;background:transparent;border:0;box-shadow:none;padding:0;clip-path:none}
-button.floorLink{left:13%;bottom:0;width:19%;height:14%;min-height:44px;z-index:4}
+button.floorLink{left:3.5%;bottom:0;width:26%;height:14%;min-height:44px;z-index:4}
 .hatchScene{position:relative;background:var(--trapdoor) center/100% 100%;border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px #b37b36}
 .hatchScene:before{content:"";display:block;padding-top:56.28205%}
-.grimy:after,.covered:after,.swept,.insetTree,.dial i,.passage,.brickPanel,.farWall,.keepsake{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
-.grimy:after,.covered:after,.swept{background:center/100% 100%;-webkit-mask-image:var(--edgefade);mask-image:var(--edgefade)}
-.grimy:after{background-image:url(assets/clutter.webp);--edgefade:radial-gradient(ellipse 49% 49% at 51% 59%,black 72%,transparent 99%);clip-path:polygon(21% 27%,79% 27%,90% 98%,11% 98%)}
-.covered:after{background-image:url(assets/sacking.webp);clip-path:polygon(22% 24%,35% 20.5%,50% 20%,85% 21%,94% 50%,100% 56%,100% 100%,0 100%,0 72%,19.5% 43%);--edgefade:radial-gradient(ellipse 60% 53% at 53% 68%,black 76%,transparent 100%)}
-.swept{opacity:0;z-index:1;background-image:var(--trapdoor)}
-.swept.moved{opacity:1}
-.sweep0{--edgefade:radial-gradient(ellipse 15% 21% at 36% 40%,black 54%,transparent)}
-.sweep1{--edgefade:radial-gradient(ellipse 16% 23% at 49% 70%,black 56%,transparent)}
-.sweep2{--edgefade:radial-gradient(ellipse 18% 22% at 71% 76%,black 61%,transparent)}
+.onSack,.grimy:after,.dial i,.treeLight,.passage,.brickPanel,.farWall,.keepsake{content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+.covered{background-image:url(assets/barecloth.webp)}
+.onSack{background:url(assets/sacking.webp) center/100% 100%;-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+.obj0{--fade:radial-gradient(ellipse 10% 14% at 35% 40%,black 68%,transparent)}
+.obj1{--fade:radial-gradient(ellipse 12% 17% at 49% 66%,black 65%,transparent),radial-gradient(ellipse 8% 9% at 54% 81%,black 64%,transparent)}
+.obj2{--fade:radial-gradient(ellipse 17% 13% at 71% 76%,black 71%,transparent)}
+.grimy{background-image:url(assets/clutter.webp)}
+.grimy.unroll:after{background:url(assets/barecloth.webp) center/100% 100%;animation:pullCloth .92s ease-in-out both}
+@keyframes pullCloth{0%{clip-path:inset(0)}18%{clip-path:inset(19% 0 0)}100%{clip-path:inset(100% 0 0)}}
+.rolledEdge{position:absolute;z-index:1;left:9%;width:82%;height:9%;border-radius:4%/50%;background:linear-gradient(#270e00c9,#ffd89e42 27%,transparent 42%,#270b00a6 85%,#321306),url(assets/barecloth.webp) 53% 65%/144% 1050%;box-shadow:0 6px 8px #260b00b0;animation:rollEdge .92s ease-in-out both;pointer-events:none}
+@keyframes rollEdge{0%{top:13%;opacity:0;transform:scale(.74,.3)}18%{top:15%;opacity:1;transform:scale(.84,.72)}85%{opacity:1}100%{top:99%;opacity:0;transform:scale(1.14,1.25)}}
+.stowed{position:absolute;top:0;left:0;width:100%;height:100%;background:url(assets/barecloth.webp) 50% 64%/115% 120%;-webkit-mask-image:var(--patch);mask-image:var(--patch)}
+.stow0{--patch:radial-gradient(ellipse 10% 21% at 41% 49%,black 70%,transparent)}
+.stow1{--patch:radial-gradient(ellipse 10% 21% at 52% 71%,black 68%,transparent),radial-gradient(ellipse 8% 10% at 55% 86%,black 60%,transparent)}
+.stow2{--patch:radial-gradient(ellipse 14% 19% at 70% 75%,black 72%,transparent)}
+.grimy.sweeping:after{background:var(--trapdoor) center/100% 100%;animation:wipeOak 1.08s ease-in-out both}
+@keyframes wipeOak{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
 button.liftItem{z-index:2;min-width:44px;min-height:44px}
-.liftSack{left:0;top:23%;width:100%;height:77%}
+.liftSack,.liftItem.brush{left:0;top:23%;width:100%;height:77%}
 .item0{left:26%;top:25%;width:19%;height:27%}.item1{left:39%;top:55%;width:19%;height:31%}.item2{left:59%;top:63%;width:25%;height:27%}
 .liftRing{left:66%;top:41%;width:18%;height:27%}
-.insetTree{background:radial-gradient(circle at 52.5% 50%,#260e0140,#160600bd)}
-.dialFace{position:absolute;width:48%;left:28.5%;top:7.25%;pointer-events:auto}
+.hatchScene.sorting{background:none;box-shadow:none;overflow:visible}
+.hatchScene.sorting:before{display:none}
+.insetTree{position:relative;background:radial-gradient(ellipse,#7c421638,#170900f2),var(--oak) center/cover;border:1px solid #b37b36;border-radius:9px;padding:6px;box-shadow:inset 0 0 12px #1a0901}
+.dialFace{position:relative;width:min(100%,max(238px,calc(90vh - 295px)),510px);margin:auto;pointer-events:auto;isolation:isolate}
 .dialFace:before{content:"";display:block;padding-top:100%}
-button.dial{border-radius:50%;overflow:hidden;min-width:0;min-height:0;box-shadow:0 0 0 1px #4b1b02,0 0 0 2px #ffd780,0 2px 7px 4px #1c0802}
+button.dial{border-radius:50%;overflow:hidden;min-width:0;min-height:0;box-shadow:0 0 0 1px #4b1b02,0 0 0 2px #ffd780,0 2px 7px 4px #1c0802;transition:box-shadow .7s}
 button.dial:focus-visible{outline-offset:-4px;z-index:auto}
-.dial i{background:var(--trapdoor) 53.73% 62.56%/319.67% 179.918%;transition:transform .28s ease}
-.dial.ring0{left:0;top:0;width:100%;height:100%}
-.dial.ring1{left:15%;top:15%;width:70%;height:70%}.dial.ring1 i{left:-21.42857%;top:-21.42857%;right:-21.42857%;bottom:-21.42857%}
-.dial.ring2{left:30%;top:30%;width:40%;height:40%}.dial.ring2 i{left:-75%;top:-75%;right:-75%;bottom:-75%}
-#panel .boxNote,#panel .boxHint{text-align:center;margin:14px auto 9px;max-width:560px}
-#panel .boxHint{color:var(--gold)}
-@media(max-width:500px){.hatchActions button.turnControl{min-width:28%;padding-left:12px;padding-right:12px}.greenhouse .hero>.resume{left:55%;max-width:40%}}
+.dial i,.treeLight{background:url(assets/inlay.webp) center/100% 100%;transition:transform .32s ease}
+.treeLight{opacity:0;border-radius:50%}
+.gearRow{display:flex;justify-content:center;gap:clamp(4px,1.6vw,14px);margin-top:12px}
+button.turnControl{min-width:44px;min-height:44px;border-radius:50%;background:radial-gradient(circle at 40% 25%,#86491f,#471408);border:3px double #ecbd66;padding:0;color:#ffedbd;font-weight:bold;font-size:19px;box-shadow:0 2px 4px #020916,inset 0 0 4px #290d01}
+button.turnControl.lit{background:radial-gradient(circle at 40% 25%,#398047,#104124);box-shadow:0 0 9px #ffd270;border-color:#fff4a4;color:white}
+#panel .boxNote{text-align:center;margin:10px auto;max-width:570px}
+.whole button:disabled{opacity:1;filter:none}
+.whole .dial{box-shadow:0 0 0 1px #472405,0 0 0 2px #ffc86f}
+.whole .treeLight{mix-blend-mode:soft-light;animation:sap 3.1s .32s ease-in-out both}
+@keyframes sap{0%{opacity:0;clip-path:inset(100% 0 0);filter:brightness(1.8)}45%{clip-path:inset(0);opacity:1;filter:brightness(1.55) saturate(1.28);box-shadow:0 0 26px #fb4}100%{clip-path:inset(0);opacity:1;filter:brightness(1.05);box-shadow:0 0 12px #fb4}}
+.gemGlow,.ringLight{position:absolute;width:12%;padding-top:12%;border-radius:50%;background:radial-gradient(#fffed7,#ffb93466 32%,transparent 68%);pointer-events:none;animation:glint 1.65s ease both}
+@keyframes glint{0%{opacity:0;transform:translate(-50%,-50%) scale(.12)}30%{opacity:1;transform:translate(-50%,-50%) scale(2.6)}100%{opacity:0;transform:translate(-50%,-50%) scale(.8)}}
+.ringLight{left:76%;top:54%;transform:translate(-50%,-50%);opacity:0}
+body:not(.quiet) .ringLight{animation:glint 1.7s ease 2}
+.quiet .ringLight{animation:none}
+@media(max-width:500px){.greenhouse .hero>.resume{left:55%;max-width:40%}}
 .stairView,.stairView>div{position:absolute;left:0;top:0;width:780px;height:439px;transform-origin:0 0;pointer-events:none}
 .stairView{background:#140a04;overflow:hidden}
 .floorMask{background:var(--trapdoor) 0 0/100% 100%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,25.43% 31.43%,18.72% 86.79%,84.74% 86.79%,75.8% 31.43%,25.43% 31.43%,0 0)}
 .lidPanel{background:var(--trapdoor) center/100% 100%;clip-path:polygon(25.43% 31.43%,18.72% 86.79%,84.74% 86.79%,75.8% 31.43%)}
-.lidPanel.underside{clip-path:none;background:var(--oak) center/cover}
-.lidEdge{background:linear-gradient(90deg,#421809,#925227 15%,#652f0d 95%,#331300)}
 .masonry,.backStone{background:linear-gradient(180deg,#26090022,#14070088 60%,#120500e8),var(--recess) 49% 48%/152% 386%;filter:brightness(1.44)}
 .backStone{background-size:100% 100%,145% 218%;filter:brightness(1.16)}
 .mount{background:linear-gradient(#96522b,#291103 53%,#c58247)}
@@ -1329,3 +1346,70 @@ button.looseBrick{top:52%;left:72%;width:16%;height:10%;min-width:44px;min-heigh
 .banister{-webkit-mask-image:linear-gradient(transparent,black 40%);mask-image:linear-gradient(transparent,black 40%)}
 .mount:nth-child(-n+24){filter:brightness(.75)}
 .tread{background-size:100% 100%,195% 975%}
+/* All Sunroom previews use the same clear winter glass behind the plants. */
+.field[data-room="1"]>.view:first-child{background-image:url(assets/sunroom.webp)!important;background-size:100% 100%}
+/* The south-door handle uses the same point as .brassGrip in the title.
+   Project it once per view, clearing the kitchen mullions and foreground snow. */
+.kitchenView::after,.moonHouse::after,.miniHouse::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 29%,#fff9c6 0%,#f8b632 32%,#9d5312 62%,#522009 83%);
+  box-shadow:.5px 1px 1.5px #2e0d00
+}
+.kitchenView::after{left:60.602%;top:28.4554%;width:1.0672%;height:.71147%}
+.moonHouse::after{left:81.595%;top:48.294%;width:.812%;height:.812%}
+.miniHouse{position:relative}
+.miniHouse::after{
+  left:calc(50% + max(3.35%,6.03px));top:39%;margin-top:max(6.42%,11.556px);
+  width:max(1.16%,2.088px);padding-top:max(1.16%,2.088px)
+}
+/* Soften the moon garden's snowy foreground and the skyline around the gable.
+   Retain the polygon fallback in browsers without masks. */
+@supports ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))){
+  .moonHouse {
+    clip-path:none;
+    -webkit-mask-image:var(--snow-edge);mask-image:var(--snow-edge);
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat
+  }
+}
+/* Retain the same three structural uprights when the gable is frosted. */
+.yardBase::before {
+  content:"";position:absolute;top:0;left:0;width:100%;height:100%;
+  background:var(--north) center/100% 100% no-repeat;
+  clip-path:polygon(43.5547% 32.1289%,43.5547% 20.1172%,44.3359% 19.2383%,44.3359% 32.1289%,49.6094% 28.8086%,49.6094% 11.8164%,50.0000% 11.3281%,50.4557% 11.8164%,50.4557% 28.8086%,49.6094% 28.8086%,44.3359% 32.1289%,55.6641% 32.1289%,55.6641% 19.2383%,56.4453% 20.1172%,56.4453% 32.1289%,55.6641% 32.1289%,44.3359% 32.1289%);
+  filter:saturate(.9) brightness(.91)
+}
+.stairView div[hidden]{display:none}
+.lining,.endGrain,.lidEdge,.ribSide,.ribCap{background:linear-gradient(#b87839aa,#250d00cc),var(--benchwood) 50% 40%/100% 800%;box-shadow:inset 3px 11px 10px #fcc57e,inset -12px -22px 16px #281000}
+.lining{filter:brightness(.72)}
+.sideLiner{filter:brightness(.57)}
+.lidEdge,.ribCap{background:linear-gradient(90deg,#fcab5570,#47100095),var(--oak) 41% 47%/310% 240%;box-shadow:inset 18px 0 10px #ffd597,inset -34px 0 30px #2e1003}
+.oakBack{background:linear-gradient(90deg,#170802a1,transparent 32%,#53230436),var(--oak) 50% 50%/100% 215%;box-shadow:inset 0 0 22px #110600}
+.ribFace{background:var(--oak) center 18.95%/100% 1560%;box-shadow:inset 0 16px 12px #ffd28a,inset 0 -22px 18px #190800}
+.ribSide{filter:brightness(.67)}
+/* The carving lies flat on the plank face. The lid itself supplies its
+   additional camera transform as it pivots. The hub uses its own floor plane. */
+.mounted{position:absolute;left:55.1%;top:54.4%;width:31.6%;height:0;padding-top:31.6%;transform:translate(-50%,-50%) matrix(1,0,.031,.479,0,0);border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px #492007,0 4px 0 1px #ffbf67,0 -4px 5px 1px #311704;background:#281300}
+.mounted .dial{overflow:hidden;border-radius:50%;position:absolute;box-shadow:0 0 0 1px #4b2109,0 0 0 2px #ffd381,0 2px 5px 2px #2a0d02}
+.mounted .dial i{display:block;position:absolute}
+.mounted .dial:first-child{box-shadow:inset 0 2px 4px #190900}
+.mounted.dustyLock{filter:saturate(.4) brightness(.74);opacity:.9}
+.sweeping .mounted{z-index:1;filter:none;opacity:1;transition:opacity .62s,filter .65s .25s}
+.grimy.unroll:after{z-index:1}
+.rolledEdge{z-index:2}
+.frontSill{background:var(--trapdoor) 0 0/100% 100%;clip-path:polygon(0 86.76%,100% 86.76%,100% 100%,0 100%)}
+.thresholdArt.clearFloor{display:block;background:none;-webkit-mask-image:none;mask-image:none}
+.clearFloor .mounted{left:50.65%;top:66.2%;width:30.7%;padding-top:30.7%;transform:translate(-50%,-50%) matrix(1,0,-.092,.31,0,0);box-shadow:0 0 0 1px #321404,0 2px 1px #ffca73}
+.clearFloor .mounted .dial{box-shadow:0 0 0 .6px #2b1300,0 0 0 1.25px #ffd884}
+.thresholdArt:not(.clearFloor){transform:translateX(-7%) scaleX(1.118);clip-path:polygon(17% 29%,38% 24%,67% 28%,79% 34%,84% 51%,88% 74%,88% 86%,81% 94%,55% 100%,17% 100%,13% 94%,10% 88%,10% 67%)}
+.liftRoom{background:url(assets/landing.webp) center/100% 100%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,29% 37%,29% 71%,68% 71%,68% 37%,29% 37%,0 0)}
+.floorMask,.frontSill{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 99%,transparent),linear-gradient(transparent,#000 3%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 99%,transparent),linear-gradient(transparent,#000 3%,#000 95%,transparent);mask-composite:intersect}
+@supports ((mask-image:linear-gradient(black,transparent)) or (-webkit-mask-image:linear-gradient(black,transparent))){
+ .thresholdArt:not(.clearFloor){clip-path:none;-webkit-mask-image:var(--rug-edge);mask-image:var(--rug-edge);-webkit-mask-size:100% 100%;mask-size:100% 100%}
+}
+/* Warm up the surround and the stair materials before the ring is lifted. */
+.cleanDoor:after{content:"";position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;background-image:url(assets/landing.webp),var(--oak),var(--benchwood),var(--recess)}
+/* One continuous bed from the close camera to the full landing.
+   The near view starts 364 px in from the left and 323 px down. */
+.bedFront{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;background:url(assets/landing.webp) 46.66667% 53.9232%/200% 236.4465%;clip-path:inset(0 0 76% 0);-webkit-mask-image:linear-gradient(#000 21%,transparent 24%);mask-image:linear-gradient(#000 21%,transparent 24%)}
+.liftRoom>.growth{right:auto;bottom:auto;left:23.5%;top:-60.3%;width:125%;height:115%;filter:brightness(.88)}
+.liftRoom>.lift-robin{left:29%;top:-53.2%;width:104%;height:94%}

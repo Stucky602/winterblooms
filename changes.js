@@ -1,5 +1,6 @@
 // Keep newest first. Existing entries stay available to players who miss a release.
 const winterChanges=[
+ {version:"1.6.5",announceOnly:true,items:["Refined the greenhouse artwork and animations."]},
  {version:"1.6.3",announceOnly:true,items:[
    "Music now plays through the built-in player on iPhone and iPad.",
    "If the music stops after a call, tap the music note to start it again.",

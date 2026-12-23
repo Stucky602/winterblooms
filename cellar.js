@@ -117,7 +117,7 @@ const Cellar=(()=>{
   modal('Cellar book',five.map(k=>{
    const tally=five.filter(i=>s().sent.includes(5*k+i)).length
    return '<div class="cLine"><b>'+(earned(k)?gifts[k][0]:'Row '+(k+1)+' · '+tally+'/5')+'</b><p>'+(earned(k)?gifts[k][1]:'Complete this row at all five stations.')+'</p>'+five.map(i=>s().sent.includes(5*k+i)?'<details><summary>'+machines[i]+' · '+OrchardLog[i][k].name+'</summary>'+OrchardLog[i][k].note+'</details>':'').join('')+'</div>'
-  }).join('')+actions(earned(4)?key('A toast','toast()','primary'):btn('Back','hide()')))
+  }).join('')+actions(btn('Replay the carving','Hatch.replay()','flat')+(earned(4)?key('A toast','toast()','primary'):btn('Back','hide()'))))
  }
  function playTray(id){
   if(!canPlay(id))return

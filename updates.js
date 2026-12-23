@@ -79,7 +79,9 @@ const WinterUpdates=(()=>{
    })
    shield.remove();document.body.classList.remove('waitingUpdate');locked=false
    if(old&&old.isConnected)old.focus()
-   check()
+   // The announcement blocked the launch probe. Verify the installed files
+   // even if a network check cannot reach the host after Continue.
+   check(true)
   }
   restart.focus()
  }
