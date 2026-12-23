@@ -36,13 +36,13 @@ function timeView(t,k){
   art='<div class="relic">'+construction(i,k)+'</div>'
   label=k?buildNames[i].split('|')[k-1]:'The plan'
  }
- return '<div class="rewindArt">'+art+'</div><p>'+label+'<small>'+k+' of '+ids.length+' earned so far</small></p>'
+ return '<div class="rewindArt">'+art+'</div><p>'+label+'<small>'+k+' of '+ids.length+' trays</small></p>'
 }
 function rewind(t='house'){
  const choices=['house',...G.all.filter(k=>count(k))]
  const size=t==='house'?total():count(t)
  const select='<select aria-label="Picture" id="collection" onchange="rewind(this.value)">'+choices.map(k=>'<option value="'+k+'" '+(k===t?'selected':'')+'>'+(k==='house'?'From the path':G.name(k))+'</option>').join('')+'</select>'
- modal('Look back','<div class="history">'+select+'<div id="past">'+timeView(t,size)+'</div><input id="scrub" type="range" aria-label="Trays completed" min="0" max="'+size+'" value="'+size+'" oninput="scrubTo(+this.value)"><div class="actions">'+btn('Before','scrubTo(0)')+btn('Previous','scrubTo(+$(&quot;scrub&quot;).value-1)')+btn('Next','scrubTo(+$(&quot;scrub&quot;).value+1)')+btn('Now','scrubTo('+size+')')+'</div><small>Looking back keeps your garden as it is.</small></div>')
+ modal('Look back','<div class="history">'+select+'<div id="past">'+timeView(t,size)+'</div><input id="scrub" type="range" aria-label="Trays completed" min="0" max="'+size+'" value="'+size+'" oninput="scrubTo(+this.value)"><div class="actions">'+btn('Before','scrubTo(0)')+btn('Previous','scrubTo(+$(&quot;scrub&quot;).value-1)')+btn('Next','scrubTo(+$(&quot;scrub&quot;).value+1)')+btn('Now','scrubTo('+size+')')+'</div><small>Move the slider to see how your garden grew. Your progress is safe.</small></div>')
  $('panel').classList.add('wide')
 }
 function scrubTo(n){
@@ -57,7 +57,7 @@ function readPacket(code){
 }
 function packetMenu(){
  const here=$('tray')&&!lesson&&board?board.id:null
- modal('Same seed packet',(here?'<p>Hand over a clean copy of this tray. Your moves and harvest stay saved.</p><h2>'+packetCode(here)+'</h2>'+btn('Pass this tray','passTray()','primary')+(won(here)?giftTags():''):'')+'<div class="note"><p>On another device, enter the packet code here. Only the puzzle travels.</p><input id="packetCode" autocomplete="off" maxlength="16" aria-label="Packet code" placeholder="B1-P0-1"><p id="packetMsg" role="status"></p>'+btn('Open a copy','passTray(true)')+'</div>')
+ modal('Share a tray',(here?'<p>Pass the device to the other gardener for a fresh start on this tray. Your own moves stay saved.</p><h2>'+packetCode(here)+'</h2>'+btn('Pass this tray','passTray()','primary')+(won(here)?giftTags():''):'')+'<div class="note"><p>Playing on separate devices? Enter the code from the other screen to open a fresh copy of the puzzle.</p><input id="packetCode" autocomplete="off" maxlength="16" aria-label="Packet code" placeholder="B1-P0-1"><p id="packetMsg" role="status"></p>'+btn('Open a copy','passTray(true)')+'</div>')
 }
 function passTray(input=false){
  const id=input?readPacket($('packetCode').value):board.id
@@ -90,12 +90,12 @@ function air(){
 // These two named packets stay in the local garden. Only the board ID is stored.
 const players=['Steve','Shari']
 function giftTags(){
- return '<div class="note"><h2>Leave a favorite</h2><p>Save a clean tray in the journal for the other gardener.</p><div class="actions">'+players.map((name,i)=>btn('For '+name,'leaveGift('+i+')')).join('')+'</div></div>'
+ return '<div class="note"><h2>Leave a favorite</h2><p>Leave this puzzle in the journal for the other gardener to solve.</p><div class="actions">'+players.map((name,i)=>btn('For '+name,'leaveGift('+i+')')).join('')+'</div></div>'
 }
 function leaveGift(i,replace=false){
  if(!board||lesson||!won(board.id)||!players[i])return
  const other=d.gifts[i]
- if(other&&other!==board.id&&!replace)return modal('Change the tray for '+players[i]+'?','<p>Their current packet holds '+giftTitle(other)+'.</p>'+btn('Keep it','hide()')+btn('Change tray','leaveGift('+i+',true)','primary'))
+ if(other&&other!==board.id&&!replace)return modal('Change the tray for '+players[i]+'?','<p>You’ve already saved '+giftTitle(other)+'.</p>'+btn('Keep it','hide()')+btn('Change tray','leaveGift('+i+',true)','primary'))
  d.gifts[i]=board.id;save()
  modal('For '+players[i],'<p>'+giftTitle(board.id)+' is waiting in the journal.</p>'+btn('Back to the tray','hide()','primary'))
 }
@@ -159,7 +159,7 @@ function remainingPaths(){
 }
 function winterList(){
  if(total()===250)return
- modal('Still to grow','<p>Choose a set to open its first unfinished tray. Your other moves will stay saved.</p><div class="routes">'+remainingPaths()+'</div><p class="sub">The last conservatory tray opens after the other 249. Hidden trays are a bonus.</p>')
+ modal('Still to grow','<p>Choose a room or project to play its first unfinished tray. Your other trays will be here when you get back.</p><div class="routes">'+remainingPaths()+'</div><p class="sub">Finish the other 249 garden and project trays to open the last tray in the conservatory. Hidden trays are optional.</p>')
 }
 
 // The index only renders the selected page. Unfound slots have no names,
@@ -170,20 +170,21 @@ function journalIndex(){
  const names=['Harvests','Projects','Discoveries','Glass ornaments','Dinner dishes']
  
  const icons=[produce(30),construction(0,5),'<span class="folioSprig"></span>',Lights.art(0),'<span class="folioPlate"></span>']
- return '<div class="bookIndex"><h2>Field journal</h2>'+names.map((v,i)=>btn('<span class="folioArt" aria-hidden="true">'+icons[i]+'</span><span><b>'+v+'</b><small>'+counts[i]+' of '+[35,12,5,8,menuPages.length][i]+' found</small></span><strong>›</strong>','journalPage('+i+')','folioLine')).join('')+'</div>'
+ return '<div class="bookIndex"><h2>Field journal</h2>'+names.slice(0,Lights.afterDinner(d)?5:3).map((v,i)=>btn('<span class="folioArt" aria-hidden="true">'+icons[i]+'</span><span><b>'+v+'</b><small>'+counts[i]+' of '+[35,12,5,8,menuPages.length][i]+' found</small></span><strong>›</strong>','journalPage('+i+')','folioLine')).join('')+'</div>'
 }
 function journalPage(c,k=0){
+ if(c>=3&&!Lights.afterDinner(d))return
  const found=(title,action,art='')=>btn(art+'<span>'+title+'</span>',action,'folioItem')
  const unknown=i=>'<div class="folioItem unseen" aria-label="Entry '+(i+1)+' not found"><span>?</span><small>Not found</small></div>'
  const row=(max,fn)=>'<div class="folioGrid">'+Bloom.range(max).map(i=>fn(i)||unknown(i)).join('')+'</div>'
  let body='',title=['Harvests','Projects','Discoveries','Glass ornaments','Dinner dishes'][c]
  if(c===0){
   const picked=Rooms.counts(d,k).map(v=>v===5)
-  body='<p>'+G.names[k]+' · '+picked.filter(Boolean).length+' of 5 found</p>'+row(5,i=>picked[i]&&found(G.crops[k][i],'journalCrop('+k+','+i+')',produce(k*5+i)))+'<div class="actions">'+btn('Previous','journalPage(0,'+((k+6)%7)+')')+'<b>'+(k+1)+' / 7</b>'+btn('Next','journalPage(0,'+((k+1)%7)+')')+'</div><p>Gather a crop by finishing all five trays in its bed.</p>'
- }else if(c===1)body='<p>Finish each project to add it here.</p>'+row(12,i=>full('p'+i)&&found(G.name('p'+i),"groupView('p"+i+"')",picture('p'+i)))
- else if(c===2)body='<p>Look closely at finished projects. Four of them hide something.</p>'+row(5,i=>d.seen.includes('s'+i)&&found(G.name('s'+i),"groupView('s"+i+"')",picture('s'+i)))+(available('s4')&&!d.seen.includes('s4')?btn('Look under the snow','discover(4)','primary'):'')+(full('s4')?btn('Visit the snowdrops','snowdrop()'):'')
- else if(c===3)body='<p>Gather a crop to find your first set of clues.</p>'+row(8,i=>d.lights.done.includes(i)&&(i!==7||Lights.morning(d.lights))&&found(i===7?'Christmas star':G.names[i],i===7?'Lights.dawn()':'Lights.order('+i+')',Lights.art(i)))+(G.names.some((_,i)=>Lights.open(d,i))?btn('Seven lights','Lights.home()','primary'):'')
- else body='<p>See how the harvest made its way to the table.</p>'+row(menuPages.length,i=>total()===250&&!d.pending&&found(menuPages[i][1],'meal('+i+')',produce(menuPages[i][3][0])))
+  body='<p>'+G.names[k]+' · '+picked.filter(Boolean).length+' of 5 found</p>'+row(5,i=>picked[i]&&found(G.crops[k][i],'journalCrop('+k+','+i+')',produce(k*5+i)))+'<div class="actions">'+btn('Previous','journalPage(0,'+((k+6)%7)+')')+'<b>'+(k+1)+' / 7</b>'+btn('Next','journalPage(0,'+((k+1)%7)+')')+'</div><p>Finish all five trays in a bed to harvest that crop.</p>'
+ }else if(c===1)body='<p>Your finished projects appear here.</p>'+row(12,i=>full('p'+i)&&found(G.name('p'+i),"groupView('p"+i+"')",picture('p'+i)))
+ else if(c===2)body='<p>Four projects hide a surprise. Take a closer look once you’ve finished them.</p>'+row(5,i=>d.seen.includes('s'+i)&&found(G.name('s'+i),"groupView('s"+i+"')",picture('s'+i)))+(available('s4')&&!d.seen.includes('s4')?btn('Look under the snow','discover(4)','primary'):'')+(full('s4')?btn('Visit the snowdrops','snowdrop()'):'')
+ else if(c===3)body='<p>Choose Seven lights to see the ornaments for all seven rooms.</p>'+row(8,i=>d.lights.done.includes(i)&&(i!==7||Lights.morning(d.lights))&&found(i===7?'Christmas star':G.names[i],i===7?'Lights.dawn()':'Lights.room('+i+')',Lights.art(i)))+(G.names.some((_,i)=>Lights.open(d,i))?btn('Seven lights','Lights.home()','primary'):'')
+ else body='<p>Choose a dish to see which crops went into it.</p>'+row(menuPages.length,i=>total()===250&&!d.pending&&found(menuPages[i][1],'meal('+i+')',produce(menuPages[i][3][0])))
  modal(title,'<div class="folioPage">'+body+'<div class="actions">'+btn('Journal','hide()','primary')+'</div></div>')
 }
 function journalCrop(i,j){
@@ -192,7 +193,7 @@ function journalCrop(i,j){
 }
 function parkedTrays(){
  const ids=Object.keys(d.drafts).filter(id=>!won(id)&&d.drafts[id].past.length)
- const hidden=Object.keys(d.lights.drafts).filter(id=>!d.lights.trays.includes(+id)&&d.lights.drafts[id].past.length)
- return [...ids.map(id=>link(G.name(id.split('-')[0])+' · '+id.split('-')[1],'play',id)),...hidden.map(id=>btn(id==21?'The last star':'Glass · '+G.names[Math.floor(id/3)]+' · '+(id%3+1),'Lights.playTray('+id+')'))]
+ const hidden=Object.keys(d.lights.drafts).map(Number).filter(id=>Lights.canPlay(id)&&!Lights.completed(id)&&d.lights.drafts[id].past.length)
+ return [...Cellar.parked(),...ids.map(id=>link(G.name(id.split('-')[0])+' · Tray '+id.split('-')[1],'play',id)),...hidden.map(id=>btn(id===21?'The last star':id===29?'Star frame':id>=22?'Ornament · '+G.names[Lights.index(id)]:'Glass · '+G.names[Lights.index(id)]+' · '+(id%3+1),'Lights.playTray('+id+')'))]
 }
-function openParked(){modal('Set aside','<div class="actions">'+parkedTrays().join('')+'</div>')}
+function openParked(){modal('In progress','<div class="actions">'+parkedTrays().join('')+'</div>')}

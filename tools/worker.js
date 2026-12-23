@@ -1,4 +1,7 @@
 // Each generated worker includes the exact entry page and verified file inventory.
+// Keep the archive in Settings. The updater can announce just this release,
+// including on older clients that render the incoming notes verbatim.
+const announcement=historyNotes[0].announceOnly?historyNotes.slice(0,1):historyNotes
 const scope=self.registration.scope
 const prefix='winter-blooms:'+scope+':'
 const name=prefix+edition+'-'+fingerprint
@@ -114,7 +117,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim()
- await tell({kind:'ready',historyNotes})
+ await tell({kind:'ready',historyNotes:announcement})
  const obsolete=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name)
  for(const old of obsolete.slice(0,-1))await caches.delete(old)
 })()))
@@ -124,7 +127,7 @@ self.addEventListener('message',event=>{
  event.waitUntil((async()=>{
   if(!repairJob)repairJob=prepare(false).catch(async e=>{await failed(e);return false}).finally(()=>{repairJob=null})
   if(await repairJob===false)return
-  if(event.source)event.source.postMessage({winter:true,edition,kind:'ready',historyNotes})
+  if(event.source)event.source.postMessage({winter:true,edition,kind:'ready',historyNotes:announcement})
  })())
 })
 self.addEventListener('fetch',event=>{

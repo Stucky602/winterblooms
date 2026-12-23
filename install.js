@@ -24,10 +24,10 @@ function guideFrame(i){
  const share='<svg width="26" height="29" viewBox="0 0 26 29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11H4Q2 11 2 14V24Q2 27 5 27H21Q24 27 24 24V14Q24 11 22 11H18M13 18V2M7 8L13 2L19 8"/></svg>'
  const icon='<i class="miniIcon"></i>',tap='<i class="tapRing"></i>'
  const labels=[
- ['Open the game in Safari','Tap Share, the square with the up arrow. On iPhone, it may be under the page menu or the three dots.','Use the website link. A downloaded file won’t install.'],
- ['Choose Add to Home Screen','Scroll through the Share menu. On iPad, open More or View More if needed.','Missing on iPhone? Use Edit Actions at the bottom of the list.'],
- ['Save your greenhouse','Turn on Open as Web App if you see it. Then tap Add.','You can leave the name as Winter Blooms.'],
- ['Tap the greenhouse','Open Winter Blooms while online. Wait for “Ready offline” before going offline.','Already playing in Safari? Use Settings → Save a copy there, then Load a copy in the app.']
+ ['Open the game in Safari','Tap Share. Look for a square with an arrow pointing up. You may need to tap the three dots first.','Start from the game link. A downloaded file won’t work here.'],
+ ['Choose Add to Home Screen','Scroll down in the Share menu. On iPad, you may need to tap More or View More.','Can’t find it on iPhone? Tap Edit Actions at the bottom.'],
+ ['Add Winter Blooms','Turn on Open as Web App if you see it. Then tap Add.','Look for the red greenhouse door on your Home Screen.'],
+ ['Tap the greenhouse icon','Stay online until “Ready offline” appears on the title screen.','Already started in Safari? In the game’s Settings, tap Save a copy. Then open Settings in the app and tap Load a copy.']
  ][i]
  const views=[
  '<div class="safariView"><div class="miniHouse"></div><div class="bar"><span>‹</span><b>Winter Blooms</b><strong>'+share+tap+'</strong></div></div>',

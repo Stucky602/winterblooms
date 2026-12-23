@@ -29,7 +29,7 @@ const Greenhouse=(()=>{
  function render(d){
   const state=map(d),visible=Object.keys(cut).filter(k=>state[k])
   let art=visible.map(k=>cut[k].map(p=>'<div class="growth crop-'+k+'" style="clip-path:'+contour(p,1671,941)+'"></div>').join('')).join('')
-  return '<div class="inside" data-plants="'+visible.join(' ')+'">'+art+dew()+'</div>'
+  return '<div class="inside" data-plants="'+visible.join(' ')+'">'+art+dew()+'</div>'+Hatch.threshold(d)
  }
  function dew(){
   return '<span class="dew" aria-hidden="true">'+[38,42,45,48,51,55,58,61,63].map((x,j)=>'<i style="left:'+x+'%;top:'+(31+((j*7)%11))+'%;animation-delay:-'+j*3.25+'s"></i>').join('')+'</span>'

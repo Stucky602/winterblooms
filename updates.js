@@ -8,8 +8,8 @@ const WinterUpdates=(()=>{
  let registration,ready=false,locked=false,busy=false,setup=false,queued=false
  let problem='',pending='',verifying=false,retryTimer,retries=0,probeTimer
  const standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))
- const guidance=standalone?'Keep this app open until the offline check finishes.':'After adding the game to your Home Screen, open the icon online and wait for its own offline check.'
- let status=local?'Offline file':worker?'Preparing offline play…':'Offline play needs HTTPS and website storage.'
+ const guidance=standalone?'Keep the game open until “Ready offline” appears.':'If you play from your Home Screen, open the game there while online. Wait for “Ready offline” before you disconnect.'
+ let status=local?'Offline file':worker?'Preparing offline play…':'Offline play isn’t available here.'
  const later=(a,b)=>a.localeCompare(b,'en',{numeric:true})>0
  const escape=s=>s.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]))
  function list(entries){
@@ -17,8 +17,8 @@ const WinterUpdates=(()=>{
  }
  function detail(){
   if(problem)return problem
-  if(ready)return 'All game files passed the offline check here. '+(standalone?'You can play without a connection.':guidance)
-  return worker?guidance:'Open the secure website in Safari with website storage enabled.'
+  if(ready)return standalone?'You can now play the whole game without an internet connection.':'You can play offline in this browser. '+guidance
+  return worker?guidance:'Open the game link in a regular browser window and allow the site to save data.'
  }
  function action(){return problem?'Repair offline copy':'Check for updates'}
  function updateStatus(s,why=''){
@@ -32,7 +32,7 @@ const WinterUpdates=(()=>{
  }
  function history(){
   modal('Game updates','<div class="patchBook"><p>Game version '+version+'</p><strong data-winter-state role="status">'+escape(status)+'</strong>'+
-   (local?'<p>This copy works offline. Open the website for automatic updates.</p>':'<p data-winter-detail style="overflow-wrap:anywhere">'+escape(detail())+'</p>'+(worker?'<div class="actions">'+btn(action(),'WinterUpdates.check(true)','primary','data-winter-check')+'</div>':''))+
+   (local?'<p>This file works offline. To get automatic updates, play from the game link.</p>':'<p data-winter-detail style="overflow-wrap:anywhere">'+escape(detail())+'</p>'+(worker?'<div class="actions">'+btn(action(),'WinterUpdates.check(true)','primary','data-winter-check')+'</div>':''))+
    list(winterChanges)+'</div>')
  }
  function mark(v){
@@ -50,7 +50,7 @@ const WinterUpdates=(()=>{
   shield.innerHTML='<section role="alertdialog" aria-modal="true" aria-labelledby="newTitle" class="winterPaper">'+
    '<header><i class="miniIcon" aria-hidden="true"></i><div><h2 id="newTitle">'+(already?'Your game is up to date':'An update is ready')+'</h2><small>Version '+escape(current)+' → '+escape(next)+'</small></div></header>'+
    '<div class="patchScroll" tabindex="0" aria-label="What changed">'+list(entries.filter(n=>later(n.version,current)&&!later(n.version,next)))+'</div>'+
-   '<footer><p>'+(fail?'Your latest moves may be unsaved. Save a copy before continuing.':(lesson?'Practice and shared trays start over. Your garden is saved.':already?'Your garden is ready.':'Your garden is saved. Restart to keep playing.'))+'</p>'+
+   '<footer><p>'+(fail?'Your last few moves may be missing. Tap Save a copy before you continue.':(already?'Your garden is ready.':lesson&&!Number.isInteger(lesson.light)&&!(lesson.cell>=0)?'Your garden is saved. You’ll need to start this tray again.':'Your garden is saved. Restart to keep playing.'))+'</p>'+
    '<div class="actions">'+(fail?btn('Save a copy','backup()'):'')+'<button id="winterRestart" class="primary">'+(already?'Continue':'Restart')+'</button></div></footer></section>'
   document.body.appendChild(shield)
   const behind=[app,$('overlay')]
@@ -100,14 +100,14 @@ const WinterUpdates=(()=>{
   if(locked)return
   const file=m.file?' ('+m.file+')':''
   const messages={
-   space:'There isn’t enough space'+file+'. Free some device space and try again. Keep the game and its website data.',
-   storage:'The browser could not save a file'+file+'. Check available storage and allow website data, then try again.',
-   network:'The connection stopped'+file+'. Reconnect and try again. Saved files will be reused.',
-   http:'The website returned '+m.code+file+'. Try again online. If this repeats, send Kevin this screen.',
-   mismatch:'A file doesn’t match this release'+file+'. Try again online. If this repeats, send Kevin this screen.',
-   older:'The website is serving an earlier release. Your current game is still installed.'
+   space:'Your device is low on space'+file+'. Free up some space and try again. Keep the game and its website data.',
+   storage:'We couldn’t save a game file'+file+'. Check that you have enough space and that your browser allows this site to save data.',
+   network:'The download stopped'+file+'. Reconnect and try again. Files you’ve already downloaded will carry over.',
+   http:'The site couldn’t send a file (error '+m.code+')'+file+'. Try again online. If it happens again, send Kevin a screenshot.',
+   mismatch:'A file doesn’t match this version of the game'+file+'. Try again online. If it happens again, send Kevin a screenshot.',
+   older:'The website has an older version. You can keep playing the one you have.'
   }
-  updateStatus(ready?'Update paused · current game ready offline':'Offline setup paused',messages[m.reason]||'The download stopped. Stay online and try again. Your saved garden is separate from this download.')
+  updateStatus(ready?'Update paused · current game ready offline':'Offline setup paused',messages[m.reason]||'The download stopped. Stay online and try again. This won’t erase your garden.')
   retry()
  }
  function message(event){
@@ -192,7 +192,7 @@ const WinterUpdates=(()=>{
   let last
   try{last=localStorage.getItem(installedKey)}catch{}
   if(!last&&disk&&!fail&&!JSON.parse(disk)._rev)last='1.1.0'
-  if(last&&/^\d+\.\d+\.\d+$/.test(last)&&later(version,last))gate(version,winterChanges,last,true)
+  if(last&&/^\d+\.\d+\.\d+$/.test(last)&&later(version,last))gate(version,winterChanges[0].announceOnly?winterChanges.slice(0,1):winterChanges,last,true)
   else if(!last)mark(version)
   if(!worker)return
   worker.addEventListener('message',message)

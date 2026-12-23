@@ -151,10 +151,6 @@
   "digest": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a",
   "path": "v1.3.0/lessons.js"
  },
- "updates.js": {
-  "digest": "ddbc50c3857a2e20c0a5dc62e25391b41f5d010c29cd6a208001ae847351114e",
-  "path": "v1.3.0/updates.js"
- },
  "assets/furniture.webp": {
   "digest": "9c8273bdf672c22ddd7e29b684ed4f05cd88d06397645419e03e9c012004d3f7",
   "path": "v1.4.0/assets/furniture.webp"
@@ -194,10 +190,6 @@
  "workshop.js": {
   "digest": "1561a49aa98334695e1e1f19104e883835378ad8c564291d7558aec7b8d1d000",
   "path": "v1.4.0/workshop.js"
- },
- "style.css": {
-  "digest": "d4399ea16888c5feb3ea132c63e3177becdb164dc3fade0c8cc06ba4713fbdd4",
-  "path": "v1.4.6-style.css"
  },
  "assets/appicon.webp": {
   "digest": "4cfd4f20a6c1bbffe92afcc06d5b702277a049afc1f6821190341d3719672033",
@@ -295,10 +287,6 @@
   "digest": "8469180d663b0f650633964b737b640a4e89d5e1d1ffdf2d518f3996972fb542",
   "path": "v1.4.6/assets/sides.webp"
  },
- "assets/slicer.webp": {
-  "digest": "638cab233084f0be975199201c2cae94638e1d725e2ca33a67d98b7ae0a4c6a6",
-  "path": "v1.4.6/assets/slicer.webp"
- },
  "assets/younga.webp": {
   "digest": "8084ff2c6a23266357e47ec5d170761015f478c2534e5d75e88fe2e4200d0e44",
   "path": "v1.4.6/assets/younga.webp"
@@ -306,10 +294,6 @@
  "assets/youngb.webp": {
   "digest": "6d4bcbe3520dad0b25be1a5034418f49c57cd4175a28fdcdb3026313a2e986fd",
   "path": "v1.4.6/assets/youngb.webp"
- },
- "changes.js": {
-  "digest": "6304fe50cc4255103ce9c583c8e8c9f7b37478372f2a52b5f51e4267f60d8b1b",
-  "path": "v1.4.6/changes.js"
  },
  "craft.js": {
   "digest": "293e3253c5f84b51938bf27e6d38b0db45b372b9d80e065266b8598251e4e0ab",
@@ -342,5 +326,21 @@
  "supper.js": {
   "digest": "bafb4a5bc765a9a60fa6c85f5fe88fa0af045c84dbc6f23d5983fb896e7e5935",
   "path": "v1.4.6/supper.js"
+ },
+ "style.css": {
+  "digest": "4789e8c96fc9b1087ed509f87a00f736910234faa3d53b5357f02d064aea3261",
+  "path": "v1.4.8-style.css"
+ },
+ "assets/slicer.webp": {
+  "digest": "dc98ba8b4bdf24dee90adc3d7f2d9c766b1cc5edf3f38fb9f750dff6cebc7d37",
+  "path": "v1.4.8/assets/slicer.webp"
+ },
+ "changes.js": {
+  "digest": "9b78a15271618f0bb9fcc20bafb22e8a21a82ed90838b33e6da3ac50f43d8730",
+  "path": "v1.4.8/changes.js"
+ },
+ "updates.js": {
+  "digest": "304e3413de7dae135da2c245e8f6e579f5ea161d6e60c312a74ad291fd100bd0",
+  "path": "v1.4.8/updates.js"
  }
 }

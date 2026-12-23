@@ -15,13 +15,13 @@ const tutorialName=i=>i?Garden.rules[i-1]:'Classic Bloom'
 const tutorialFor=id=>id[0]==='w'?1+Number(id.split('-')[0].slice(1)):0
 const notes=[
  'The seed counts as one. A 3 needs two more squares. A 1 is already in bloom.',
- 'The red edge stops a stem. The 3 has to turn before the fence.',
- 'Each sun seed needs one patch of light. Leave one for the other plant.',
- 'The arrow marks a plant that cannot turn. Grow it in one row or one column.',
- 'Both green diamonds must belong to one plant. Its stem can branch.',
- 'Leave each sun seed a patch. Check the red fence before growing toward the light.',
- 'The arrow plant needs a straight line. Keep the diamonds together on another plant.',
- 'Try the straight plant first. Then check which seed can join both diamonds without crossing the fence.'
+ 'The 3 needs two more squares. Turn before you reach the red fence.',
+ 'Give each sun seed its own patch of sunlight.',
+ 'The seed with arrows grows in a straight line, across or down.',
+ 'Can one plant reach both green diamonds? Try growing a branch.',
+ 'Check which sun patch each seed can reach without crossing the red fence.',
+ 'Grow the seed with arrows in a straight line. Use another plant for both diamonds.',
+ 'Start with the seed marked with arrows. Which plant can reach both diamonds without crossing the fence?'
 ]
 function startPractice(i,id){
  const returnId=id||(lesson?lesson.id:board.id)
@@ -36,14 +36,14 @@ function leavePractice(){
 }
 function practiceMenu(){
  const id=lesson?lesson.id:board.id
- modal('Practice trays','<p>Try a rule on a small board. Your current tray will be here when you get back. Practice earns no harvest.</p><div class="demolist">'+lessons.map((x,i)=>btn(tutorialName(i),'startPractice('+i+')',i===tutorialFor(id)?'primary':'')).join('')+'</div>')
+ modal('Practice trays','<p>Try a rule on a small tray. When you come back, your puzzle will be just as you left it.</p><div class="demolist">'+lessons.map((x,i)=>btn(tutorialName(i),'startPractice('+i+')',i===tutorialFor(id)?'primary':'')).join('')+'</div>')
 }
 function coach(){
  const a=st.a,answer=board.answer
  const wrong=i=>a[i]!==-1&&a[i]!==answer[i]
  if(g.ids.some(wrong)){
   const tip=g.ids.find(i=>wrong(i)&&!g.tryMove(a,st.r,i))
-  return tip===undefined?[-1,'That path cuts off a plant. Undo a step to try again.']:[tip,'This sprout takes space another plant needs. Tap it to lift it.']
+  return tip===undefined?[-1,'That path cuts off a plant. Tap Undo to try again.']:[tip,'That square belongs to another plant. Tap the outlined sprout to remove it.']
  }
  const can=i=>a[i]===-1&&!g.tryMove(a,answer[i],i)
  const prioritise=[1,0,8,6,3,6,8,14][lesson.i]
@@ -54,16 +54,16 @@ function coach(){
  const r=answer[i],left=remaining(r)
  if(st.r!==r)return [r,'Tap the outlined '+board.c[r]+'. It needs '+left+' more '+(left===1?'square.':'squares.')]
  if(board.sun&&board.sun.spots.includes(i))return [i,'Tap the sun patch to give this plant its light.']
- if(board.pair&&board.pair.includes(i))return [i,g.group(a,r).some(j=>board.pair.includes(j))?'Take the second diamond with this same plant.':'Take the first diamond. Keep the other one for this plant too.']
+ if(board.pair&&board.pair.includes(i))return [i,g.group(a,r).some(j=>board.pair.includes(j))?'Grow the same plant onto the second diamond.':'Tap the first diamond. Leave the other one for this plant, too.']
  if(board.row===r)return [i,'Grow straight into the outlined square.']
- if(board.wall&&board.wall.includes(i))return [i,'Tap the outlined soil. The red edge stops you from crossing.']
- if(lesson.i===0&&r===1&&left===1)return [i,'One more square opens this flower. Tap the outlined soil.']
- return [i,'Tap the outlined soil to grow by one square.']
+ if(board.wall&&board.wall.includes(i))return [i,'Tap the outlined square on this side of the fence.']
+ if(lesson.i===0&&r===1&&left===1)return [i,'Tap the outlined square to see the flower open.']
+ return [i,'Tap the outlined square to grow a sprout.']
 }
 function practiceTools(complete,error){
  if(complete)return ['<strong>Practice complete</strong><small>'+tutorialName(lesson.i)+'</small>',btn('Try again','restart()')+btn('Go to my tray','leavePractice()','primary')]
  const [target,advice]=coach()
  if(target>=0&&lesson.guide)$('tray').children[target].className+=' suggest'
- return [error||(lesson.guide?advice:st.r<0?'Choose a numbered seed.':remaining(st.r)?remaining(st.r)+' left for this plant.':'Choose another seed.'),
+ return [error||(lesson.guide?advice:st.r<0?'Tap a numbered seed.':remaining(st.r)?remaining(st.r)+' left for this plant.':'Choose another seed.'),
   btn('Undo','undo(false)','','id="undo" '+(st.past.length?'':'disabled'))+btn('Redo','undo(true)','','id="redo" '+(st.future.length?'':'disabled'))+btn('Restart','restart()')+btn(lesson.guide?'Hide guide':'Guide me','lesson.guide=!lesson.guide;paint()')]
 }

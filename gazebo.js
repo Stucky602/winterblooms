@@ -21,16 +21,18 @@ const Pavilion=(()=>{
   let html=items.slice(0,n).map(([,pieces])=>pieces.map(p=>'<i class="piece" style="clip-path:'+contour(p,1536,1024)+'"></i>').join('')).join('')
   if(n>=6)html+='<span class="sleeping"></span>'
   if(n===7)html+=garland()
-  if(s.trays.includes(21))html+='<span class="backStar">'+Lights.art(7)+'</span>'
-  return '<div class="gazebo" role="img" aria-label="Gazebo with '+n+' of 7 additions">'+html+hang(s)+'</div>'
+  const frame=s.done.includes(7),lit=s.trays.includes(21)
+  if(frame)html+='<span class="backStar">'+Lights.art(7,lit?3:1)+'</span>'
+  return '<div class="gazebo" role="img" aria-label="Gazebo with '+n+' of 7 ornaments'+(lit?' and a glowing Christmas star':frame?' and a star frame':'')+'">'+html+hang(s)+'</div>'
  }
  function hang(s,reverse=false){
-  const order=s.done.includes(7)?s.orders[7]:Bloom.range(7)
-  return '<div class="hanger">'+order.map((i,k)=>s.done.includes(i)?'<span style="left:'+(26+8*(reverse?6-k:k))+'%">'+Lights.art(i)+'</span>':'').join('')+'</div>'
+  const order=Lights.positions
+  // Empty hooks still count for the alternating lengths of the threads.
+  return '<div class="hanger">'+order.map((i,k)=>s.done.includes(i)?'<span style="left:'+(26+8*(reverse?6-k:k))+'%">'+Lights.art(i)+'</span>':'<i></i>').join('')+'</div>'
  }
  function morning(s){
   // H2 is part of the finished plate. Four columns, three rows, no stretched panes.
-  return '<div class="morning" role="img" aria-label="Breakfast in the gazebo. A path joins the green cottage door at left to the red greenhouse door at right."><i class="doorKnob"></i>'+hang(s,true)+garland()+'</div>'
+  return '<div class="morning" role="img" aria-label="'+(Cellar.earned(4)?'Two glasses of apple brandy and warm buns in the gazebo.':'Breakfast for two in the gazebo.')+' A path leads from the green cottage door on the left to the red greenhouse door on the right."><i class="doorKnob"></i>'+hang(s,true)+garland()+Cellar.stitching()+'</div>'
  }
  return {render,morning,items}
 })()

@@ -1,15 +1,15 @@
 'use strict'
 // Pending stays true until the table appears. An interrupted first visit resumes on its last course.
 const Courses=[
- ['basket',0,'The last basket','The last carrots are in. Time to wash off the soil and put the kettle on.',[0,5,10,22,33]],
- ['slicer',0,'One thin slice','We shave the zucchini, yellow squash and carrot lengthwise. Each pass makes one thin ribbon.',[10,21,23]],
- ['ricotta',0,'One ribbon at a time','We lay the ribbons on edge in the basil ricotta, overlapping the ends as we wind them around the center.',[5,6,7,8,9,33]],
- ['sides',3,'The spiral tart','The crust is golden. We’ll cut two slices from the first tart and save the second for tomorrow.',[21,23]],
- ['sides',0,'A pot of soup','Pumpkin and delicata cook until tender, then blend into a silky soup.',[22,24]],
- ['salad',0,'A squeeze of lemon','The beans blister in the hot wok. In go the peas and lemon butter. We spoon it all into a bowl and scatter toasted almonds on top.',[0,1,2,3,4,30]],
- ['roots',0,'Roast roots and herb bread','The carrots are caramelized at the tips. We squeeze the soft garlic onto warm herb bread.',[10,11,12,25,26,27,28,29]],
- ['sides',2,'Save room for cake','Fresh figs and blood orange top the citrus cake. There’s strawberry jam and mint tea for two.',[15,16,17,18,19,31,32,34]],
- ['sides',1,'Two little bowls','Cucumber and radish slices soak in a sweet vinegar brine. Orange zest goes on the cranberry and beet relish.',[13,14,20,31]]
+ ['basket',0,'The last basket','One last trip to the kitchen. You take the basket. I’ll get the door.',[0,5,10,22,33]],
+ ['slicer',0,'One thin slice','We slice the zucchini, yellow squash and carrot lengthwise on the mandoline. Each pass gives us one thin ribbon.',[10,21,23]],
+ ['ricotta',0,'One ribbon at a time','We curl the first ribbon into a tight spiral and stand it in the basil ricotta. Each new ribbon overlaps the end of the last one.',[5,6,7,8,9,33]],
+ ['sides',3,'The spiral tart','The crust is golden. Who wants the first slice?',[21,23]],
+ ['sides',0,'A pot of soup','The squash is sweet from roasting. A handful of toasted seeds gives the soup a little crunch.',[22,24]],
+ ['salad',0,'A squeeze of lemon','The beans blister in the wok. We toss in the peas and finish with lemon butter and toasted almonds.',[0,1,2,3,4,30]],
+ ['roots',0,'Roast roots and herb bread','The carrots are brown at the tips. We spread soft roasted garlic on warm herb bread.',[10,11,12,25,26,27,28,29]],
+ ['sides',2,'Save room for cake','One slice of cake each, a spoonful of strawberry jam and a pot of mint tea to share.',[15,16,17,18,19,31,32,34]],
+ ['sides',1,'Two little bowls','Cucumber and radish pickles in one bowl, cranberry and beet relish in the other.',[13,14,20,31]]
 ]
 // These are stable save IDs. Earlier games saved the cake as 7.
 const plateOrder=[0,3,4,8,5,6,7]
@@ -66,16 +66,18 @@ function table(){
  if(total()!==250)return
  if(d.pending){d.pending=false;d.course=0;d.dinnerPaused=false;save()}
  kitchenSound(plateOrder.length)
- page('<section class="theater feast"><div class="tableArt show" role="img" aria-label="A candlelit dinner with place cards for Steve and Shari. Their greenhouse glows through the window.">'+kitchenView()+'<div class="outsideSnow">'+snow()+'</div>'+vapour(51,49)+'<i class="flame"></i><i class="flame rightwick"></i></div><div class="actions">'+btn('Garden','hub(2)')+musicKey()+btn('Menu','meal()')+btn('Letter','letter()','primary')+btn('Replay','dinner(true)')+'</div></section>')
+ const hint=!d.lights.trays.length&&!Object.keys(d.lights.drafts).length?
+  '<p class="afterglow">Did you see that glint in the greenhouse? There’s a clue in your journal.</p>':''
+ page('<section class="theater feast'+(hint?' withHint':'')+'"><div class="tableArt show" role="img" aria-label="A candlelit dinner with place cards for Steve and Shari. Their greenhouse glows through the window.'+(Cellar.earned(4)?' The bottle of apple brandy stands beside the tart.':'')+'">'+kitchenView()+'<div class="outsideSnow">'+snow()+'</div>'+vapour(51,49)+'<i class="flame"></i><i class="flame rightwick"></i>'+Cellar.bottle()+'</div><div class="actions">'+btn('Garden','hub(2)')+musicKey()+btn('Menu','meal()')+(Cellar.earned(4)?btn('A toast','Cellar.toast()'):'')+btn('Letter','letter()','primary')+btn('Replay','dinner(true)')+'</div>'+hint+'</section>')
 }
 // The same harvest can be used twice. These amounts are illustrated portions.
 const menuPages=[
- [4,'Pumpkin and delicata soup','We roasted both squash until the edges browned, then blended the flesh with stock. A few toasted seeds went back on top.',[22,24]],
- [5,'Peas and beans in lemon butter','We blanched the beans and patted them dry. In a hot wok we seared them with the snaps and snow peas, then added the shelled peas. Off the heat we tossed everything in lemon butter. We sprinkled toasted almonds over the bowl just before serving.',[0,1,2,3,4,30]],
- [3,'The spiral tart','We squeezed the wilted chard dry and stirred it into the cooked tomatoes, pepper and eggplant. Basil ricotta came next, then ribbons of zucchini, carrot and yellow squash.',[5,6,7,8,9,10,21,23,33]],
- [6,'Roast roots and herb bread','The potatoes went in first. Carrots and parsnips followed, with sage and garlic. We finished with parsley and sliced the rosemary and thyme loaf.',[10,11,12,25,26,27,28,29]],
- [8,'Pickles and relish','We sliced the cucumber and radishes thin and chilled them in vinegar with sugar and mustard seeds. In the other bowl, diced roast beet went into cranberry relish with orange zest.',[13,14,20,31]],
- [7,'Citrus cake and tea','Orange zest in the batter, fresh figs and blood orange on the icing. Both strawberries simmered with wild thyme. We steeped mint and lemon balm for two cups of tea.',[15,16,17,18,19,31,32,34]]
+ [4,'Pumpkin and delicata soup','We roasted the pumpkin and delicata until the edges browned, then blended the squash with stock. We saved some seeds to toast for the top.',[22,24]],
+ [5,'Peas and beans in lemon butter','We blanched the beans, patted them dry and seared them in a hot wok with the sugar snaps and snow peas. The shelled peas went in last. Off the heat, we tossed everything with lemon butter, spooned it into a bowl and scattered toasted almonds on top.',[0,1,2,3,4,30]],
+ [3,'The spiral tart','We squeezed the wilted chard dry and stirred it into the tomato, pepper and eggplant filling. We spread basil ricotta on top to hold the ribbons of zucchini, carrot and yellow squash upright.',[5,6,7,8,9,10,21,23,33]],
+ [6,'Roast roots and herb bread','The potatoes got a head start in the oven. Then we added carrots, parsnips, sage and garlic. A little chopped parsley went over the hot vegetables while we sliced the rosemary and thyme bread.',[10,11,12,25,26,27,28,29]],
+ [8,'Pickles and relish','We chilled thin slices of cucumber and radish in a sweet vinegar brine with mustard seeds. For the relish, we folded diced roasted beets and orange zest into the cranberries.',[13,14,20,31]],
+ [7,'Citrus cake and tea','We grated orange zest into the batter and topped the cake with figs and blood orange slices. Both kinds of strawberries went into the jam with a sprig of wild thyme. For tea, we steeped mint and lemon balm together.',[15,16,17,18,19,31,32,34]]
 ]
 function meal(index=0){
  if(total()!==250)return

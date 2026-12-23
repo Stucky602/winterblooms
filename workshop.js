@@ -55,24 +55,23 @@ function pump(n){
 }
 function pumpAgain(){
  const target=$('work')
- if(still()){target.classList.toggle('flowing');$('when').textContent=target.classList.contains('flowing')?'The rising piston lifts water to the spout.':'The valve holds the column of water.';return}
+ if(still()){target.classList.toggle('flowing');$('when').textContent=target.classList.contains('flowing')?'Water rises through the pump and spills into the barrel.':'The valve keeps water from draining back down.';return}
  target.classList.remove('pumping')
  void target.offsetWidth
  target.classList.add('pumping')
- $('when').textContent='Each stroke lifts water through a one-way valve.'
+ $('when').textContent='Each stroke sends another splash into the barrel.'
  if(d.sound)for(let k=0;k<3;k++)tone(58,.32,k*.95,.025)
 }
 function workAction(t){
  if(t==='p6')return btn(d.music?'Stop record':'Play record','recordPlayer()','','id="musicKey"')+'<p id="when" aria-live="polite"></p>'
- if(t==='p10')return btn('Work the pump','pumpAgain()')+'<p id="when" aria-live="polite">We poured water in at the top to prime the pump.</p>'
+ if(t==='p10')return btn('Work the pump','pumpAgain()')+'<p id="when" aria-live="polite">The pump is primed. Give the handle a try.</p>'
  if(t==='p11')return btn('Set to local time','setClock()')+'<p id="when" aria-live="polite"></p>'
  return ''
 }
 function recordPlayer(){
- d.music=!d.music
- if(d.music)d.waltz=true
- audio();save()
+ if(!d.music||musicFailure){d.cellar.duet=false;d.waltz=true}
+ switchMusic()
  $('work').classList.toggle('turning',d.music)
  $('musicKey').textContent=d.music?'Stop record':'Play record'
- $('when').textContent=d.music?'The winter waltz is playing.':'The record has stopped.'
+ syncMusic()
 }

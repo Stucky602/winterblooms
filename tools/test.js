@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
 const B=require('../logic.js'),boards=require('../boards.js')
 const source=file=>fs.readFileSync(path.join(__dirname,'..',file+'.js'),'utf8')
-const G=vm.runInNewContext(source('glass')+';'+source('lights')+';'+source('data')+'\nGarden',{Bloom:B,BOARDS:boards})
+const G=vm.runInNewContext(source('glass')+';'+source('dispatch')+';'+source('lights')+';'+source('works')+';'+source('rail')+';'+source('cellar')+';'+source('data')+'\nGarden',{Bloom:B,BOARDS:boards})
 const shapes=new Set()
 let tested=0,removed=0,steps=0
 const masks=[1,2,4,8,3,12,15]
@@ -65,7 +65,7 @@ function runtime(){
  const context={assert,console,clearInterval,localStorage,window:{scrollTo(){},addEventListener(){}},document:{getElementById:get,createElement:()=>get(Math.random()),body:{},addEventListener(){}}}
  Object.defineProperty(get('app'),'innerHTML',{get(){return this.html},set(s){this.html=s;delete dom.tray}})
  vm.createContext(context)
- for(const f of ['logic','boards','glass','gazebo','lights','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','changes','music','game'])vm.runInContext(source(f),context)
+ for(const f of ['logic','boards','glass','gazebo','dispatch','lights','vault','works','rail','cellar','secret','data','scene','maps','lessons','harvest','celebrate','journal','workshop','craft','supper','install','changes','music','game'])vm.runInContext(source(f),context)
  return code=>vm.runInContext(code,context)
 }
 let run=runtime()
@@ -269,24 +269,33 @@ for(const tune of tracks){
 }
 console.log('5/5 starting paths passed choice, first win and resume. Two scores, four audio parts and both musical milestones verified.')
 
-// Seven lights. Check each extra board against every prior shape, then
-// remove each condition separately and recompute every ordering solution.
-const more=vm.runInNewContext(source('glass')+';GLASS')
+// Seven lights. All 30 trays use the same Bloom controller, including the
+// seven ornament finishes and the penultimate star frame.
+const more=vm.runInNewContext(source('glass')+';'+source('dispatch')+';[...GLASS,...LANTERNS]')
+assert.equal(more.length,30)
 let newRules=0
 for(const [i,b] of more.entries()){
  const shape=B.canonical(b)
- assert(!shapes.has(shape));shapes.add(shape)
+ assert(!shapes.has(shape),b.id);shapes.add(shape)
  const result=B.setup(b).solve(2)
  assert.equal(result.out.length,1);assert.deepEqual(result.out[0],Array.from(b.answer))
  assert.equal(result.split,0);assert.equal(result.score,b.score)
- assert.equal(b.mask,masks[Math.floor(i/3)]||15)
- if(i%3||i===21)assert(b.score>more[i-1].score)
+ const room=i<22?Math.floor(i/3):i-22
+ assert.equal(b.mask,masks[room]||15)
+ if(i<22){
+  assert.equal(b.id,'light-'+i)
+  if(i%3||i===21)assert(b.score>more[i-1].score)
+ }else{
+  assert.equal(b.id,'lantern-'+room)
+  assert(b.score>more[room===7?28:3*room+2].score)
+  assert(b.score<more[21].score)
+ }
  for(const bit of [1,2,4,8])if(b.mask&bit){
   assert.equal(B.setup(b,b.mask&~bit).solve(2).out.length,2);newRules++
  }
 }
 assert(more[21].score>boards.w6.at(-1).score)
-console.log('297/297 Bloom boards solved uniquely. '+newRules+' extra rule removals all created other solutions.')
+console.log('305/305 Bloom boards solved uniquely across the garden, bonus and gazebo. '+newRules+' extra rule removals all created other solutions.')
 run=runtime()
 run(`
 d=G.empty()
@@ -296,10 +305,15 @@ assert.equal(Lights.open(d,0),false)
 const mainWin=[...G.main.filter(t=>t.startsWith('p')),...G.main.filter(t=>t.startsWith('w'))].flatMap(t=>BOARDS[t].map(b=>b.id))
 d.wins=mainWin.slice(0,-1)
 d.quiet=true
-function verify(){assert.deepEqual(JSON.stringify(G.checked(JSON.parse(JSON.stringify(d)))),JSON.stringify(d))}
+function verify(){assert.equal(JSON.stringify(G.checked(JSON.parse(JSON.stringify(d)))),JSON.stringify(d))}
 function solveGlass(id){
+ assert(Lights.canPlay(id))
+ const replay=Lights.completed(id),before=JSON.stringify([d.lights.trays,d.lights.done])
  Lights.playTray(id)
- assert.equal(board.id,'light-'+id)
+ assert.equal(board.id,id<22?'light-'+id:'lantern-'+(id-22))
+ assert.equal(lesson.light,id)
+ assert(st.a.includes(-1))
+ assert(!/packetTile|Check shelf|See clues|Sort the packets/.test(app.innerHTML))
  hint()
  let safety=40
  while(st.a.includes(-1)&&safety-->0){
@@ -310,40 +324,100 @@ function solveGlass(id){
    const copy=st.a.slice()
    undo(false);undo(true);assert.deepEqual(copy,st.a)
    restart();undo(false);assert.deepEqual(copy,st.a)
+   if(id>=22&&st.past.length===1&&!replay){
+    verify()
+    d=G.checked(JSON.parse(JSON.stringify(d)))
+    assert(parkedTrays().some(t=>t.includes('Lights.playTray('+id+')')))
+    Lights.playTray(id);assert.deepEqual(copy,st.a)
+   }
   }
  }
- assert(d.lights.trays.includes(id));verify();hide()
+ assert(Lights.completed(id));verify()
+ assert(!parkedTrays().some(t=>t.includes('Lights.playTray('+id+')')))
+ assert($('panel').innerHTML.includes('glassWin'))
+ if(id>=22)assert($('panel').innerHTML.includes('class="gazebo"'))
+ if(replay)assert.equal(JSON.stringify([d.lights.trays,d.lights.done]),before)
+ hide()
 }
-for(let i of [3,1,4,0,6,2,5,7]){
- if(i<7){
-  for(let j=0;j<3;j++)solveGlass(i*3+j)
- }else{
-  assert(!Lights.open(d,7))
-  d.wins.push('w6-25');d.pending=true;assert(!Lights.open(d,7))
-  table();assert(Lights.open(d,7))
+function noEarlyGlass(){
+ for(let k=0;k<8;k++){assert(!Lights.open(d,k));assert.equal(Lights.entry(k),'')}
+ assert.equal(Lights.entry(),'')
+ for(const tab of [0,2]){
+  hub(tab);assert(!/ornament|gazebo|seven lights|dinner dishes|bauble|lightLink/i.test(app.innerHTML))
  }
- const rules=Lights.rules[i]
- const sols=Lights.solve(i)
- assert.equal(sols.length,1)
- for(let j=0;j<rules.length;j++)assert(Lights.solve(i,rules.filter((_,k)=>k!==j)).length>1)
- Lights.order(i)
- Lights.hint();Lights.hint();Lights.check()
- assert(!d.lights.done.includes(i))
- const answer=sols[0]
- d.lights.orders[i]=answer.slice();Lights.check();hide()
- assert(d.lights.done.includes(i));verify()
+ const prior=app.innerHTML
+ Lights.home();Lights.room(0);Lights.dawn()
+ for(let k=0;k<30;k++){assert(!Lights.canPlay(k));Lights.playTray(k)}
+ assert.equal(app.innerHTML,prior)
+ assert(!parkedTrays().some(t=>t.includes('Lights.playTray')))
 }
-assert(!Lights.morning(d.lights))
+noEarlyGlass()
+assert(!/ornament|gazebo|seven lights|dinner|christmas morning/i.test(JSON.stringify(winterChanges)))
+// Real v1.4 shelf proofs. An unfinished permutation is discarded without
+// disturbing glass progress or an unrelated tray's saved moves.
+const oldOrders=[[0,2,3,1],[3,0,2,1],[1,3,0,2],[2,1,3,0],[1,2,0,3],[3,0,1,2],[1,3,2,0],[6,1,3,5,0,4,2]]
+const legacy=JSON.parse(JSON.stringify(d))
+legacy.lights.trays=[0,1,2,6,7,8];legacy.lights.orders={0:oldOrders[0],2:[0,1,2,3]};legacy.lights.done=[0];legacy.lights.last=1
+const fresh={a:Bloom.rootMap(GLASS[3]),r:-1}
+legacy.lights.drafts[3]={...fresh,past:[fresh],future:[]}
+d=G.checked(legacy);verify();noEarlyGlass();assert(!('orders' in d.lights))
+d.wins.push('w6-25');d.pending=true;verify();noEarlyGlass()
+dinner();assert(d.pending);assert(!Lights.open(d,0))
+table();verify();assert.deepEqual(d.lights.done,[0]);assert(parkedTrays().some(t=>t.includes('Lights.playTray(3)')))
+assert(Lights.completed(22)&&!Lights.completed(24)&&Lights.canPlay(24))
+d.lights=Lights.empty();d.pending=true
+for(const id of plateOrder){plate(id);assert(!Lights.open(d,0));assert(!Lights.entry());assert(d.pending)}
+table();assert(app.innerHTML.includes('afterglow'));assert(!d.pending)
+assert(journalIndex().includes('Glass ornaments'));assert(journalIndex().includes('Dinner dishes'))
+assert(Lights.entry().includes('A glint'));assert(!Lights.open(d,7))
+for(const id of [-1,30,22.5,'22',null]){
+ assert.equal(Lights.index(id),-1);assert(!Lights.canPlay(id));assert(!Lights.boardFor(id))
+}
+assert.throws(()=>G.checked({...d,lights:{...Lights.empty(),drafts:{22:{a:Bloom.rootMap(LANTERNS[0]),r:-1,past:[],future:[]}}}}))
+assert.throws(()=>G.checked({...d,lights:{...Lights.empty(),done:[0]}}))
+for(let i of [3,1,4,0,6,2,5,7]){
+ assert(Lights.open(d,i))
+ assert(!Lights.canPlay(21))
+ if(i<7){
+  assert(!Lights.open(d,7));assert(!Lights.canPlay(29))
+  for(const j of [2,0,1]){assert(!Lights.canPlay(22+i));solveGlass(i*3+j)}
+ }
+ Lights.room(i)
+ assert(app.innerHTML.includes('Lights.playTray('+(22+i)+')'))
+ assert(!/packetTile|Check shelf|See clues|Sort the packets/.test(app.innerHTML))
+ const previous=Pavilion.render(d.lights)
+ solveGlass(22+i)
+ assert.notEqual(Pavilion.render(d.lights),previous)
+ assert(d.lights.done.includes(i));verify()
+ assert(!d.lights.trays.includes(22+i))
+}
+assert(!Lights.morning(d.lights));assert(Lights.canPlay(21))
 solveGlass(21);assert.equal(total(),250);assert(Lights.morning(d.lights));Lights.dawn()
 assert(app.innerHTML.includes('Christmas morning'))
+assert.equal(d.lights.trays.length,22);assert.equal(d.lights.done.length,8)
+for(const id of [0,22,29,21])solveGlass(id)
 const complete=JSON.parse(JSON.stringify(d))
-complete.lights.orders[7].reverse();assert.throws(()=>G.checked(complete))
+const priorOrder={...complete,lights:{...complete.lights,orders:{...oldOrders},drafts:{21:complete.lights.drafts[21]}}}
+const migrated=G.checked(priorOrder)
+assert(Lights.morning(migrated.lights));assert.deepEqual(migrated.lights.done,d.lights.done)
+assert.equal(Pavilion.render(migrated.lights),Pavilion.render(d.lights))
+assert(!('orders' in migrated.lights));assert.deepEqual(G.checked(migrated),migrated)
+priorOrder.lights.orders[7]=priorOrder.lights.orders[7].slice().reverse()
+assert.throws(()=>G.checked(priorOrder))
+const unfinished={...priorOrder,lights:{...priorOrder.lights,trays:Bloom.range(21),done:complete.lights.done.slice(0,7),drafts:{}}}
+const frameSave=G.checked(unfinished)
+assert.equal(frameSave.lights.done.length,7)
+assert(!('orders' in frameSave.lights))
+assert(Lights.open(frameSave,7))
+assert(!Lights.morning(frameSave.lights))
+complete.lights.done.push(1);assert.throws(()=>G.checked(complete))
 complete.lights={...Lights.empty(),trays:[21]};assert.throws(()=>G.checked(complete))
 d=G.empty();hub(2)
-for(const limit of [35,12,5,8,6])assert(app.innerHTML.includes('0 of '+limit+' found'))
-for(let i=0;i<5;i++){journalPage(i);assert(!$('panel').innerHTML.includes('Ruby chard'));assert(!$('panel').innerHTML.includes('Clockwork'));hide()}
+assert(!/Glass ornaments|Dinner dishes/.test(app.innerHTML))
+for(const limit of [35,12,5])assert(app.innerHTML.includes('0 of '+limit+' found'))
+for(let i=0;i<3;i++){journalPage(i);assert(!$('panel').innerHTML.includes('Ruby chard'));assert(!$('panel').innerHTML.includes('Clockwork'));hide()}
 `)
-console.log('8/8 ordering puzzles have one solution. All 28 clues necessary. 305/305 puzzles passed.')
+console.log('30/30 gazebo Bloom trays played, all eight new drafts resumed, replay and migration of earlier glass progress passed.')
 
 // The challenge screens, replay and install guide all use the shipping renderers.
 run=runtime()
@@ -368,7 +442,6 @@ assert(cover().includes('data-facade="full"'))
 table()
 assert(app.innerHTML.includes(yard))
 const finished={...oldWinter,done:Bloom.range(8),trays:Bloom.range(22)}
-finished.orders[7]=Lights.solve(7)[0]
 const positions=html=>Array.from(html.matchAll(/left:([0-9.]+)%"><span aria-hidden="true" class="bauble/g),m=>Number(m[1]))
 const front=positions(Pavilion.render(finished)),back=positions(Pavilion.morning(finished))
 assert.equal(front.length,7)

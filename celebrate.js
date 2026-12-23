@@ -37,25 +37,26 @@ function showWin(first=true,skip=false){
   old=Rooms.render(i,before);art=Rooms.render(i,now)
   progress=now[j];size=5
   part=progress===5?crop+' gathered':crop+' · '+progress+' of 5 trays'
-  caption=progress===5?gatherings[i*5+j]:G.name(t)+' · '+['','First shoots','Young plants','Filling out','Ready to pick'][progress]
+  caption=progress===5?gatherings[i*5+j]:G.name(t)+' · '+['','First shoots','Young plants','Filling out','Almost ready to pick'][progress]
  }else if(t[0]==='p'){
   old='<div class="relic">'+construction(i,n-1)+'</div>';art='<div class="relic">'+construction(i,n)+'</div>'
   part=buildNames[i].split('|')[n-1]+' added'
   caption=G.name(t)+' · '+n+' of '+m+' pieces'
-  if(i===10&&n===9)caption='We pour water into the top to help the pump draw water from below.'
-  if(i===1&&n===4)caption='The overhang shelters an open ledge for a robin’s nest.'
+  if(i===10&&n===9)caption='A splash of water at the top primes the pump.'
+  if(i===1&&n===4)caption='There’s a sheltered spot under the eaves for a robin’s nest.'
  }else{
   old='<div class="relic">'+discovery(i,n-1)+'</div>'
   art='<div class="relic">'+discovery(i,n)+'</div>'
   part=finds[i][n-1][0];caption=n===m?'Discovery complete':n+' of '+m+' hidden trays'
  }
+ const bump=first&&total()===125&&t[0]!=='s'&&!d.cellar.door
  const dest=d.pending?'Follow the footprints':finished?'See reward':t[0]==='w'&&progress===5?'View map':'Next tray'
  const back=t[0]==='w'?'Map':t[0]==='p'?'Projects':'Journal'
  const heading=!first?'Tray replayed':d.pending?'The garden is complete':n===m?'Set complete':progress===size?'Harvest ready':'Tray complete'
  const dots=Bloom.range(size).map(j=>'<i class="'+(j<progress?'lit ':'')+(j===progress-1?'earned':'')+'"></i>').join('')
  // Repaint the solved controls behind the dialog. Closing it stays on the tray.
  paint()
- modal(heading,'<div class="winBox '+(fast?'fast':'')+'"><div class="gain">'+old+'<div class="arrive">'+art+'</div></div><div class="stamp">'+dots+'</div><div class="result"><h2>'+part+'</h2><p>'+caption+'</p>'+(first?'':'<small>Already earned. Your harvest is unchanged.</small>')+'</div><div class="actions">'+(dest==='View map'?'':btn(back,t[0]==='w'?'groupView(group)':t[0]==='p'?'hub(1)':'hub(2)'))+btn(dest,'hide();advance()','primary')+'</div>'+(t[0]==='w'&&progress===5&&!d.pending&&!d.lights.done.includes(i)?Lights.entry(i):'')+btn('See solved tray','hide()','flat')+btn('Pass tray','packetMenu()','flat')+'</div>')
+ modal(heading,'<div class="winBox '+(fast?'fast':'')+'"><div class="gain">'+old+'<div class="arrive">'+art+'</div></div><div class="stamp">'+dots+'</div><div class="result"><h2>'+part+'</h2><p>'+caption+'</p>'+(first?'':'<small>You’ve already earned this reward.</small>')+'</div><div class="actions">'+(bump?'<div class="looseBoard"><p>Something rattles under your boot. The floor by the broom sounds hollow.</p>'+btn('Investigate','Cellar.visit(0)','primary')+'</div>':'')+(dest==='View map'?'':btn(back,t[0]==='w'?'groupView(group)':t[0]==='p'?'hub(1)':'hub(2)'))+btn(dest,'hide();advance()','primary')+'</div>'+(t[0]==='w'&&progress===5&&!d.pending&&!d.lights.done.includes(i)?Lights.entry(i):'')+btn('See solved tray','hide()','flat')+btn('Pass tray','packetMenu()','flat')+'</div>')
  if(!fast&&d.sound)[60,64,67,72].forEach((note,k)=>tone(note,.9,.04+k*.19,.04))
  else if(d.sound)chime()
 }

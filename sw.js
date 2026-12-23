@@ -1,51 +1,66 @@
-const edition="1.4.8",historyNotes=[{"version":"1.4.8","items":["Offline setup keeps files it already saved if the connection drops.","Game updates can now repair the offline copy and show which file needs attention."]},{"version":"1.4.7","items":["The spiral tart recipe now shows fifteen ribbons of zucchini, yellow squash and carrot folded together."]},{"version":"1.4.6","items":["Open the spiral tart recipe to see the new pile of freshly shaved vegetables."]},{"version":"1.4.5","items":["Take another look at the folded ribbons, the cut tart and Steve and Shari’s plates at dinner."]},{"version":"1.4.4","items":["Follow the vegetable ribbons from the mandoline to the spiral inside each slice of tart."]},{"version":"1.4.3","items":["See the same greenhouse, garden paths and kitchen door from the title, dinner table and gazebo.","Look for the trellis, strawberry basket and a familiar roof in the moon garden.","Bring in fresh carrots and roast them with parsnips and potatoes.","Share the wok-seared beans and peas, then find the pickles and relish on the menu.","The spiral tart gets one scene at dinner. Open its menu page to see how we made it."]},{"version":"1.4.0","items":["Gather a crop to find Seven lights. Solve 21 new Bloom trays and sort seven seed shelves to furnish the gazebo.","After dinner, arrange the seven ornaments and light the last Bloom tray with all four rules.","Listen to Snowfall and the Winter Waltz with piano, strings and sleigh bells.","See the lantern and snowy woods around the greenhouse.","Find Classic Bloom by its little bench and see more of each bed behind the markers.","Browse the journal by category and see how many entries you’ve found."]},{"version":"1.3.0","items":["Step inside and choose any of four rooms or the classic potting bench.","Try a lesson whenever you like. Go straight back to the greenhouse from a tray.","Plant in a steadier bed of cocoa soil with softer dividers.","Switch music on from the main screens and hear longer arrangements."]},{"version":"1.2.0","items":["Play the whole garden offline, including the holiday dinner.","See what changed before restarting for an update.","Check offline readiness and read past updates in Settings."]},{"version":"1.1.0","items":["Find rooms on seed packets and spot finished trays by their sprouts.","Add the greenhouse to your Home Screen with a four-step guide.","Open Kevin’s letter at the dinner table."]},{"version":"1.0.0","items":["Grow seven rooms, restore twelve projects and uncover five secrets.","Revisit each harvest in the journal and follow it to dinner."]}],fingerprint="295c59ad9e46d1bb",files={
+const edition="1.6.3",historyNotes=[{"version":"1.6.3","announceOnly":true,"items":["Music now plays through the built-in player on iPhone and iPad.","If the music stops after a call, tap the music note to start it again.","If you still can’t hear the game, open Settings and tap Restart audio."]},{"version":"1.4.8","items":["Offline setup keeps files it already saved if the connection drops.","Game updates can now repair the offline copy and show which file needs attention."]},{"version":"1.4.7","items":["Refined the vegetable illustrations."]},{"version":"1.4.6","items":["Updated the texture and shape of sliced vegetables."]},{"version":"1.4.5","items":["Adjusted highlights and shadows in the food artwork."]},{"version":"1.4.4","items":["Refined the vegetable ribbons."]},{"version":"1.4.3","items":["The garden paths now line up across views.","Look for the trellis, strawberry basket and a familiar roof in the moon garden."]},{"version":"1.4.0","items":["Listen to Snowfall and the Winter Waltz with piano, strings and sleigh bells.","See the lantern and snowy woods around the greenhouse.","Find Classic Bloom by its little bench and see more of each bed behind the markers.","Browse the journal by category and see how many entries you’ve found."]},{"version":"1.3.0","items":["Step inside and choose any of four rooms or the classic potting bench.","Try a lesson whenever you like. Go straight back to the greenhouse from a tray.","Plant in a steadier bed of cocoa soil with softer dividers.","Switch music on from the main screens and hear longer arrangements."]},{"version":"1.2.0","items":["Play the whole garden offline.","See what changed before restarting for an update.","Check offline readiness and read past updates in Settings."]},{"version":"1.1.0","items":["Find rooms on seed packets and spot finished trays by their sprouts.","Add the greenhouse to your Home Screen with a four-step guide.","Find a personal letter from Kevin."]},{"version":"1.0.0","items":["Grow seven rooms, restore twelve projects and uncover five secrets.","Revisit each harvest in the journal."]}],fingerprint="9dc7f2007a1d5e0c",files={
  "app.webmanifest": "0076408ec394ac39b74836ad7976e0eb966b8e8f6304072e1acc38477f319355",
  "assets/Caveat_700Bold.ttf": "b42cc772f3528d9150c29d6051e2ed3fd472ad4e584c73fe1500ee628d6b1ac0",
  "assets/Nunito_400Regular.ttf": "b0885056b60511b29aa9f69198055fe3bad13e76ec8a9b9e37cd61da7b4ee1e5",
  "assets/Nunito_700Bold.ttf": "ad443e47990c5fc4b263693b3018b7807868263b8c42ccb1115e030158931960",
  "assets/appicon.webp": "4cfd4f20a6c1bbffe92afcc06d5b702277a049afc1f6821190341d3719672033",
+ "assets/archway.webp": "3eac52e4aaf4d447baab1cc06bc1ff9dae84120521ae8c1c615728d1a3eda413",
  "assets/barea.webp": "6736eff38c8b388d739a376de5fb6ff96ca53c0f1bbdf6589f82713bf6206a05",
  "assets/bareb.webp": "8cb52170bece1d4bf46dfa1e3fd95c28f64662cbab33639d96cc56d71efccdd8",
  "assets/basket.webp": "3c925f25756dca5abd5a143a494f2d274b59ee629c8b8c327f05bee8d13d29ef",
  "assets/baskets.webp": "cc82b3bdfcf526a4dcd179644dc35f3475ca931ecaf6c3df86ece853b276a792",
  "assets/bean.webp": "f719cd2ed46031edc2b2d64574843277c4d25dfddc88f180645d26fa906f6548",
+ "assets/benchwood.webp": "35f6a406d1a7080e296034f12251dae5984f7a599981745c9466091cf70d3fca",
  "assets/biscuit.webp": "44d0eed3f48970218d284d9be98e892283950f5016f2de08df5a98bcf644175f",
  "assets/border.webp": "428a46908df60581212add2b84172a87da647ba9e8ab6c65a8d75186596499fe",
+ "assets/candlelight.webp": "bd940ecc1a11f67d84906803a8483c173b3283512b7a7116a4203ee6889c54c4",
  "assets/carrotleaf.webp": "39525d58a5837d4f7f5650594c9ac074f45d9435a977aacf0eae3f05482b6ab2",
+ "assets/clutter.webp": "00b65ff359269ef5401b6a847a0c6197f5183cff2afc64dcaa16542db5170ed6",
  "assets/cocoa.webp": "da8c3b45431ecbc00ae39f53e3ad5fe2729ca21769a86900701f2a8ec1ecaef2",
- "assets/cold.webp": "da6b9aa5c361c021b9e367b318b68ee17583084554e5fe38b2f7410196380031",
+ "assets/cold.webp": "e376080a57911af8fc24453945b32912e4787fe9cff6b72f381b2ce0bca2d8b8",
  "assets/dawn.webp": "b2823155bec5ae2aade9ecbe1ac75ba1063847e96b87bd2c7dcb0620ee48c725",
  "assets/drops.webp": "3ca0eee042693ab3b93945cfef868cd2b0d228cff68445233524b5442e3b3ced",
  "assets/envelope.webp": "b850aca9670ee89a37907ea63a2b3ee7ef272b31c74cc03e04ffd61f1bb9ca46",
  "assets/festoon.webp": "95cd478fb2176067c8c663082be42c1489b74f99aa6a13ace8254ac911303b0c",
  "assets/first.webp": "578173524cfbbac93cc8b7bf1d957d8b6229fabd40daf5806ec9eeefd37d3b37",
+ "assets/forgotten.webp": "cda34771958e9f8ca09bed11320ba492aa64026bedd61bb7a7e646cc307f0f36",
  "assets/frost.webp": "71f979221617a8fdcbdd4fba0fe1230da9e94bc4561a6351d7cf21d1d4a69cf0",
  "assets/furniture.webp": "9c8273bdf672c22ddd7e29b684ed4f05cd88d06397645419e03e9c012004d3f7",
  "assets/garden.webp": "f10cc937406c1fa100eca3338661e4d5cd7ae0bd959d5e071f7fafa1e992576c",
+ "assets/garland.webp": "23a954cbbbfcde2e4b46871bf6ffb260e64f4044709284384eb464e310531605",
  "assets/gazebo.webp": "43993e51ee9663f24b1d4726ffccdfba394ab03105774a13743a44d664a665c8",
+ "assets/greeting.webp": "ecac11de300075fe1cb7fd01ef1020fb9ebd866f08686929e500eb7f84892f5c",
  "assets/half.webp": "cf5414cb58cd89b083a7390f3a961c64435cafa642d5b94d7564693e277afdd4",
  "assets/herb.webp": "c53a23472b0380923aca223a54cf3063431a34cbae3d42f1ffaf2895d7ef87f0",
  "assets/icon-180.png": "44267d65c930f1c5ad8a5c4e9ff7db6d3cb4d3af0a84c9ebf790f924f8f5cbe1",
  "assets/icon-192.png": "5906516cc39b2451f6fd30272a7cb60d15174c8e061c20f02369d0e0f2537f86",
  "assets/icon-32.png": "933d08f0e7d11f5e953133c9716f45971971531cbfbd28f52bc9dbee16c5c6d5",
  "assets/icon-512.png": "3d9959e2e273755dd5a5970faec15d6257a7f5777dad6d21e9f4eccb3b467433",
- "assets/inside.webp": "ce8f1f25037ebe5749a196b1d21a8be772d2a1fc21e89b80dbd06ac5b64108a6",
+ "assets/inside.webp": "409780ceb622baab467e823a6fa02305a105e792c39888b1c67cf66dd3017f44",
  "assets/jam.webp": "8a61488981683c1652f09fa3adf371acdb04742d3cd517b0718f541b0cface34",
  "assets/kitten.webp": "30d19abe8b1c1568141428e3414653bb3daf6f0d818d923ee001803a5bda62e5",
  "assets/lights.webp": "21a634a6d42775e52c358fdfcaa270c5f49bb01525a9d0e4f0500f66d5b4f2b5",
  "assets/mida.webp": "d0172ad8092fe87d998abf8ce333a2663f7ec53e4702f62ce0c995ec0089472e",
  "assets/midb.webp": "84b8a0b9163332e38e6fa975a63fd0061b82a7e57e72dd8fcb30f710e5d12f00",
+ "assets/nightcap.webp": "0f1351bae4ebc33f5668cbca7b4772b7605f592ee5353a86844635173ba8b74c",
  "assets/north.webp": "bc3b925681243720dbfbc188557099184d322c9dc2a50d7224d87c14b3d01a40",
+ "assets/oak.webp": "63380990be7a528cb46ec6d86dbf80144d7a0438b8fadd9c44fd7e067ac1845f",
+ "assets/orchard.webp": "5a9814ec820495b222ca3b9300ee31c751eeb0cf15d3a92a59a5bfa025a3de08",
  "assets/oven.webp": "7c177e5f3183c684d970b9cacbce61269a18b0a72678d9e69ce08261a66e4b75",
  "assets/parts.webp": "6e945cdd0e2982ccceea8935515a5b2b71c7d0c6cb0be083d3cc95ab1b4fbca0",
  "assets/pine.webp": "e433dd920de12c0498fbf8f91000ca4abfb5f3fb79ae90ee43dcc0b307862f12",
  "assets/plated.webp": "16837413d3913390bd55da4bf02244191663fa89b764b7453894499f7ea96945",
+ "assets/polished.webp": "c5533812095d7fc9a1d66e0634aabab81745681256ae382f92e40e8427e22797",
  "assets/projects.webp": "64a63bef381720ad1b840eb518d9af3017c9855961009bbb4ce8389333ce0a74",
+ "assets/recess.webp": "64a1e119239afe58b1842bbee5864a7b7539ba6a4a8e1badebc3d647ad73b302",
+ "assets/repaired.webp": "1e333e9ccabdef68709d44882024efd405555a166957b16547ca53ca195215ac",
+ "assets/reserve.webp": "2da89c3b6c98da990561574b7b66daeab36ae3aff9bedb71a695cc3c217b8259",
  "assets/ricotta.webp": "29c6fe6f0c9e802f3ad86ed0e4d7a89020006aa1735e5f3c8056ffff2fd55c63",
  "assets/robin.webp": "8a1d4d9d423c1871a6c3f6e8b2254ccf92f48e41726ecb333e63a2605798346e",
  "assets/rolls.webp": "06cde361e55e624c95bf0c4a52e46f50b6445992748f156137ab6342cfdfd7c9",
  "assets/rooms.webp": "cfa7e9c95f70c53ddff79a65eaf073c8510dc3af428ea983e34dc0572af7a5b9",
  "assets/roots.webp": "3fca7bb5a229b5e2902d83e3b72e9277aa35089d1755a75705dcdad5530093a0",
+ "assets/sacking.webp": "6441e94beeb37eab16725b7906739a109dd5130837b83bb7b83dac22c7088623",
  "assets/salad.webp": "57ba95e90c96e001fc6e0e47d1c104a63ebe024b95b376458bfd49df1bab3f7a",
  "assets/second.webp": "a654bb318d2ff3647cc4f36e6a57b4cc0b1b249a48b8ab618225daf5c67b36dc",
  "assets/sides.webp": "8469180d663b0f650633964b737b640a4e89d5e1d1ffdf2d518f3996972fb542",
@@ -57,39 +72,53 @@ const edition="1.4.8",historyNotes=[{"version":"1.4.8","items":["Offline setup k
  "assets/stake.webp": "fa32d7edc0a21276800feeddc006c7e705ed5d5d74b9fe5405c5979c21467608",
  "assets/starts.webp": "7400d0eff5583e8ac8d5723b08306bf098e9da15259eafbe66eb01b6f4b643ac",
  "assets/supper.webp": "0dbe8590534e1461064aa2a42fa7d4e7421fb4a82c796aeb6f71f5c7e576075a",
+ "assets/toast.webp": "71cfc03ca35023a095b534246526194dcd212be737a15158c694900e688a9f6b",
+ "assets/trapdoor.webp": "6cf4ef1b453f0a7baff7553f52798cd9ded47cec90acbdd808055f85f5d5d8a3",
  "assets/twigs.webp": "544fe13d77e5e8eedefbd61507f51292421d0b4bd5c7b4f15794ea0278aa69dd",
+ "assets/vestibule.webp": "18a67317b03dbe1641d7cef65e03392eca1cf8067028c6d6ab28abda41ee24b0",
  "assets/winter.webp": "88f9a5fc11d9cc08dda36a6113c643678d7d0f1b2929e606df500dc7b8320854",
  "assets/woodland.webp": "a1ae86e06110efb77e8b112dabb751af651b88bac38f294704591c79c3a1c360",
  "assets/younga.webp": "8084ff2c6a23266357e47ec5d170761015f478c2534e5d75e88fe2e4200d0e44",
  "assets/youngb.webp": "6d4bcbe3520dad0b25be1a5034418f49c57cd4175a28fdcdb3026313a2e986fd",
  "boards.js": "55cc6ff0401ef8328819eda5d2336abe15ebb69c82c03ddcb8b499c7806c1245",
- "celebrate.js": "cd9b8a2a797eb521ae62683633b429d87bba9c54cf20605fd7b115a1aef91d54",
- "changes.js": "9b78a15271618f0bb9fcc20bafb22e8a21a82ed90838b33e6da3ac50f43d8730",
+ "celebrate.js": "08a66337f75c8167decc87c1f42b7c7d4c11c7152d591b13d5db37ebc58bc015",
+ "cellar.js": "892f9203ba63cf64cbcba71fee692525ab97684de9b4dfc67cdff55e89a15c72",
+ "changes.js": "d38a2a947182db5510860debb61d289259d397d8da3494f77b17abbea973e811",
  "checkpoint.js": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083",
  "craft.js": "293e3253c5f84b51938bf27e6d38b0db45b372b9d80e065266b8598251e4e0ab",
- "data.js": "5493d146cc6ad64a70645a129c22a309c28e2d10cb8aa87651f23e003a3fd7e2",
- "game.js": "3165bea8253efdbc6e52fc5829f44c27280610f966f2a55d740b5a366d11bc98",
- "gazebo.js": "275220a4b431f973a0908f611edc22d72116e1389402eeb51f28efda1b445d8c",
+ "data.js": "ba2149dc1d4a320fcb8dc4ad6dbd61370877d84e0700bf834641407b79c71243",
+ "dispatch.js": "e93d4d4e1635f81fb4afed5d601a26cd3ec2e8d3010337effa495a1b2ca82688",
+ "game.js": "5d72a5a145df6d5d894a05332dd0f568ec4728fff9a8f813db4e7541d92b3d8e",
+ "gazebo.js": "678f125bbb5a252984767014836ce1d8111817aa97dbcd59379b342da0b6b260",
  "glass.js": "dbc0b12e2b18b367d6b60e837def459bf8ee8e07cd57bfc62e56dd73767ef394",
- "harvest.js": "39ecda345d605d68ba1c322d04bab413f21c8ca5b88ec482d04d04460d608c29",
- "index.html": "d68ae909b5403c51280e25a29d34056650a4a6650e3861653b63e304191b464d",
- "install.js": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6",
- "journal.js": "08328ec0cbb08ccf1df954467f11aeb9fe3d2d0c6beccc297b06a3955d92d12e",
- "lessons.js": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a",
- "lights.js": "70c34a7928f4f3f4cef6a5202fefd6d6cd1a93f777145fb6c394fa8caf1605aa",
- "logic.js": "66422b786971870dcc11d0c8212fa40823f30dc9fcb54f0fd18df0d9ee9f8065",
+ "harvest.js": "3716b16a9f4d513554547f8baf664568765707128481c56362eb6619a734187d",
+ "harvestmusic.js": "d10bc7a8cf2654180e6d1a8afd277a40021378b7280e6f2583b1805442ddca68",
+ "index.html": "ff461be7dd27ec3e8593b60fd05e6557dcc40b0a67267cb46dc4ce7b358a0f7f",
+ "install.js": "31ecb5d17ca889f260ace79e3b0b68a81b975b1ffc957f16adebaf3fffe9c9f7",
+ "journal.js": "89cb6d46720f99ecd48cb470a6468ea643f06eaa729a3989fa35a9900ea331aa",
+ "lessons.js": "ed9f5d5fb2a404349abe7b29a69c787692b3b204cc683b1c06dd4e511afc979d",
+ "lights.js": "598712b6bddbc59bb56a14addc1a436a4a024449f17dd34d4522d58ec4a5982a",
+ "logic.js": "1a3134a4aae793ab82f98a722cd14765f85244b8becb3994c95235e4c77cc11f",
  "maps.js": "fbe61a5902939cf5858c382cdfc236eebe7509860805401c63657a734cf3b602",
- "music.js": "07f352505debf30a24229ee2cb93a55af6bc37a4c05c55c5b961b8fd4b7d9cce",
+ "music.js": "d68d036ad6684a850db4238ecfd0f4262cca47e46244f6bfb9dc45f244b68898",
  "outlines.js": "19724dbe3e52209bc1f045a6fcb88946996a764b34e40360429a9c344ba00720",
+ "rail.js": "56cc997981d7d217f74a48fbea08d11d81a9ab3bb4c81a7dcdde340720295da0",
  "recordings.js": "2661cfd3b8fb2fc97b0a227aa1d46f58868eed0ad7fc68f2056df131237a6539",
- "scene.js": "e4cd87cad73e51b372e59183052fd955ee832203d1af8141057c6597d833bce5",
- "style.css": "e270de8fb81610080266afcdac7f0eb5bf213b6fff1119417574472ff7e4fa68",
- "supper.js": "bafb4a5bc765a9a60fa6c85f5fe88fa0af045c84dbc6f23d5983fb896e7e5935",
- "updates.js": "304e3413de7dae135da2c245e8f6e579f5ea161d6e60c312a74ad291fd100bd0",
- "workshop.js": "1561a49aa98334695e1e1f19104e883835378ad8c564291d7558aec7b8d1d000"
+ "scene.js": "24221f63b2c580a9e37be1619da33bf4c6232c945d6d6d9b7ed9f815164b6251",
+ "secret.js": "61ffeb524863c6a017447553559a208af847908da0a0937742636899c5264131",
+ "style.css": "a9c0b752a7be040a9ac90035986a93690ea81d313325271d8bbf541936f9d3c0",
+ "supper.js": "95b84210b650b0287e24fe49fce434547c9d60ce054ebafabec964abcced31ea",
+ "thaw.js": "cbcf2ecb67b8d7beed6f1013ec6914774e2f293e991b347aeb77dbcbd3e00c63",
+ "updates.js": "fd56d5e5755276645b1b3b7caa998f8c4c75adacb8cd2e89b50b508c58b3bf55",
+ "vault.js": "2bec3c637a562beb4c11d1450a4d9c5ac1882efc722ef036740015c04d54ee44",
+ "works.js": "116a44620f3c790653406ac80ad52f1f1babf8fc9172ae783be9304c09162ee2",
+ "workshop.js": "d2646c60d5af4972350c707d8c9acc207f59e82b040605b0f5ac0fe17077b526"
 };
-const entry="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#07142b\"><meta name=\"version\" content=\"1.4.8\"><title>Steve &amp; Shari’s Winter of Blooms</title>\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Winter Blooms\">\n<link rel=\"manifest\" href=\"./app.webmanifest\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"assets/icon-180.png\">\n<link rel=\"icon\" sizes=\"32x32\" type=\"image/png\" href=\"assets/icon-32.png\">\n<link rel=\"stylesheet\" href=\"style.css\">\n</head><body>\n<main id=\"app\"><div class=\"notice\">Opening the greenhouse…<br>If this stays here, reopen the game with its art and puzzle files. <button onclick=\"location.reload()\">Try again</button></div></main>\n<div id=\"overlay\" hidden><section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialogtitle\"></section></div>\n<aside role=\"status\" id=\"warning\" hidden>Saving is unavailable. Use a backup in Settings before leaving.</aside>\n<script src=\"recordings.js\"></script>\n<script src=\"music.js\"></script>\n<script src=\"logic.js\"></script><script src=\"boards.js\"></script><script src=\"glass.js\"></script><script src=\"gazebo.js\"></script><script src=\"lights.js\"></script><script src=\"data.js\"></script><script src=\"scene.js\"></script><script src=\"outlines.js\"></script><script src=\"maps.js\"></script><script src=\"lessons.js\"></script><script src=\"harvest.js\"></script><script src=\"celebrate.js\"></script><script src=\"journal.js\"></script><script src=\"workshop.js\"></script><script src=\"craft.js\"></script><script src=\"supper.js\"></script><script src=\"install.js\"></script><script src=\"changes.js\"></script><script src=\"checkpoint.js\"></script><script src=\"updates.js\"></script><script src=\"game.js\"></script>\n</body></html>\n";
+const entry="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#07142b\"><meta name=\"version\" content=\"1.6.3\"><title>Steve &amp; Shari’s Winter of Blooms</title>\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Winter Blooms\">\n<link rel=\"manifest\" href=\"./app.webmanifest\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"assets/icon-180.png\">\n<link rel=\"icon\" sizes=\"32x32\" type=\"image/png\" href=\"assets/icon-32.png\">\n<link rel=\"stylesheet\" href=\"style.css\">\n</head><body>\n<main id=\"app\"><div class=\"notice\">Opening the greenhouse…<br>Still waiting? Try again, or reopen the game while you’re online. <button onclick=\"location.reload()\">Try again</button></div></main>\n<div id=\"overlay\" hidden><section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialogtitle\"></section></div>\n<aside role=\"status\" id=\"warning\" hidden>We couldn’t save your garden. Before you leave, open Settings and tap Save a copy.</aside>\n<script src=\"recordings.js\"></script>\n<script src=\"harvestmusic.js\"></script>\n<script src=\"thaw.js\"></script><script src=\"music.js\"></script>\n<script src=\"logic.js\"></script><script src=\"boards.js\"></script><script src=\"glass.js\"></script><script src=\"gazebo.js\"></script><script src=\"dispatch.js\"></script><script src=\"lights.js\"></script><script src=\"vault.js\"></script><script src=\"works.js\"></script><script src=\"rail.js\"></script><script src=\"cellar.js\"></script><script src=\"secret.js\"></script><script src=\"data.js\"></script><script src=\"scene.js\"></script><script src=\"outlines.js\"></script><script src=\"maps.js\"></script><script src=\"lessons.js\"></script><script src=\"harvest.js\"></script><script src=\"celebrate.js\"></script><script src=\"journal.js\"></script><script src=\"workshop.js\"></script><script src=\"craft.js\"></script><script src=\"supper.js\"></script><script src=\"install.js\"></script><script src=\"changes.js\"></script><script src=\"checkpoint.js\"></script><script src=\"updates.js\"></script><script src=\"game.js\"></script>\n</body></html>\n";
 // Each generated worker includes the exact entry page and verified file inventory.
+// Keep the archive in Settings. The updater can announce just this release,
+// including on older clients that render the incoming notes verbatim.
+const announcement=historyNotes[0].announceOnly?historyNotes.slice(0,1):historyNotes
 const scope=self.registration.scope
 const prefix='winter-blooms:'+scope+':'
 const name=prefix+edition+'-'+fingerprint
@@ -205,7 +234,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  await self.clients.claim()
- await tell({kind:'ready',historyNotes})
+ await tell({kind:'ready',historyNotes:announcement})
  const obsolete=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name)
  for(const old of obsolete.slice(0,-1))await caches.delete(old)
 })()))
@@ -215,7 +244,7 @@ self.addEventListener('message',event=>{
  event.waitUntil((async()=>{
   if(!repairJob)repairJob=prepare(false).catch(async e=>{await failed(e);return false}).finally(()=>{repairJob=null})
   if(await repairJob===false)return
-  if(event.source)event.source.postMessage({winter:true,edition,kind:'ready',historyNotes})
+  if(event.source)event.source.postMessage({winter:true,edition,kind:'ready',historyNotes:announcement})
  })())
 })
 self.addEventListener('fetch',event=>{

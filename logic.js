@@ -5,9 +5,10 @@ const rootMap=b=>b.c.map((v,i)=>v?i:-1)
 function graph(n){
  return range(n*n).map(i=>[i-n,i+n,i%n?i-1:-1,i%n<n-1?i+1:-1].filter(j=>j>=0&&j<n*n))
 }
-function setup(b,mask=15){
+function setup(b,mask=31){
  const n=Math.sqrt(b.c.length),ids=range(b.c.length),roots=ids.filter(i=>b.c[i])
  const wall=mask&1?b.wall:null, sun=mask&2?b.sun:null,row=mask&4?b.row:null,pair=mask&8?b.pair:null
+ const tip=mask&16?b.tip:undefined
  const adj=graph(n).map((a,i)=>a.filter(j=>!(wall&&wall.includes(i)&&wall.includes(j))))
  function linked(g){
   const reached=new Set([g[0]])
@@ -15,13 +16,17 @@ function setup(b,mask=15){
   return reached.size===g.length
  }
  function constraint(r,g,full){
-  if(r===row&&!g.every(v=>v%n===r%n)&&!g.every(v=>Math.floor(v/n)===Math.floor(r/n)))return 'This seed needs a straight row or column.'
+  // Test the whole plant. The second connection can appear when growing
+  // beside an occupied tip as well as when filling the marked cell itself.
+  if(tip!==undefined&&g.includes(tip)&&adj[tip].filter(i=>g.includes(i)).length!==1)
+   return 'The root tip needs exactly one neighbor from its own plant.'
+  if(r===row&&!g.every(v=>v%n===r%n)&&!g.every(v=>Math.floor(v/n)===Math.floor(r/n)))return 'This plant can’t turn. Stay in one row or column.'
   if(sun){
    const light=g.filter(i=>sun.spots.includes(i)).length,target=+sun.seeds.includes(r)
-   if(light>target)return target?'This plant already has sunshine.':'Save the rays for a sun seed.'
-   if(full&&light!==target)return 'This seed still needs a patch of sunlight.'
+   if(light>target)return target?'This plant already has its sun patch.':'Only a sun seed can grow here.'
+   if(full&&light!==target)return 'One of the sun seeds still needs a sun patch.'
   }
-  if(full&&pair&&g.includes(pair[0])!==g.includes(pair[1]))return 'One plant needs to reach both leaves.'
+  if(full&&pair&&g.includes(pair[0])!==g.includes(pair[1]))return 'Both green diamonds must belong to the same plant.'
   return ''
  }
  const group=(a,r)=>ids.filter(i=>a[i]===r)
@@ -32,11 +37,11 @@ function setup(b,mask=15){
  function tryMove(a,r,i){
   if(b.c[i])return 'Choose an empty square to grow into.'
   const own=a[i]
-  if(own>=0)return linked(group(a,own).filter(j=>j!==i))?'':'That sprout connects others. Remove an end sprout first.'
+  if(own>=0)return linked(group(a,own).filter(j=>j!==i))?'':'That sprout connects two parts of the plant. Remove a sprout at the end first.'
   if(!roots.includes(r))return 'Tap a numbered seed first.'
   const cells=group(a,r)
-  if(cells.length>=b.c[r])return 'That plant is full. Try another seed.'
-  if(!adj[i].some(j=>a[j]===r))return wall&&wall.includes(i)&&wall.some(j=>a[j]===r)?'Grow around the fence.':'Grow beside your plant. Corners don’t count.'
+  if(cells.length>=b.c[r])return 'That plant is in bloom. Try another seed.'
+  if(!adj[i].some(j=>a[j]===r))return wall&&wall.includes(i)&&wall.some(j=>a[j]===r)?'Grow around the fence.':'Grow one square up, down, left or right.'
   return constraint(r,[...cells,i],false)
  }
  function solve(limit=2){
