@@ -11,18 +11,6 @@
   "digest": "ad443e47990c5fc4b263693b3018b7807868263b8c42ccb1115e030158931960",
   "path": "v1.1.0/assets/Nunito_700Bold.ttf"
  },
- "assets/appicon.webp": {
-  "digest": "d8cfffae557a39470340b5236156428dad6de8357e4b075e911bc7e0e355718e",
-  "path": "v1.1.0/assets/appicon.webp"
- },
- "assets/barea.webp": {
-  "digest": "896784a1ed9066dcb4e37433fcaca665a62b810a1c83f3e7ef3e19c452557c97",
-  "path": "v1.1.0/assets/barea.webp"
- },
- "assets/bareb.webp": {
-  "digest": "5a687b6fd0da45a56c80df224230f389e1270fe4e850c33ca24e9b3e283f8131",
-  "path": "v1.1.0/assets/bareb.webp"
- },
  "assets/baskets.webp": {
   "digest": "cc82b3bdfcf526a4dcd179644dc35f3475ca931ecaf6c3df86ece853b276a792",
   "path": "v1.1.0/assets/baskets.webp"
@@ -39,17 +27,9 @@
   "digest": "428a46908df60581212add2b84172a87da647ba9e8ab6c65a8d75186596499fe",
   "path": "v1.1.0/assets/border.webp"
  },
- "assets/caveat-license.txt": {
-  "digest": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
-  "path": "v1.1.0/assets/caveat-license.txt"
- },
  "assets/cocoa.webp": {
   "digest": "da8c3b45431ecbc00ae39f53e3ad5fe2729ca21769a86900701f2a8ec1ecaef2",
   "path": "v1.1.0/assets/cocoa.webp"
- },
- "assets/cold.webp": {
-  "digest": "70585525d3ff4b859889778e2e4194a779f8cbc80a3d954e69ca3f92bac4f073",
-  "path": "v1.1.0/assets/cold.webp"
  },
  "assets/envelope.webp": {
   "digest": "b850aca9670ee89a37907ea63a2b3ee7ef272b31c74cc03e04ffd61f1bb9ca46",
@@ -58,10 +38,6 @@
  "assets/festoon.webp": {
   "digest": "95cd478fb2176067c8c663082be42c1489b74f99aa6a13ace8254ac911303b0c",
   "path": "v1.1.0/assets/festoon.webp"
- },
- "assets/first.webp": {
-  "digest": "41f40df508640e6178ca6d67756a5d69428ab87e91df982043a46710d9d35082",
-  "path": "v1.1.0/assets/first.webp"
  },
  "assets/garden.webp": {
   "digest": "f10cc937406c1fa100eca3338661e4d5cd7ae0bd959d5e071f7fafa1e992576c",
@@ -75,26 +51,6 @@
   "digest": "c53a23472b0380923aca223a54cf3063431a34cbae3d42f1ffaf2895d7ef87f0",
   "path": "v1.1.0/assets/herb.webp"
  },
- "assets/icon-180.png": {
-  "digest": "fac0dd2f6d006f799cdc87b9d1151c37907cc11495d331d0db09d79698e57b62",
-  "path": "v1.1.0/assets/icon-180.png"
- },
- "assets/icon-192.png": {
-  "digest": "888d0542318befae411d11be9c0a3e9bfeadc4269c4010a365c9cebb4cb61940",
-  "path": "v1.1.0/assets/icon-192.png"
- },
- "assets/icon-32.png": {
-  "digest": "bad68bf8da79cf087c1b4cbef71ce0adc84f81de5a7b13edbbe41502965f100a",
-  "path": "v1.1.0/assets/icon-32.png"
- },
- "assets/icon-512.png": {
-  "digest": "14227a478c72b813d79670c1859d96f592b2decb959d993e08824aa7d69228b6",
-  "path": "v1.1.0/assets/icon-512.png"
- },
- "assets/inside.webp": {
-  "digest": "94ef6be06cb93c5862991ca000522e0d4cefbaa274339d43ee942e1522dfbdac",
-  "path": "v1.1.0/assets/inside.webp"
- },
  "assets/jam.webp": {
   "digest": "8a61488981683c1652f09fa3adf371acdb04742d3cd517b0718f541b0cface34",
   "path": "v1.1.0/assets/jam.webp"
@@ -102,18 +58,6 @@
  "assets/kitten.webp": {
   "digest": "30d19abe8b1c1568141428e3414653bb3daf6f0d818d923ee001803a5bda62e5",
   "path": "v1.1.0/assets/kitten.webp"
- },
- "assets/mida.webp": {
-  "digest": "7c9a7be7032c26c4c5db315b01b1d568af25fd85a80b2dc5eec8a66240f58de9",
-  "path": "v1.1.0/assets/mida.webp"
- },
- "assets/midb.webp": {
-  "digest": "8d3962072b62de4986d3f75057d5e043ac980c5af506176a2954e242ba36762a",
-  "path": "v1.1.0/assets/midb.webp"
- },
- "assets/nunito-license.txt": {
-  "digest": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
-  "path": "v1.1.0/assets/nunito-license.txt"
  },
  "assets/oven.webp": {
   "digest": "7c177e5f3183c684d970b9cacbce61269a18b0a72678d9e69ce08261a66e4b75",
@@ -143,14 +87,6 @@
   "digest": "cfa7e9c95f70c53ddff79a65eaf073c8510dc3af428ea983e34dc0572af7a5b9",
   "path": "v1.1.0/assets/rooms.webp"
  },
- "assets/second.webp": {
-  "digest": "f38f438682d9705ea51514cca7651412d45a39944ef62e7894bdc186a21ee346",
-  "path": "v1.1.0/assets/second.webp"
- },
- "assets/sides.webp": {
-  "digest": "18feff9ec57b11877b96a5ecb5128f7d4f1ff1b0dba919481104572f213e9abd",
-  "path": "v1.1.0/assets/sides.webp"
- },
  "assets/slate.webp": {
   "digest": "8c637300f6e74e2c34633039bf2be8d93f2dd44ee37b5bbfce8b95db3b713a50",
   "path": "v1.1.0/assets/slate.webp"
@@ -158,10 +94,6 @@
  "assets/slice.webp": {
   "digest": "20514fcb62eff0ea6279b79c4849ede6007e431de5a114650269f987a8a3c1d8",
   "path": "v1.1.0/assets/slice.webp"
- },
- "assets/slicer.webp": {
-  "digest": "ce4045553da9c9f5263c1148b648e7dd0bf1bf3ea609bd60c6cbc2099579725e",
-  "path": "v1.1.0/assets/slicer.webp"
  },
  "assets/sprout.webp": {
   "digest": "8e3eb1a253b9c6bc0203f589f5c80316c18ca4c2032b47aa469cb6c2ab69f2d3",
@@ -187,132 +119,228 @@
   "digest": "88f9a5fc11d9cc08dda36a6113c643678d7d0f1b2929e606df500dc7b8320854",
   "path": "v1.1.0/assets/winter.webp"
  },
- "assets/younga.webp": {
-  "digest": "e59fecfd1da4254b81e22b3fb12aa938c5f9c7d8b18a61c430efe0aa850ade1c",
-  "path": "v1.1.0/assets/younga.webp"
- },
- "assets/youngb.webp": {
-  "digest": "474f387231e80dd14ad54435f3bc0e9cd6b5ef3c809a95dde756bb4d3c45de23",
-  "path": "v1.1.0/assets/youngb.webp"
- },
  "boards.js": {
   "digest": "55cc6ff0401ef8328819eda5d2336abe15ebb69c82c03ddcb8b499c7806c1245",
   "path": "v1.1.0/boards.js"
- },
- "celebrate.js": {
-  "path": "v1.4.0/celebrate.js",
-  "digest": "cd9b8a2a797eb521ae62683633b429d87bba9c54cf20605fd7b115a1aef91d54"
- },
- "craft.js": {
-  "path": "v1.3.0/craft.js",
-  "digest": "412c1821fd774798131d637c908748aebbc3b67c502088a6986a6c50ce9ecaa4"
- },
- "data.js": {
-  "path": "v1.4.0/data.js",
-  "digest": "7fb459d876651a56bb6de433b53facde607466d8cd9514e025677a0c8a1ea985"
- },
- "game.js": {
-  "path": "v1.4.0/game.js",
-  "digest": "d82b96b787dd81cbeacd1949fab17bf042604fdda7c842d00c4d29bac6fcc430"
  },
  "harvest.js": {
   "digest": "39ecda345d605d68ba1c322d04bab413f21c8ca5b88ec482d04d04460d608c29",
   "path": "v1.1.0/harvest.js"
  },
- "install.js": {
-  "path": "v1.3.0/install.js",
-  "digest": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6"
- },
- "journal.js": {
-  "path": "v1.4.0/journal.js",
-  "digest": "fe5e3307f91ab3d4809b8486b2a09d5aa29bf52f767fae7f88c1236afbba6799"
- },
- "lessons.js": {
-  "path": "v1.3.0/lessons.js",
-  "digest": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a"
- },
  "logic.js": {
   "digest": "66422b786971870dcc11d0c8212fa40823f30dc9fcb54f0fd18df0d9ee9f8065",
   "path": "v1.1.0/logic.js"
- },
- "maps.js": {
-  "digest": "830050f608cbb3ef3ceea74d8fe3b6ec3f33c005a6546b6cc124b24e5c2e1679",
-  "path": "v1.1.0/maps.js"
  },
  "outlines.js": {
   "digest": "19724dbe3e52209bc1f045a6fcb88946996a764b34e40360429a9c344ba00720",
   "path": "v1.1.0/outlines.js"
  },
- "scene.js": {
-  "path": "v1.4.0/scene.js",
-  "digest": "8bf1aafe35a0a584f5e2da9aca05131cc8e30b7324703d504234719a09db3ff2"
- },
- "style.css": {
-  "digest": "6302166178de6a4049b078ca5cdd1ff652a508113098340f49f2b859c4779eaf",
-  "path": "v1.1.0/style.css"
- },
- "supper.js": {
-  "path": "v1.3.0/supper.js",
-  "digest": "e2a7ceed16cd967fe8a5e70f8dfb958c35d5168e2198763c689ec8cfe4854f0a"
- },
- "workshop.js": {
-  "path": "v1.4.0/workshop.js",
-  "digest": "1561a49aa98334695e1e1f19104e883835378ad8c564291d7558aec7b8d1d000"
- },
- "changes.js": {
-  "path": "v1.4.0/changes.js",
-  "digest": "29491dcb6541d505f4fbe1f301509ff0244c9a28fbccbead45881641306a9f25"
+ "assets/soil.webp": {
+  "digest": "225bd96e34ffcb2132793f7b3ea58fe1e06037fd5e0470d0d9c63225284e7744",
+  "path": "v1.3.0/assets/soil.webp"
  },
  "checkpoint.js": {
-  "path": "v1.3.0/checkpoint.js",
-  "digest": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083"
+  "digest": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083",
+  "path": "v1.3.0/checkpoint.js"
  },
- "music.js": {
-  "path": "v1.4.0/music.js",
-  "digest": "07f352505debf30a24229ee2cb93a55af6bc37a4c05c55c5b961b8fd4b7d9cce"
+ "install.js": {
+  "digest": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6",
+  "path": "v1.3.0/install.js"
+ },
+ "lessons.js": {
+  "digest": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a",
+  "path": "v1.3.0/lessons.js"
  },
  "updates.js": {
-  "path": "v1.3.0/updates.js",
-  "digest": "ddbc50c3857a2e20c0a5dc62e25391b41f5d010c29cd6a208001ae847351114e"
- },
- "assets/soil.webp": {
-  "path": "v1.3.0/assets/soil.webp",
-  "digest": "225bd96e34ffcb2132793f7b3ea58fe1e06037fd5e0470d0d9c63225284e7744"
- },
- "assets/dawn.webp": {
-  "path": "v1.4.0/assets/dawn.webp",
-  "digest": "860fd25ef9d1ea48ffed1838ebb9398161ab90fde6cdc1710587cfcc7bf9aeee"
+  "digest": "ddbc50c3857a2e20c0a5dc62e25391b41f5d010c29cd6a208001ae847351114e",
+  "path": "v1.3.0/updates.js"
  },
  "assets/furniture.webp": {
-  "path": "v1.4.0/assets/furniture.webp",
-  "digest": "9c8273bdf672c22ddd7e29b684ed4f05cd88d06397645419e03e9c012004d3f7"
+  "digest": "9c8273bdf672c22ddd7e29b684ed4f05cd88d06397645419e03e9c012004d3f7",
+  "path": "v1.4.0/assets/furniture.webp"
  },
  "assets/gazebo.webp": {
-  "path": "v1.4.0/assets/gazebo.webp",
-  "digest": "43993e51ee9663f24b1d4726ffccdfba394ab03105774a13743a44d664a665c8"
+  "digest": "43993e51ee9663f24b1d4726ffccdfba394ab03105774a13743a44d664a665c8",
+  "path": "v1.4.0/assets/gazebo.webp"
  },
  "assets/lights.webp": {
-  "path": "v1.4.0/assets/lights.webp",
-  "digest": "21a634a6d42775e52c358fdfcaa270c5f49bb01525a9d0e4f0500f66d5b4f2b5"
+  "digest": "21a634a6d42775e52c358fdfcaa270c5f49bb01525a9d0e4f0500f66d5b4f2b5",
+  "path": "v1.4.0/assets/lights.webp"
  },
  "assets/woodland.webp": {
-  "path": "v1.4.0/assets/woodland.webp",
-  "digest": "a1ae86e06110efb77e8b112dabb751af651b88bac38f294704591c79c3a1c360"
+  "digest": "a1ae86e06110efb77e8b112dabb751af651b88bac38f294704591c79c3a1c360",
+  "path": "v1.4.0/assets/woodland.webp"
  },
- "gazebo.js": {
-  "path": "v1.4.0/gazebo.js",
-  "digest": "9074eb610b66cd3811d0d6407299a2bc35485dd52391f7c8c6285d0fe352a8f2"
+ "celebrate.js": {
+  "digest": "cd9b8a2a797eb521ae62683633b429d87bba9c54cf20605fd7b115a1aef91d54",
+  "path": "v1.4.0/celebrate.js"
  },
  "glass.js": {
-  "path": "v1.4.0/glass.js",
-  "digest": "dbc0b12e2b18b367d6b60e837def459bf8ee8e07cd57bfc62e56dd73767ef394"
+  "digest": "dbc0b12e2b18b367d6b60e837def459bf8ee8e07cd57bfc62e56dd73767ef394",
+  "path": "v1.4.0/glass.js"
  },
  "lights.js": {
-  "path": "v1.4.0/lights.js",
-  "digest": "70c34a7928f4f3f4cef6a5202fefd6d6cd1a93f777145fb6c394fa8caf1605aa"
+  "digest": "70c34a7928f4f3f4cef6a5202fefd6d6cd1a93f777145fb6c394fa8caf1605aa",
+  "path": "v1.4.0/lights.js"
+ },
+ "music.js": {
+  "digest": "07f352505debf30a24229ee2cb93a55af6bc37a4c05c55c5b961b8fd4b7d9cce",
+  "path": "v1.4.0/music.js"
  },
  "recordings.js": {
-  "path": "v1.4.0/recordings.js",
-  "digest": "2661cfd3b8fb2fc97b0a227aa1d46f58868eed0ad7fc68f2056df131237a6539"
+  "digest": "2661cfd3b8fb2fc97b0a227aa1d46f58868eed0ad7fc68f2056df131237a6539",
+  "path": "v1.4.0/recordings.js"
+ },
+ "workshop.js": {
+  "digest": "1561a49aa98334695e1e1f19104e883835378ad8c564291d7558aec7b8d1d000",
+  "path": "v1.4.0/workshop.js"
+ },
+ "style.css": {
+  "digest": "d4399ea16888c5feb3ea132c63e3177becdb164dc3fade0c8cc06ba4713fbdd4",
+  "path": "v1.4.6-style.css"
+ },
+ "assets/appicon.webp": {
+  "digest": "4cfd4f20a6c1bbffe92afcc06d5b702277a049afc1f6821190341d3719672033",
+  "path": "v1.4.6/assets/appicon.webp"
+ },
+ "assets/barea.webp": {
+  "digest": "6736eff38c8b388d739a376de5fb6ff96ca53c0f1bbdf6589f82713bf6206a05",
+  "path": "v1.4.6/assets/barea.webp"
+ },
+ "assets/bareb.webp": {
+  "digest": "8cb52170bece1d4bf46dfa1e3fd95c28f64662cbab33639d96cc56d71efccdd8",
+  "path": "v1.4.6/assets/bareb.webp"
+ },
+ "assets/basket.webp": {
+  "digest": "3c925f25756dca5abd5a143a494f2d274b59ee629c8b8c327f05bee8d13d29ef",
+  "path": "v1.4.6/assets/basket.webp"
+ },
+ "assets/carrotleaf.webp": {
+  "digest": "39525d58a5837d4f7f5650594c9ac074f45d9435a977aacf0eae3f05482b6ab2",
+  "path": "v1.4.6/assets/carrotleaf.webp"
+ },
+ "assets/cold.webp": {
+  "digest": "da6b9aa5c361c021b9e367b318b68ee17583084554e5fe38b2f7410196380031",
+  "path": "v1.4.6/assets/cold.webp"
+ },
+ "assets/dawn.webp": {
+  "digest": "b2823155bec5ae2aade9ecbe1ac75ba1063847e96b87bd2c7dcb0620ee48c725",
+  "path": "v1.4.6/assets/dawn.webp"
+ },
+ "assets/drops.webp": {
+  "digest": "3ca0eee042693ab3b93945cfef868cd2b0d228cff68445233524b5442e3b3ced",
+  "path": "v1.4.6/assets/drops.webp"
+ },
+ "assets/first.webp": {
+  "digest": "578173524cfbbac93cc8b7bf1d957d8b6229fabd40daf5806ec9eeefd37d3b37",
+  "path": "v1.4.6/assets/first.webp"
+ },
+ "assets/frost.webp": {
+  "digest": "71f979221617a8fdcbdd4fba0fe1230da9e94bc4561a6351d7cf21d1d4a69cf0",
+  "path": "v1.4.6/assets/frost.webp"
+ },
+ "assets/icon-180.png": {
+  "digest": "44267d65c930f1c5ad8a5c4e9ff7db6d3cb4d3af0a84c9ebf790f924f8f5cbe1",
+  "path": "v1.4.6/assets/icon-180.png"
+ },
+ "assets/icon-192.png": {
+  "digest": "5906516cc39b2451f6fd30272a7cb60d15174c8e061c20f02369d0e0f2537f86",
+  "path": "v1.4.6/assets/icon-192.png"
+ },
+ "assets/icon-32.png": {
+  "digest": "933d08f0e7d11f5e953133c9716f45971971531cbfbd28f52bc9dbee16c5c6d5",
+  "path": "v1.4.6/assets/icon-32.png"
+ },
+ "assets/icon-512.png": {
+  "digest": "3d9959e2e273755dd5a5970faec15d6257a7f5777dad6d21e9f4eccb3b467433",
+  "path": "v1.4.6/assets/icon-512.png"
+ },
+ "assets/inside.webp": {
+  "digest": "ce8f1f25037ebe5749a196b1d21a8be772d2a1fc21e89b80dbd06ac5b64108a6",
+  "path": "v1.4.6/assets/inside.webp"
+ },
+ "assets/mida.webp": {
+  "digest": "d0172ad8092fe87d998abf8ce333a2663f7ec53e4702f62ce0c995ec0089472e",
+  "path": "v1.4.6/assets/mida.webp"
+ },
+ "assets/midb.webp": {
+  "digest": "84b8a0b9163332e38e6fa975a63fd0061b82a7e57e72dd8fcb30f710e5d12f00",
+  "path": "v1.4.6/assets/midb.webp"
+ },
+ "assets/north.webp": {
+  "digest": "bc3b925681243720dbfbc188557099184d322c9dc2a50d7224d87c14b3d01a40",
+  "path": "v1.4.6/assets/north.webp"
+ },
+ "assets/plated.webp": {
+  "digest": "16837413d3913390bd55da4bf02244191663fa89b764b7453894499f7ea96945",
+  "path": "v1.4.6/assets/plated.webp"
+ },
+ "assets/rolls.webp": {
+  "digest": "06cde361e55e624c95bf0c4a52e46f50b6445992748f156137ab6342cfdfd7c9",
+  "path": "v1.4.6/assets/rolls.webp"
+ },
+ "assets/roots.webp": {
+  "digest": "3fca7bb5a229b5e2902d83e3b72e9277aa35089d1755a75705dcdad5530093a0",
+  "path": "v1.4.6/assets/roots.webp"
+ },
+ "assets/salad.webp": {
+  "digest": "57ba95e90c96e001fc6e0e47d1c104a63ebe024b95b376458bfd49df1bab3f7a",
+  "path": "v1.4.6/assets/salad.webp"
+ },
+ "assets/second.webp": {
+  "digest": "a654bb318d2ff3647cc4f36e6a57b4cc0b1b249a48b8ab618225daf5c67b36dc",
+  "path": "v1.4.6/assets/second.webp"
+ },
+ "assets/sides.webp": {
+  "digest": "8469180d663b0f650633964b737b640a4e89d5e1d1ffdf2d518f3996972fb542",
+  "path": "v1.4.6/assets/sides.webp"
+ },
+ "assets/slicer.webp": {
+  "digest": "638cab233084f0be975199201c2cae94638e1d725e2ca33a67d98b7ae0a4c6a6",
+  "path": "v1.4.6/assets/slicer.webp"
+ },
+ "assets/younga.webp": {
+  "digest": "8084ff2c6a23266357e47ec5d170761015f478c2534e5d75e88fe2e4200d0e44",
+  "path": "v1.4.6/assets/younga.webp"
+ },
+ "assets/youngb.webp": {
+  "digest": "6d4bcbe3520dad0b25be1a5034418f49c57cd4175a28fdcdb3026313a2e986fd",
+  "path": "v1.4.6/assets/youngb.webp"
+ },
+ "changes.js": {
+  "digest": "6304fe50cc4255103ce9c583c8e8c9f7b37478372f2a52b5f51e4267f60d8b1b",
+  "path": "v1.4.6/changes.js"
+ },
+ "craft.js": {
+  "digest": "293e3253c5f84b51938bf27e6d38b0db45b372b9d80e065266b8598251e4e0ab",
+  "path": "v1.4.6/craft.js"
+ },
+ "data.js": {
+  "digest": "5493d146cc6ad64a70645a129c22a309c28e2d10cb8aa87651f23e003a3fd7e2",
+  "path": "v1.4.6/data.js"
+ },
+ "game.js": {
+  "digest": "3165bea8253efdbc6e52fc5829f44c27280610f966f2a55d740b5a366d11bc98",
+  "path": "v1.4.6/game.js"
+ },
+ "gazebo.js": {
+  "digest": "275220a4b431f973a0908f611edc22d72116e1389402eeb51f28efda1b445d8c",
+  "path": "v1.4.6/gazebo.js"
+ },
+ "journal.js": {
+  "digest": "08328ec0cbb08ccf1df954467f11aeb9fe3d2d0c6beccc297b06a3955d92d12e",
+  "path": "v1.4.6/journal.js"
+ },
+ "maps.js": {
+  "digest": "fbe61a5902939cf5858c382cdfc236eebe7509860805401c63657a734cf3b602",
+  "path": "v1.4.6/maps.js"
+ },
+ "scene.js": {
+  "digest": "e4cd87cad73e51b372e59183052fd955ee832203d1af8141057c6597d833bce5",
+  "path": "v1.4.6/scene.js"
+ },
+ "supper.js": {
+  "digest": "bafb4a5bc765a9a60fa6c85f5fe88fa0af045c84dbc6f23d5983fb896e7e5935",
+  "path": "v1.4.6/supper.js"
  }
 }

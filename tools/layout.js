@@ -78,7 +78,7 @@ function layout(){
  hub(2);for(let j=0;j<5;j++){journalPage(j);inspect('journal '+j);hide()}
  for(let k=1;k<7;k++){journalPage(0,k);inspect('crops '+k);hide()}
  
- WinterUpdates.gate('1.4.7',winterChanges,'1.0.0')
+ WinterUpdates.gate(winterChanges[0].version,winterChanges,'1.0.0')
  inspect('multiple updates')
  const restart=$('winterRestart').getBoundingClientRect()
  if(restart.top<0||restart.bottom>innerHeight)problems.add('restart outside view')

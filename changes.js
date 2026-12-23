@@ -1,5 +1,9 @@
 // Keep newest first. Existing entries stay available to players who miss a release.
 const winterChanges=[
+ {version:"1.4.8",items:[
+   "Offline setup keeps files it already saved if the connection drops.",
+   "Game updates can now repair the offline copy and show which file needs attention."
+ ]},
  {version:"1.4.7",items:[
    "The spiral tart recipe now shows fifteen ribbons of zucchini, yellow squash and carrot folded together."
  ]},

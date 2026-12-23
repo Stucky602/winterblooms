@@ -16,17 +16,22 @@ const caches={
  }
 }
 let broken=false,network=true,requests=0
+const fetched=[]
 const site=async url=>{
  requests++
  assert(url.startsWith(scope))
+ assert.notEqual(url,scope+'index.html','A host may redirect this URL')
+ fetched.push(url)
  if(!network)throw Error('Disconnected')
- return new Response(broken&&url.endsWith('boards.js')?'missing puzzle file':fs.readFileSync(path.join(root,url.slice(scope.length))))
+ if(broken&&url.endsWith('boards.js'))return new Response('missing puzzle file')
+ const bytes=fs.readFileSync(path.join(root,url.slice(scope.length)))
+ return new Response(url.endsWith('.js')?bytes.toString().replace(/\n/g,'\r\n'):bytes)
 }
 const client={url:scope,postMessage:m=>messages.push(m)}
 function worker(){
  const events={}
  const self={registration:{scope},clients:{matchAll:async()=>[client],claim:async()=>{}},addEventListener:(name,fn)=>events[name]=fn,skipWaiting:async()=>{}}
- const context={self,caches,URL,crypto:require('node:crypto').webcrypto,AbortController,setTimeout,clearTimeout,Response,fetch:site}
+ const context={self,caches,URL,crypto:require('node:crypto').webcrypto,TextDecoder,TextEncoder,AbortController,setTimeout,clearTimeout,Response,fetch:site}
  vm.createContext(context)
  vm.runInContext(fs.readFileSync(path.join(root,'sw.js'),'utf8'),context)
  function deliver(name,extra={}){
@@ -42,10 +47,14 @@ async function test(){
  const w=worker()
  await caches.open('unrelated')
  broken=true
- await assert.rejects(w.deliver('install'),/Incomplete file/)
- assert(!stores.has(w.name))
- broken=false
+ await assert.rejects(w.deliver('install'),/mismatch/)
+ const partial=[...stores.get(w.name).data.keys()]
+ assert(partial.length>0&&!partial.includes(scope+'__complete__'))
+ assert(!messages.some(m=>m.kind==='ready'))
+ assert(messages.at(-1).file.endsWith('boards.js'))
+ broken=false;fetched.length=0
  await w.deliver('install');await w.deliver('activate')
+ assert(!partial.some(url=>fetched.includes(url)),'Downloaded a verified file again')
  network=false;requests=0
  for(const file of ['', 'index.html?launch=1',...w.files]){
   const res=await w.get(file)
@@ -57,8 +66,24 @@ async function test(){
  assert.equal(w.get('../other'),undefined)
  const removed=w.files.find(f=>f.endsWith('boards.js'))
  stores.get(w.name).data.delete(scope+removed)
+ const check=()=>w.deliver('message',{data:'winter:status',source:client})
+ await check()
+ assert.equal(messages.at(-1).kind,'failed')
+ assert.equal(messages.at(-1).file,removed)
  network=true
- await w.deliver('message',{data:'winter:status',source:client})
+ await check()
+ const other=w.files.find(f=>f.endsWith('slicer.webp'))
+ stores.get(w.name).data.set(scope+other,new Response('wrong bytes'))
+ fetched.length=0
+ await check()
+ assert.deepEqual(fetched,[scope+other])
+ assert.equal(messages.at(-1).kind,'ready')
+ stores.get(w.name).data.delete(scope+'index.html')
+ network=false;requests=0
+ await check()
+ assert.equal(requests,0)
+ assert.equal(messages.at(-1).kind,'ready')
+ assert((await w.get('?offline=1')).ok)
  assert(stores.get(w.name).data.has(scope+removed))
  assert.equal(messages.at(-1).kind,'ready')
  assert(stores.has('unrelated'))

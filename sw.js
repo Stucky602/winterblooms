@@ -1,4 +1,4 @@
-const edition="1.4.7",historyNotes=[{"version":"1.4.7","items":["The spiral tart recipe now shows fifteen ribbons of zucchini, yellow squash and carrot folded together."]},{"version":"1.4.6","items":["Open the spiral tart recipe to see the new pile of freshly shaved vegetables."]},{"version":"1.4.5","items":["Take another look at the folded ribbons, the cut tart and Steve and Shari’s plates at dinner."]},{"version":"1.4.4","items":["Follow the vegetable ribbons from the mandoline to the spiral inside each slice of tart."]},{"version":"1.4.3","items":["See the same greenhouse, garden paths and kitchen door from the title, dinner table and gazebo.","Look for the trellis, strawberry basket and a familiar roof in the moon garden.","Bring in fresh carrots and roast them with parsnips and potatoes.","Share the wok-seared beans and peas, then find the pickles and relish on the menu.","The spiral tart gets one scene at dinner. Open its menu page to see how we made it."]},{"version":"1.4.0","items":["Gather a crop to find Seven lights. Solve 21 new Bloom trays and sort seven seed shelves to furnish the gazebo.","After dinner, arrange the seven ornaments and light the last Bloom tray with all four rules.","Listen to Snowfall and the Winter Waltz with piano, strings and sleigh bells.","See the lantern and snowy woods around the greenhouse.","Find Classic Bloom by its little bench and see more of each bed behind the markers.","Browse the journal by category and see how many entries you’ve found."]},{"version":"1.3.0","items":["Step inside and choose any of four rooms or the classic potting bench.","Try a lesson whenever you like. Go straight back to the greenhouse from a tray.","Plant in a steadier bed of cocoa soil with softer dividers.","Switch music on from the main screens and hear longer arrangements."]},{"version":"1.2.0","items":["Play the whole garden offline, including the holiday dinner.","See what changed before restarting for an update.","Check offline readiness and read past updates in Settings."]},{"version":"1.1.0","items":["Find rooms on seed packets and spot finished trays by their sprouts.","Add the greenhouse to your Home Screen with a four-step guide.","Open Kevin’s letter at the dinner table."]},{"version":"1.0.0","items":["Grow seven rooms, restore twelve projects and uncover five secrets.","Revisit each harvest in the journal and follow it to dinner."]}],fingerprint="7a1815e4cbab794c",files={
+const edition="1.4.8",historyNotes=[{"version":"1.4.8","items":["Offline setup keeps files it already saved if the connection drops.","Game updates can now repair the offline copy and show which file needs attention."]},{"version":"1.4.7","items":["The spiral tart recipe now shows fifteen ribbons of zucchini, yellow squash and carrot folded together."]},{"version":"1.4.6","items":["Open the spiral tart recipe to see the new pile of freshly shaved vegetables."]},{"version":"1.4.5","items":["Take another look at the folded ribbons, the cut tart and Steve and Shari’s plates at dinner."]},{"version":"1.4.4","items":["Follow the vegetable ribbons from the mandoline to the spiral inside each slice of tart."]},{"version":"1.4.3","items":["See the same greenhouse, garden paths and kitchen door from the title, dinner table and gazebo.","Look for the trellis, strawberry basket and a familiar roof in the moon garden.","Bring in fresh carrots and roast them with parsnips and potatoes.","Share the wok-seared beans and peas, then find the pickles and relish on the menu.","The spiral tart gets one scene at dinner. Open its menu page to see how we made it."]},{"version":"1.4.0","items":["Gather a crop to find Seven lights. Solve 21 new Bloom trays and sort seven seed shelves to furnish the gazebo.","After dinner, arrange the seven ornaments and light the last Bloom tray with all four rules.","Listen to Snowfall and the Winter Waltz with piano, strings and sleigh bells.","See the lantern and snowy woods around the greenhouse.","Find Classic Bloom by its little bench and see more of each bed behind the markers.","Browse the journal by category and see how many entries you’ve found."]},{"version":"1.3.0","items":["Step inside and choose any of four rooms or the classic potting bench.","Try a lesson whenever you like. Go straight back to the greenhouse from a tray.","Plant in a steadier bed of cocoa soil with softer dividers.","Switch music on from the main screens and hear longer arrangements."]},{"version":"1.2.0","items":["Play the whole garden offline, including the holiday dinner.","See what changed before restarting for an update.","Check offline readiness and read past updates in Settings."]},{"version":"1.1.0","items":["Find rooms on seed packets and spot finished trays by their sprouts.","Add the greenhouse to your Home Screen with a four-step guide.","Open Kevin’s letter at the dinner table."]},{"version":"1.0.0","items":["Grow seven rooms, restore twelve projects and uncover five secrets.","Revisit each harvest in the journal and follow it to dinner."]}],fingerprint="295c59ad9e46d1bb",files={
  "app.webmanifest": "0076408ec394ac39b74836ad7976e0eb966b8e8f6304072e1acc38477f319355",
  "assets/Caveat_700Bold.ttf": "b42cc772f3528d9150c29d6051e2ed3fd472ad4e584c73fe1500ee628d6b1ac0",
  "assets/Nunito_400Regular.ttf": "b0885056b60511b29aa9f69198055fe3bad13e76ec8a9b9e37cd61da7b4ee1e5",
@@ -64,7 +64,7 @@ const edition="1.4.7",historyNotes=[{"version":"1.4.7","items":["The spiral tart
  "assets/youngb.webp": "6d4bcbe3520dad0b25be1a5034418f49c57cd4175a28fdcdb3026313a2e986fd",
  "boards.js": "55cc6ff0401ef8328819eda5d2336abe15ebb69c82c03ddcb8b499c7806c1245",
  "celebrate.js": "cd9b8a2a797eb521ae62683633b429d87bba9c54cf20605fd7b115a1aef91d54",
- "changes.js": "07c396ccbf7acbca554ad4191f52f9ff538af41bdae2eaf074cd390c0cdc7ec9",
+ "changes.js": "9b78a15271618f0bb9fcc20bafb22e8a21a82ed90838b33e6da3ac50f43d8730",
  "checkpoint.js": "129e2183c0e932ba905f97e582f975bf57f8628a5ef8b09bd25ec2eb20735083",
  "craft.js": "293e3253c5f84b51938bf27e6d38b0db45b372b9d80e065266b8598251e4e0ab",
  "data.js": "5493d146cc6ad64a70645a129c22a309c28e2d10cb8aa87651f23e003a3fd7e2",
@@ -72,7 +72,7 @@ const edition="1.4.7",historyNotes=[{"version":"1.4.7","items":["The spiral tart
  "gazebo.js": "275220a4b431f973a0908f611edc22d72116e1389402eeb51f28efda1b445d8c",
  "glass.js": "dbc0b12e2b18b367d6b60e837def459bf8ee8e07cd57bfc62e56dd73767ef394",
  "harvest.js": "39ecda345d605d68ba1c322d04bab413f21c8ca5b88ec482d04d04460d608c29",
- "index.html": "52d2a4eb92cc2f3fc3c265dc99c32ee0ede15b79c865c8f0896b3ce468322525",
+ "index.html": "d68ae909b5403c51280e25a29d34056650a4a6650e3861653b63e304191b464d",
  "install.js": "76af973b35792018f95487d081975924977c7b965c38c3499a7cf1d2f703fea6",
  "journal.js": "08328ec0cbb08ccf1df954467f11aeb9fe3d2d0c6beccc297b06a3955d92d12e",
  "lessons.js": "634c3cfd6d213c7834d34ddda2b10ec59f78e2b37739f07b303665cba3c0680a",
@@ -85,87 +85,127 @@ const edition="1.4.7",historyNotes=[{"version":"1.4.7","items":["The spiral tart
  "scene.js": "e4cd87cad73e51b372e59183052fd955ee832203d1af8141057c6597d833bce5",
  "style.css": "e270de8fb81610080266afcdac7f0eb5bf213b6fff1119417574472ff7e4fa68",
  "supper.js": "bafb4a5bc765a9a60fa6c85f5fe88fa0af045c84dbc6f23d5983fb896e7e5935",
- "updates.js": "ddbc50c3857a2e20c0a5dc62e25391b41f5d010c29cd6a208001ae847351114e",
+ "updates.js": "304e3413de7dae135da2c245e8f6e579f5ea161d6e60c312a74ad291fd100bd0",
  "workshop.js": "1561a49aa98334695e1e1f19104e883835378ad8c564291d7558aec7b8d1d000"
 };
-// Generated builds prepend edition, historyNotes, files and fingerprint.
-// The active worker always serves a single verified edition, never a partially downloaded one.
+const entry="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><meta name=\"theme-color\" content=\"#07142b\"><meta name=\"version\" content=\"1.4.8\"><title>Steve &amp; Shari’s Winter of Blooms</title>\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Winter Blooms\">\n<link rel=\"manifest\" href=\"./app.webmanifest\">\n<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"assets/icon-180.png\">\n<link rel=\"icon\" sizes=\"32x32\" type=\"image/png\" href=\"assets/icon-32.png\">\n<link rel=\"stylesheet\" href=\"style.css\">\n</head><body>\n<main id=\"app\"><div class=\"notice\">Opening the greenhouse…<br>If this stays here, reopen the game with its art and puzzle files. <button onclick=\"location.reload()\">Try again</button></div></main>\n<div id=\"overlay\" hidden><section id=\"panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"dialogtitle\"></section></div>\n<aside role=\"status\" id=\"warning\" hidden>Saving is unavailable. Use a backup in Settings before leaving.</aside>\n<script src=\"recordings.js\"></script>\n<script src=\"music.js\"></script>\n<script src=\"logic.js\"></script><script src=\"boards.js\"></script><script src=\"glass.js\"></script><script src=\"gazebo.js\"></script><script src=\"lights.js\"></script><script src=\"data.js\"></script><script src=\"scene.js\"></script><script src=\"outlines.js\"></script><script src=\"maps.js\"></script><script src=\"lessons.js\"></script><script src=\"harvest.js\"></script><script src=\"celebrate.js\"></script><script src=\"journal.js\"></script><script src=\"workshop.js\"></script><script src=\"craft.js\"></script><script src=\"supper.js\"></script><script src=\"install.js\"></script><script src=\"changes.js\"></script><script src=\"checkpoint.js\"></script><script src=\"updates.js\"></script><script src=\"game.js\"></script>\n</body></html>\n";
+// Each generated worker includes the exact entry page and verified file inventory.
 const scope=self.registration.scope
 const prefix='winter-blooms:'+scope+':'
 const name=prefix+edition+'-'+fingerprint
 const url=file=>new URL(file,scope).href
 const routes=new Map(Object.keys(files).map(file=>[url(file),file]))
 const key=href=>href===scope?'index.html':routes.get(href)
+const marker=url('__complete__')
 const windows=()=>self.clients.matchAll({type:'window',includeUncontrolled:true})
 async function tell(data){
- for(const w of await windows())if(w.url.startsWith(scope))w.postMessage({winter:true,edition,...data})
-}
-async function matches(res,digest){
- if(!res||res.status!==200||res.redirected)return false
- const bytes=await res.clone().arrayBuffer()
- const buf=await crypto.subtle.digest('SHA-256',bytes)
- return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('')===digest
-}
-async function load(file,prior){
- const path=url(file)
- if(prior){
-  const hit=await prior.match(path)
-  if(await matches(hit,files[file]))return hit
- }
- const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000)
  try{
-  const res=await fetch(path,{cache:'no-store',redirect:'error',signal:ctl.signal})
-  if(!await matches(res,files[file]))throw Error('Incomplete file '+file)
-  return res
- }finally{clearTimeout(timer)}
+  for(const w of await windows())if(w.url.startsWith(scope))w.postMessage({winter:true,edition,...data})
+ }catch{} // Closing a tab must not interrupt the download.
 }
-async function complete(cache){
- const keys=new Set((await cache.keys()).map(r=>r.url))
- return Array.from(routes.keys()).every(path=>keys.has(path))
+async function digest(bytes){
+ const buf=await crypto.subtle.digest('SHA-256',bytes)
+ return Array.from(new Uint8Array(buf),v=>v.toString(16).padStart(2,'0')).join('')
 }
-async function prepare(repair=false){
+function issue(reason,file,code){
+ return Object.assign(Error(reason+' '+file),{reason,file,code})
+}
+async function failed(e){
+ await tell({kind:'failed',reason:e.name==='QuotaExceededError'?'space':e.reason||'storage',file:e.file,code:e.code})
+}
+// Static files have one approved byte representation per release. Only normalize
+// line endings if the resulting file matches the release digest exactly.
+async function verified(res,file){
+ if(!res||res.status!==200)return
+ let data=await res.arrayBuffer()
+ if(await digest(data)!==files[file]){
+  if(!/\.(js|webmanifest|css)$/.test(file))return
+  const text=new TextDecoder().decode(data)
+  if(!text.includes('\r\n'))return
+  data=new TextEncoder().encode(text.replace(/\r\n/g,'\n'))
+  if(await digest(data)!==files[file])return
+ }
+ const type={js:'text/javascript',css:'text/css',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8',webp:'image/webp',png:'image/png',ttf:'font/ttf'}
+ return new Response(data,{headers:{'Content-Type':type[file.split('.').pop()]}})
+}
+async function download(file){
+ // Some hosts redirect index.html to ./ or inject analytics. Use the known
+ // page from the release so the offline navigation has no redirect or injection.
+ if(file==='index.html'){
+  const shell=await verified(new Response(entry),file)
+  if(!shell)throw issue('mismatch',file)
+  return shell
+ }
+ for(let attempt=0;attempt<3;attempt++){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000)
+  try{
+   const res=await fetch(url(file),{mode:'same-origin',cache:'no-store',signal:ctl.signal})
+   if(res.status!==200)throw issue('http',file,res.status)
+   const clean=await verified(res,file)
+   if(!clean)throw issue('mismatch',file)
+   return clean
+  }catch(error){
+   if(attempt===2||error.reason==='mismatch'||error.code===404||(self.navigator&&self.navigator.onLine===false))
+    throw error.reason?error:issue('network',file)
+  }finally{clearTimeout(timer)}
+  await new Promise(resolve=>setTimeout(resolve,400*(attempt+1)))
+ }
+}
+const lookup=(cache,file)=>cache.match(url(file),{ignoreVary:true})
+async function store(cache,file,res){
+ try{await cache.put(url(file),res)}
+ catch(e){throw issue(e.name==='QuotaExceededError'?'space':'storage',file)}
+}
+async function saved(cache,file){
+ const hit=await lookup(cache,file)
+ if(!hit)return
+ try{return await verified(hit,file)}catch{return}
+}
+async function prepare(installing){
  const cache=await caches.open(name)
- const prev=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name).pop()
- const prior=repair?cache:prev&&await caches.open(prev)
- const todo=Array.from(routes.values()),total=todo.length
- let done=0,failure
- async function fill(){
+ let prior
+ if(installing){
+  // Only a previously completed edition may supply files. Keep it working
+  // throughout the new download. Reuse verified pieces of this build too.
+  for(const k of (await caches.keys()).reverse()){
+   if(k===name||!k.startsWith(prefix))continue
+   const old=await caches.open(k)
+   if(!await old.match(marker))continue
+   if(edition.localeCompare(k.slice(prefix.length).split('-')[0],'en',{numeric:true})<0)
+    throw issue('older','sw.js')
+   if(!prior)prior=old
+  }
+ }
+ const todo=Object.keys(files),total=todo.length
+ let done=0,failure,changed=false
+ const fill=async()=>{
   while(todo.length&&!failure){
    const file=todo.shift()
    try{
-    const res=await load(file,prior)
-    await cache.put(url(file),res)
+    if(!await saved(cache,file)){
+     if(!changed){changed=true;await tell({kind:'progress',done,total,repair:!installing})}
+     const res=prior&&await saved(prior,file)||await download(file)
+     await store(cache,file,res)
+     if(!await saved(cache,file))throw issue('storage',file)
+    }
     done++
-    if(done%5===0)await tell({kind:'progress',done,total})
-   }catch(error){failure=error}
+    if((installing||changed)&&done%5===0)await tell({kind:'progress',done,total,repair:!installing})
+   }catch(error){failure=failure||error}
   }
  }
- await Promise.all(Array.from({length:4},fill))
- if(failure||!await complete(cache)){
-  if(!repair)await caches.delete(name)
-  await tell({kind:'failed'})
-  throw failure||Error('Incomplete garden')
- }
+ await Promise.all(Array.from({length:3},fill))
+ if(failure)throw failure
+ const keys=new Set((await cache.keys()).map(r=>r.url))
+ for(const path of routes.keys())if(!keys.has(path))throw issue('storage',routes.get(path))
+ if(installing||!await cache.match(marker))await cache.put(marker,new Response(edition))
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
- // Reject a stale CDN response instead of downgrading a working installation.
- const older=(a,b)=>a.localeCompare(b,'en',{numeric:true})<0
- for(const k of await caches.keys())if(k.startsWith(prefix)&&older(edition,k.slice(prefix.length).split('-')[0])&&await (await caches.open(k)).match(url('index.html'))){
-  const cached=await caches.open(k)
-  if(await cached.match(url('__complete__')))throw Error('Newer garden already installed')
- }
- await prepare()
- await self.skipWaiting()
+ try{await prepare(true);await self.skipWaiting()}
+ catch(e){await failed(e);throw e}
 })()))
-async function announce(){
- await tell({kind:'ready',historyNotes})
-}
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- const cache=await caches.open(name)
- await cache.put(url('__complete__'),new Response(edition)).catch(()=>{})
  await self.clients.claim()
- await announce()
- // Retain the preceding release for other open windows until the following update.
+ await tell({kind:'ready',historyNotes})
  const obsolete=(await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==name)
  for(const old of obsolete.slice(0,-1))await caches.delete(old)
 })()))
@@ -173,11 +213,8 @@ let repairJob
 self.addEventListener('message',event=>{
  if(event.data!=='winter:status')return
  event.waitUntil((async()=>{
-  const cache=await caches.open(name)
-  if(!await complete(cache)){
-   if(!repairJob)repairJob=prepare(true).finally(()=>{repairJob=null})
-   await repairJob
-  }
+  if(!repairJob)repairJob=prepare(false).catch(async e=>{await failed(e);return false}).finally(()=>{repairJob=null})
+  if(await repairJob===false)return
   if(event.source)event.source.postMessage({winter:true,edition,kind:'ready',historyNotes})
  })())
 })
@@ -189,11 +226,18 @@ self.addEventListener('fetch',event=>{
  const file=key(u.href)
  if(!file)return
  event.respondWith((async()=>{
-  const cache=await caches.open(name)
-  const hit=await cache.match(url(file))
-  if(hit)return hit
-  const res=await load(file)
-  await cache.put(url(file),res.clone()).catch(()=>{})
-  return res
+  try{
+   const cache=await caches.open(name)
+   const hit=await saved(cache,file)
+   if(hit)return hit
+   const res=await download(file)
+   try{await store(cache,file,res.clone())}catch(e){await failed(e)}
+   return res
+  }catch(e){
+   await failed(e)
+   // Allow a connected player to open the site even if storage is blocked.
+   if(!e.reason||e.reason==='storage'||e.reason==='space')return fetch(r)
+   throw e
+  }
  })())
 })

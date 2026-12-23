@@ -9,7 +9,7 @@ for(const dir of [root,path.join(root,'dist')]){
  const html=read('index.html').toString(),script=read('sw.js').toString()
  const files=JSON.parse(script.split(',files=')[1].split(';\n')[0])
  assert(script.startsWith('const edition="'+version+'",historyNotes='+JSON.stringify(notes)+',fingerprint="'+hash(JSON.stringify(files)+worker+JSON.stringify(notes)).slice(0,16)+'"'))
- assert(script.endsWith(worker))
+ assert(script.endsWith('\nconst entry='+JSON.stringify(html)+';\n'+worker))
  assert(html.includes('name="version" content="'+version+'"'))
  assert(!html.includes('<base'))
  const resolve=(s,base='')=>path.posix.normalize(path.posix.join(base,s))

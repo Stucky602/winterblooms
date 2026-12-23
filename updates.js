@@ -6,22 +6,33 @@ const WinterUpdates=(()=>{
  const worker=navigator.serviceWorker
  const installedKey='winter-blooms:opened:'+new URL('./',location.href).pathname
  let registration,ready=false,locked=false,busy=false,setup=false,queued=false
+ let problem='',pending='',verifying=false,retryTimer,retries=0,probeTimer
+ const standalone=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))
+ const guidance=standalone?'Keep this app open until the offline check finishes.':'After adding the game to your Home Screen, open the icon online and wait for its own offline check.'
  let status=local?'Offline file':worker?'Preparing offline play…':'Offline play needs HTTPS and website storage.'
  const later=(a,b)=>a.localeCompare(b,'en',{numeric:true})>0
  const escape=s=>s.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]))
  function list(entries){
   return entries.map(e=>'<section class="patch"><h3>Version '+escape(e.version)+'</h3><ul>'+e.items.map(line=>'<li>'+escape(line)+'</li>').join('')+'</ul></section>').join('')
  }
- function updateStatus(s){
-  status=s
+ function detail(){
+  if(problem)return problem
+  if(ready)return 'All game files passed the offline check here. '+(standalone?'You can play without a connection.':guidance)
+  return worker?guidance:'Open the secure website in Safari with website storage enabled.'
+ }
+ function action(){return problem?'Repair offline copy':'Check for updates'}
+ function updateStatus(s,why=''){
+  status=s;problem=why
   for(const el of document.querySelectorAll('[data-winter-state]'))el.textContent=status
+  for(const el of document.querySelectorAll('[data-winter-detail]'))el.textContent=detail()
+  for(const el of document.querySelectorAll('[data-winter-check]'))el.textContent=action()
  }
  function badge(){
-  return local?'':'<button class="winterBadge" onclick="WinterUpdates.history()" aria-label="Offline status and updates"><span data-winter-state aria-live="polite">'+status+'</span></button>'
+  return local?'':'<button class="winterBadge" onclick="WinterUpdates.history()" aria-label="Offline status and updates"><span data-winter-state aria-live="polite">'+escape(status)+'</span></button>'
  }
  function history(){
-  modal('Game updates','<div class="patchBook"><p>Installed version '+version+'</p><strong data-winter-state role="status">'+status+'</strong>'+
-   (local?'<p>This copy works offline. Open the website for automatic updates.</p>':'<p>Open the Home Screen app while connected and wait for “Ready offline” before your first offline visit.</p><div class="actions">'+btn('Check for updates','WinterUpdates.check(true)','primary')+'</div>')+
+  modal('Game updates','<div class="patchBook"><p>Game version '+version+'</p><strong data-winter-state role="status">'+escape(status)+'</strong>'+
+   (local?'<p>This copy works offline. Open the website for automatic updates.</p>':'<p data-winter-detail style="overflow-wrap:anywhere">'+escape(detail())+'</p>'+(worker?'<div class="actions">'+btn(action(),'WinterUpdates.check(true)','primary','data-winter-check')+'</div>':''))+
    list(winterChanges)+'</div>')
  }
  function mark(v){
@@ -72,51 +83,107 @@ const WinterUpdates=(()=>{
   }
   restart.focus()
  }
- function ask(){if(worker&&worker.controller)worker.controller.postMessage('winter:status')}
+ function ask(){
+  if(!worker||!worker.controller||locked||verifying)return
+  verifying=true
+  clearTimeout(probeTimer)
+  probeTimer=setTimeout(()=>{verifying=false;if(!ready&&!locked&&!problem)interrupted()},105000)
+  try{worker.controller.postMessage('winter:status')}catch{verifying=false}
+ }
+ function retry(){
+  clearTimeout(retryTimer)
+  if(retries<2&&navigator.onLine!==false)retryTimer=setTimeout(()=>{
+   if(!locked&&!document.hidden)check()
+  },[5000,18000][retries++])
+ }
+ function interrupted(m={}){
+  if(locked)return
+  const file=m.file?' ('+m.file+')':''
+  const messages={
+   space:'There isn’t enough space'+file+'. Free some device space and try again. Keep the game and its website data.',
+   storage:'The browser could not save a file'+file+'. Check available storage and allow website data, then try again.',
+   network:'The connection stopped'+file+'. Reconnect and try again. Saved files will be reused.',
+   http:'The website returned '+m.code+file+'. Try again online. If this repeats, send Kevin this screen.',
+   mismatch:'A file doesn’t match this release'+file+'. Try again online. If this repeats, send Kevin this screen.',
+   older:'The website is serving an earlier release. Your current game is still installed.'
+  }
+  updateStatus(ready?'Update paused · current game ready offline':'Offline setup paused',messages[m.reason]||'The download stopped. Stay online and try again. Your saved garden is separate from this download.')
+  retry()
+ }
  function message(event){
   const m=event.data
   if(!m||!m.winter||locked||!event.source||event.source.scriptURL!==new URL('sw.js',location.href).href)return
-  if(m.kind==='progress')updateStatus((later(m.edition,version)?'Updating':'Saving for offline play')+' · '+Math.floor(m.done*100/m.total)+'%')
-  if(m.kind==='failed')updateStatus(ready?'Update interrupted · will retry':'Offline copy incomplete · tap to retry')
-  if(m.kind!=='ready'||event.source!==worker.controller)return
+  const active=event.source===worker.controller
+  if(m.kind==='progress'){
+   if(m.repair&&active)ready=false
+   if(!active)pending=m.edition
+   updateStatus((m.repair?'Repairing offline copy':later(m.edition,version)?'Updating':'Saving for offline play')+' · '+Math.floor(m.done*100/m.total)+'%')
+  }
+  if(m.kind==='failed'){
+   if(active){ready=false;verifying=false;clearTimeout(probeTimer)}
+   else pending=''
+   interrupted(m)
+  }
+  if(m.kind!=='ready'||!active)return
+  verifying=false;clearTimeout(probeTimer)
   if(later(m.edition,version))return gate(m.edition,m.historyNotes)
   if(version!==m.edition)return
   ready=true
-  updateStatus('Ready offline · v'+version)
-  if(navigator.storage&&navigator.storage.persist&&window.matchMedia&&
-     (navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!setup){
+  if(!pending||pending===version){
+   pending='';clearTimeout(retryTimer);retries=0
+   updateStatus('Ready offline · v'+version)
+  }
+  if(navigator.storage&&navigator.storage.persist&&standalone&&!setup){
    setup=true
    navigator.storage.persist().catch(()=>{})
   }
  }
+ const bound=async promise=>{
+  let timer
+  try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Update timed out')),20000)})])}
+  finally{clearTimeout(timer)}
+ }
+ const watched=new WeakSet()
  async function check(manual=false){
   if(locked||local||!worker)return
+  if(manual){
+   retries=0
+   if(!verifying)updateStatus('Checking offline files…')
+   ask()
+  }
   if(busy){queued=true;return}
   busy=true
-  if(manual)updateStatus('Checking for updates…')
   try{
-   if(!registration){
-    registration=await worker.getRegistration(new URL('./',location.href).href)
-    if(!registration||registration.scope!==new URL('./',location.href).href){
-     registration=await worker.register('./sw.js',{scope:'./',updateViaCache:'none'})
-    }
-    registration.addEventListener('updatefound',watch)
-    if(registration.installing)watch()
+   const scope=new URL('./',location.href).href
+   const found=await bound(worker.getRegistration(scope))
+   if(!found||found.scope!==scope||(!found.active&&!found.installing&&!found.waiting)){
+    registration=await bound(worker.register('./sw.js',{scope:'./',updateViaCache:'none'}))
+   }else registration=found
+   if(!watched.has(registration)){
+    watched.add(registration);registration.addEventListener('updatefound',watch)
    }
-   if(!registration.installing){
-    await registration.update()
-    if(registration&&!registration.installing)ask()
+   if(registration.installing)watch()
+   else if(!registration.waiting&&navigator.onLine!==false){
+    await bound(registration.update())
    }
+   if(!registration.installing&&!registration.waiting&&!ready&&!problem)ask()
   }catch{
-   updateStatus(ready?'Ready offline · check again online':'Offline copy unavailable · tap for details')
+   if(!problem&&!locked&&!verifying){
+    if(ready)updateStatus('Ready offline · check again online')
+    else interrupted({reason:'network',file:'sw.js'})
+   }
   }finally{busy=false;if(queued){queued=false;setTimeout(()=>check(),250)}}
  }
  function watch(event){
   const owner=event?event.target:registration
   const item=owner&&owner.installing
-  if(!item||item.state==='activated')return
+  if(!item||item.state==='activated'||watched.has(item))return
+  watched.add(item)
   item.addEventListener('statechange',()=>{
-   if(item.state==='redundant'&&!locked){if(!owner.active&&owner===registration)registration=null;updateStatus(ready?'Update interrupted · will retry':'Offline copy incomplete · tap for details')}
+   if(item.state==='redundant'&&!locked){
+    pending=''
+    if(!problem)interrupted()
+   }
    if(item.state==='activated')ask()
   })
  }
@@ -129,12 +196,12 @@ const WinterUpdates=(()=>{
   else if(!last)mark(version)
   if(!worker)return
   worker.addEventListener('message',message)
-  worker.addEventListener('controllerchange',ask)
+  worker.addEventListener('controllerchange',()=>{verifying=false;ask()})
   const resume=()=>{if(!document.hidden){ask();check()}}
   window.addEventListener('online',resume)
   window.addEventListener('pageshow',e=>{if(e.persisted)resume()})
   document.addEventListener('visibilitychange',resume)
-  setInterval(()=>{if(!document.hidden)check()},60000)
+  setInterval(()=>{if(!document.hidden){if(!ready)ask();check()}},60000)
   resume()
  }
  return {badge,history,check,start,gate}
