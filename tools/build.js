@@ -3,12 +3,27 @@ const base=path.resolve(__dirname,'..')
 const read=f=>fs.readFileSync(path.join(base,f),'utf8')
 const version=require('../package.json').version
 const file=path.join(base,'..','Steve-and-Sharis-Winter-of-Blooms-v'+version+'.html')
-// Blob URLs keep megabytes of repeated CSS out of each cell's computed style.
-const images={}
-const css=read("style.css").replace(/url\((assets\/[\w.-]+\.ttf)\)/g,(_,f)=>"url(data:font/ttf;base64,"+fs.readFileSync(path.join(base,f)).toString("base64")+")").replace(/--([a-z]+):url\((assets\/[\w.-]+\.webp)\)/g,(_,k,f)=>{
- images[k]=fs.readFileSync(path.join(base,f)).toString('base64')
- return '--'+k+':none'
+// Refresh both publishing layouts and check their offline inventories.
+require('./release.js')
+require('./check-site.js')
+
+// Preserve the standalone HTML export. Direct background URLs and custom
+// properties may share an image. Embed one Blob per distinct source file.
+const images={}, keys=new Map()
+const sheet=read('style.css')
+const css=sheet.replace(/url\(\s*(['"]?)(assets\/[\w.-]+\.(?:ttf|webp))\1\s*\)/g,(_,quote,f)=>{
+ if(f.endsWith('.ttf'))return 'url(data:font/ttf;base64,'+readBytes(f)+')'
+ if(!keys.has(f)){
+  const k='winter-embedded-'+keys.size
+  keys.set(f,k)
+  images[k]=readBytes(f)
+ }
+ return 'var(--'+keys.get(f)+')'
 })
+function readBytes(f){return fs.readFileSync(path.join(base,f)).toString('base64')}
+for(const f of fs.readdirSync(path.join(base,'assets'))){
+ if(f.endsWith('.webp')&&!keys.has('assets/'+f))throw Error('Unreferenced artwork: '+f)
+}
 const inline=`<script>
 (function(art){
  for(const key of Object.keys(art)){
