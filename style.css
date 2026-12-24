@@ -1413,3 +1413,96 @@ button.looseBrick{top:52%;left:72%;width:16%;height:10%;min-width:44px;min-heigh
 .bedFront{position:absolute;left:0;top:0;width:100%;height:100%;z-index:3;pointer-events:none;background:url(assets/landing.webp) 46.66667% 53.9232%/200% 236.4465%;clip-path:inset(0 0 76% 0);-webkit-mask-image:linear-gradient(#000 21%,transparent 24%);mask-image:linear-gradient(#000 21%,transparent 24%)}
 .liftRoom>.growth{right:auto;bottom:auto;left:23.5%;top:-60.3%;width:125%;height:115%;filter:brightness(.88)}
 .liftRoom>.lift-robin{left:29%;top:-53.2%;width:104%;height:94%}
+
+/* The title is a single scene on phones. The yard, bird, and earned
+   lantern share the original painting's coordinate system. */
+@media (orientation:portrait) and (max-width:600px){
+ .theater.exterior,.theater.exterior.hasOffline{
+  --cap:env(safe-area-inset-top,0px);--foot:env(safe-area-inset-bottom,0px);
+  display:flex;isolation:isolate;flex-direction:column;justify-content:flex-end;
+  min-height:100vh;min-height:100dvh;
+  padding:calc(var(--cap) + 4px) 0 calc(var(--foot) + 4px);
+  background:#09132c;overflow:hidden;
+ }
+ .theater.exterior .portrait{display:contents}
+ .exterior .portrait:before,.exterior .portrait:after{display:none}
+ .theater.exterior .coverArt{
+  position:absolute;display:block;isolation:isolate;left:50%;transform:translateX(-50%);
+  width:100%;height:150vw;top:calc(var(--cap) + clamp(0px,5dvh - 8vw,24px));
+  height:clamp(128vw,calc(100dvh - var(--cap) - var(--foot) - 84px),156vw);
+  -webkit-mask-image:linear-gradient(transparent,#000 2.6%,#000 79%,transparent 99%);
+  mask-image:linear-gradient(transparent,#000 2.6%,#000 79%,transparent 99%);
+ }
+ .theater.exterior.withGuide .coverArt{height:clamp(121vw,calc(100dvh - var(--cap) - var(--foot) - 110px),155vw)}
+ .exterior .coverArt .sky{top:0;bottom:0}
+ .theater.exterior .portrait .musicKey{top:calc(var(--cap) + 5px);right:6px}
+ .exterior .portrait .go,.exterior .portrait .under,.theater.exterior .winterBadge,.theater.exterior .guideLink{
+  position:relative;top:auto;bottom:auto;left:auto;right:auto;transform:none;max-width:96%;margin:0 auto;
+ }
+ .exterior .portrait .go{gap:7px;margin-bottom:5px;margin-top:0}
+ .exterior .portrait .go button{margin:0;min-height:48px}
+ .exterior .portrait .under{font-size:14px;color:#fff5dc;clip-path:none;white-space:normal;background:none;border:0;padding:3px 7px}
+ .theater.exterior .winterBadge{border:0;background:transparent;font-size:13px;padding:5px 9px;min-height:44px;gap:1px}
+ .theater.exterior .guideLink{margin-top:5px;min-height:44px;border-radius:12px;font-size:14px}
+ .exterior .guideLink .miniIcon{width:30px;height:30px}
+}
+@media (display-mode:standalone) and (orientation:portrait) and (max-width:600px){
+ .theater.exterior{margin:calc(-1 * env(safe-area-inset-top)) calc(-1 * env(safe-area-inset-right)) calc(-1 * env(safe-area-inset-bottom)) calc(-1 * env(safe-area-inset-left))}
+}
+@media (orientation:portrait) and (max-width:600px){
+ .theater.exterior .go button{font-size:16px}
+ .theater.exterior .go button:first-child{padding:7px 32px}
+ .theater.exterior .go button+button{padding:7px 17px}
+ @supports (width:1cqh){
+  .theater.exterior .coverArt{container-type:size}
+  .theater.exterior .titleYard{width:118.66665cqh;left:calc(50% - 59.333325cqh)}
+ }
+}
+@media (max-width:600px) and (orientation:portrait),(orientation:landscape) and (max-height:510px) and (max-width:960px){
+ .theater.exterior,.theater.exterior.hasOffline{background:
+  radial-gradient(1.3px 1.3px at 24% 44%,#fff9,transparent) 0 0/57px 53px,
+  radial-gradient(1.6px 1.6px at 78% 32%,#cbdafaad,transparent) 0 0/87px 71px,
+  radial-gradient(1px 1px at 12% 14%,#fff8,transparent) 0 0/41px 47px,
+  linear-gradient(#080f2f,#142047 38%,#08132b 89%)}
+}
+/* Let the yard extend to the left edge when the phone is sideways. */
+@media (orientation:landscape) and (max-height:510px) and (max-width:960px){
+ .theater.exterior,.theater.exterior.hasOffline{
+  --room:min(53vw,105vh);--room:min(53vw,105dvh);--x:calc(28vw - .5 * var(--room));
+  --safe:env(safe-area-inset-right,0px);--label:min(36vw,62dvh);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:calc(3dvh + var(--label) * .46) max(2vw,var(--safe)) max(4px,env(safe-area-inset-bottom)) 55vw;
+  min-height:100vh;min-height:100dvh;isolation:isolate}
+ .theater.exterior .portrait{display:contents}
+ .theater.exterior .portrait:before,.theater.exterior .coverArt:before{display:none}
+ .theater.exterior .coverArt{position:absolute;display:block;overflow:visible;left:var(--x);top:calc(-.415 * var(--room));width:var(--room);height:calc(1.5 * var(--room));box-shadow:none}
+ .theater.exterior .titleYard{
+  height:max(79.1111%,calc(100dvh + 12px));
+  -webkit-mask-image:linear-gradient(90deg,#000 67%,transparent 82%);mask-image:linear-gradient(90deg,#000 67%,transparent 82%)}
+ .theater.exterior .lettering{
+  width:var(--label);height:calc(var(--label) * .485);left:calc(77.5vw - var(--x) - max(1vw,var(--safe) * .5) - var(--label) * .5);
+  top:calc(.415 * var(--room) + 2.5dvh);bottom:auto;right:auto;background-size:301% 309%;background-position-y:top!important;
+  -webkit-mask-image:radial-gradient(ellipse 66% 68%,#000 69%,transparent 89%);mask-image:radial-gradient(ellipse 66% 68%,#000 69%,transparent 89%)}
+ .theater.exterior .portrait .musicKey{position:absolute;top:max(9px,env(safe-area-inset-top));left:calc(50vw - 27px);right:auto;z-index:4}
+ .theater.exterior .under,.theater.exterior .go,.theater.exterior .guideLink,.theater.exterior .winterBadge{position:relative;top:auto;left:auto;right:auto;bottom:auto;align-self:center;margin:0;transform:none;max-width:100%}
+ .theater.exterior .under,.theater.exterior .winterBadge{background:none;border:none;font-size:13px;clip-path:none;line-height:1.15;padding:3px}
+ .theater.exterior .go{display:flex;flex-direction:column;gap:4px}
+ .theater.exterior .go button{font-size:15px;margin:0;min-height:44px;padding:6px 28px}
+ .theater.exterior .guideLink{font-size:13px;min-height:44px;padding:3px 6px}
+ .exterior .guideLink .miniIcon{width:30px;height:30px}
+ .theater.exterior.withGuide{--label:min(35vw,52dvh)}
+ .theater.exterior .sky{width:116vw;left:-12vw}
+ .theater.exterior .orchardLamp{top:6%}
+ .theater.exterior .portrait .express{top:35%}
+}
+@media (orientation:landscape) and (max-height:510px) and (max-width:960px) and (display-mode:standalone){
+ .theater.exterior{margin:calc(-1 * env(safe-area-inset-top)) calc(-1 * env(safe-area-inset-right)) calc(-1 * env(safe-area-inset-bottom)) calc(-1 * env(safe-area-inset-left))}
+}
+@media (max-width:365px) and (orientation:portrait){
+ .theater.exterior .go button{font-size:15px}
+ .theater.exterior .go button:first-child{padding:6px 25px}
+ .theater.exterior .go button+button{padding:6px 12px}
+}
+@media (orientation:landscape) and (max-height:360px) and (max-width:960px){
+ .theater.exterior.withGuide{--label:47dvh;gap:2px}
+}

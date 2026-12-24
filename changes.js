@@ -1,5 +1,6 @@
 // Keep newest first. Existing entries stay available to players who miss a release.
 const winterChanges=[
+ {"version":"1.6.6","announceOnly":true,"items":["The title screen now fills the phone display and keeps controls clear of the screen edges."]},
  {version:"1.6.5",announceOnly:true,items:["Refined the greenhouse artwork and animations."]},
  {version:"1.6.3",announceOnly:true,items:[
    "Music now plays through the built-in player on iPhone and iPad.",
